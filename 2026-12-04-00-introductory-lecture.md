@@ -59,6 +59,7 @@ A Lean-kódblokkok a Lean 4.34.1 és a Mathlib v4.34.1 alatt fordultak le, 2026.
 - **VII. Dinamika.** Ergodtétel, lökéshullámok, numerikus stabilitás, és az 1950-es ENIAC-előrejelzések.
 - **VIII. Megbízható a megbízhatatlanból.** Az EDVAC-jelentés, a hiba mint a folyamat része, és az önreprodukció kritikus mérete.
 - **IX. A bomba, és amiben tévedtem.** Los Alamos, a hidrogénbomba, a rakétabizottság, az Atomenergia Bizottság és a megelőző háború.
+- **X. Amit a gép tanúsít.** (December 5-én hozzáadva.) Egy Lean 4 + Mathlib projekt: a ℂ² altereinek hálója, a disztributivitás bukása a spin-példán, az ortomoduláris törvény, és az 1932-es érv egy qubit-modellben, az additivitással mint kimondott feltevéssel. A gép csak a formális hálót tanúsítja.
 
 Két függelék tartozik hozzájuk: a forrásjegyzék az ellenőrzésekkel, és egy oldal arról, mit vettem át Russell „Mi maradt ki az előadásokból” című oldalából, és mi marad ki az enyéimből.
 
@@ -119,5 +120,6 @@ The Lean code blocks compiled under Lean 4.34.1 and Mathlib v4.34.1 on 4 Decembe
 - **VII. Dynamics.** The ergodic theorem, shock waves, numerical stability, and the 1950 ENIAC forecasts.
 - **VIII. Reliable from Unreliable.** The EDVAC report, error as part of the process, and the critical size for self-reproduction.
 - **IX. The Bomb, and Where I Was Wrong.** Los Alamos, the hydrogen bomb, the missile committee, the Atomic Energy Commission, and preventive war.
+- **X. What the Machine Certifies.** (Added 5 December.) A Lean 4 + Mathlib project: the subspace lattice of ℂ², distributivity failing on the spin example, the orthomodular law, and the 1932 argument in a qubit model with additivity as a stated hypothesis. The machine certifies only the formal lattice.
 
 Two appendices go with them: the source ledger with its checks, and a page on what I took from Russell's "What the Lectures Left Out", and what mine leave out.

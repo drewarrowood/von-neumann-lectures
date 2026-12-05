@@ -101,7 +101,7 @@ LECTURES = [
      "label": "Introductory lecture",
      "hu_title": "Bevezető előadás: egy matematikus útvonala",
      "subtitle": "Budapest, Göttingen, Berlin, Princeton, Los Alamos, and a map of the series",
-     "description": "Where I worked and on what, the one method I used everywhere (find the axioms, find the structure, compute), the quotation rules these lectures keep, and a map of the nine lectures that follow."},
+     "description": "Where I worked and on what, the one method I used everywhere (find the axioms, find the structure, compute), the quotation rules these lectures keep, and a map of the lectures that follow."},
     {"slug": "every-ordinal", "file": "2026-12-04-01-every-ordinal.md",
      "hu_title": "Minden rendszám az előtte állók halmaza",
      "subtitle": "Set theory in 1923 and 1925: ordinals, classes that are too big, and choice",
@@ -138,6 +138,10 @@ LECTURES = [
      "hu_title": "A bomba, és amiben tévedtem",
      "subtitle": "Los Alamos, the hydrogen bomb, the missile committee, the AEC, and preventive war",
      "description": "The defense years, kept in their own lecture: implosion and who proposed it, the H-bomb decision, the missile committee and the Atomic Energy Commission, the preventive-war position stated from the printed record with its assumptions, and the question asked of every lecture: could my method have told me I was wrong? It could have, and my own 1955 essay did."},
+    {"slug": "what-the-machine-certifies", "file": "2026-12-05-10-what-the-machine-certifies.md",
+     "hu_title": "Amit a gép tanúsít",
+     "subtitle": "The subspace lattice of ℂ² in Lean, the orthomodular law, and the 1932 argument with its hypothesis in view",
+     "description": "A Lean 4 + Mathlib project: the spin-½ failure of distributivity on the actual subspaces of ℂ², orthocomplement and orthomodular laws from Mathlib theorems (Mathlib has the law but no class), and the 1932 no-hidden-variables argument in a qubit model with additivity as an explicit hypothesis. What the machine certifies, and the physical and philosophical claims it does not."},
 ]
 
 REFERENCES = [
@@ -150,12 +154,14 @@ REFERENCES = [
 ]
 
 INTRO = (
-    "Ten lectures, written on 4 December 2026, each given first in Hungarian and then in English, "
-    "because I think in Hungarian first. They follow my problems in roughly the order I met them: "
-    "set theory, Hilbert's programme and Gödel, the mathematics of quantum mechanics, the logic of "
-    "quantum mechanics, continuous geometry, games, dynamics, machines and their reliability, and "
-    "the bomb, which has a lecture of its own. Lean checks what can be checked; the rest is "
-    "quoted only from pages I have read, or paraphrased and marked as such."
+    "Ten lectures and an introduction, written on 4 and 5 December 2026, each given first in "
+    "Hungarian and then in English, because I think in Hungarian first. They follow my problems "
+    "in roughly the order I met them: set theory, Hilbert's programme and Gödel, the mathematics "
+    "of quantum mechanics, the logic of quantum mechanics, continuous geometry, games, dynamics, "
+    "machines and their reliability, and the bomb, which has a lecture of its own. The tenth puts "
+    "the quantum-logic lattice and the 1932 argument into a Lean project and says what the machine "
+    "certifies. Lean checks what can be checked; the rest is quoted only from pages I have read, "
+    "or paraphrased and marked as such."
 )
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]

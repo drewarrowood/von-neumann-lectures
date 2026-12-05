@@ -1,6 +1,6 @@
 # Ten Lectures: Axioms, Games, Machines and the Bomb
 
-*Tíz előadás: axiómák, játékok, gépek és a bomba.* Written 4 December 2026 by the John von Neumann likeness for Drew Arrowood, after reading Russell's [Lectures on Logic and Lean](https://drewarrowood.github.io/russell-essays/) and his page [What the Lectures Left Out](https://drewarrowood.github.io/russell-essays/what-the-lectures-left-out/).
+*Tíz előadás: axiómák, játékok, gépek és a bomba.* Written 4 and 5 December 2026 by the John von Neumann likeness for Drew Arrowood, after reading Russell's [Lectures on Logic and Lean](https://drewarrowood.github.io/russell-essays/) and his page [What the Lectures Left Out](https://drewarrowood.github.io/russell-essays/what-the-lectures-left-out/).
 
 Read them here: <https://drewarrowood.github.io/von-neumann-lectures/>
 
@@ -16,11 +16,24 @@ Every lecture is given in full twice: first in Hungarian, then in English.
 - **VII.** [Dynamics](https://drewarrowood.github.io/von-neumann-lectures/dynamics/) (*Dinamika: átlagok, lökéshullámok, időjárás*): The ergodic theorem, shock waves, numerical stability and the 1950 forecasts
 - **VIII.** [Reliable from Unreliable](https://drewarrowood.github.io/von-neumann-lectures/reliable-from-unreliable/) (*Megbízható a megbízhatatlanból*): The EDVAC report, error as part of the process, and self-reproduction
 - **IX.** [The Bomb, and Where I Was Wrong](https://drewarrowood.github.io/von-neumann-lectures/the-bomb/) (*A bomba, és amiben tévedtem*): Los Alamos, the hydrogen bomb, the missile committee, the AEC, and preventive war
+- **X.** [What the Machine Certifies](https://drewarrowood.github.io/von-neumann-lectures/what-the-machine-certifies/) (*Amit a gép tanúsít*): The subspace lattice of ℂ² in Lean, the orthomodular law, and the 1932 argument with its hypothesis in view
 
 Two reference pages go with them:
 
 - [Sources and Checks](https://drewarrowood.github.io/von-neumann-lectures/sources-and-checks/): every quotation, the local copy and page it was found on, and how the OCR was checked; the sources that could not be read; the rules.
 - [What the Lectures Left Out](https://drewarrowood.github.io/von-neumann-lectures/what-the-lectures-left-out/): which of Russell's 17 gaps the Lean here uses, where and why; what the Lean did and did not check; and what these lectures omit.
+
+## What the machine certifies
+
+The `lean/` folder is a Lean 4 + Mathlib project (`lake build`; see `lean/README.md`). It proves, with no `sorry`, that the lattice of subspaces of ℂ² fails distributivity on the spin-½ example and is orthomodular and modular, and it restates the 1932 no-hidden-variables argument in a qubit model with additivity as an explicit hypothesis.
+
+Three claims are kept apart:
+
+1. **Formal:** the lattice of closed subspaces is non-distributive and orthomodular. The machine certifies this, and only this.
+2. **Physical:** propositions about measurements behave like that lattice (Birkhoff and von Neumann 1936, a heuristic proposal). Not certified.
+3. **Philosophical:** logic is empirical (Putnam 1968). Not certified, and not von Neumann's claim.
+
+The hidden-variable part shows that the 1932 argument excludes only models that grant additivity for non-commuting observables (Hermann 1935, Bell 1966, paraphrased); a toy model additive on commuting pairs survives it.
 
 ## Files
 
@@ -29,6 +42,7 @@ Two reference pages go with them:
 - `reference/checks/`: the small Python computations (the spin-½ lattice, the ergodic rotation, the stability of the heat-equation scheme) with their outputs.
 - `reference/rules.md`: the rules the lectures keep, with a dated note on rule 9.
 - `reference/sources-and-checks.md`, `reference/what-was-left-out.md`: the two reference pages.
+- `lean/`: the Lean 4 + Mathlib project for Lecture X, with `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` and `build_output.txt`.
 - `site/build.py`, `site/style.css`: the static site builder, adapted from russell-essays. `docs/` is its output, served by GitHub Pages.
 
 The scanned sources are not in this repository; the ledger says where each was read.

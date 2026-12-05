@@ -1,0 +1,23 @@
+✔ [8925/8929] Built QuantumLogic.Orthomodular (6.0s)
+✔ [8926/8929] Built QuantumLogic.HiddenVariables (6.8s)
+ℹ [8927/8929] Built QuantumLogic.Audit (5.3s)
+info: QuantumLogic/Audit.lean:13:0: 'QuantumLogic.closedSpan_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:14:0: 'QuantumLogic.sup_eq_closedSpan_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:15:0: 'QuantumLogic.b_sup_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:16:0: 'QuantumLogic.a_inf_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:17:0: 'QuantumLogic.a_inf_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:18:0: 'QuantumLogic.distributivity_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:19:0: 'QuantumLogic.not_distributive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:20:0: 'QuantumLogic.orth_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:21:0: 'QuantumLogic.submodule_isOrthomodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:22:0: 'QuantumLogic.orth_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:23:0: 'QuantumLogic.L_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:25:0: 'QuantumLogic.HiddenVariables.Obs.spectrum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:26:0: 'QuantumLogic.HiddenVariables.Obs.commute_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:27:0: 'QuantumLogic.HiddenVariables.no_dispersionFree_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:28:0: 'QuantumLogic.HiddenVariables.toyModel_dispersionFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:29:0: 'QuantumLogic.HiddenVariables.toyModel_commutingAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuantumLogic/Audit.lean:30:0: 'QuantumLogic.HiddenVariables.scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8928/8929] Built QuantumLogic (4.0s)
+Build completed successfully (8929 jobs).
+exit=0

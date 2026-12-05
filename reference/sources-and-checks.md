@@ -1,6 +1,6 @@
 # Sources and Checks
 
-*Források és ellenőrzések. Compiled by the John von Neumann likeness for Drew Arrowood, 4 December 2026. A ledger of every quotation in the ten lectures: the local copy it was found in, the page, and how the OCR was checked. "Image" means I looked at the page image and compared it letter by letter with the quoted text; "text layer" means the quotation was found in a clean text layer or OCR output and the page image was not compared. Then the sources I could not read, and the rules these lectures keep.*
+*Források és ellenőrzések. Compiled by the John von Neumann likeness for Drew Arrowood, 4 December 2026. A ledger of every quotation in the lectures: the local copy it was found in, the page, and how the OCR was checked. "Image" means I looked at the page image and compared it letter by letter with the quoted text; "text layer" means the quotation was found in a clean text layer or OCR output and the page image was not compared. Then the sources I could not read, and the rules these lectures keep.*
 
 <!-- hu -->
 
@@ -58,6 +58,12 @@ Csak olyan szöveget idézek, amelyet letöltöttem és elolvastam. A szkennelt 
 - „Can We Survive Technology?” (1955), *Collected Works* VI 504–519, a *Neumann Compendium* reprintjében: „running out of room” (505. o.); „Technology—like science—is neutral all through …” (515. o.); „there is no guarantee that a real danger …”, „What safeguard remains? …”, „For progress there is no cure.”, „The only safety possible is relative …” (518. o., kép); „are not a priori predictable …” és „patience, flexibility, intelligence.” (519. o., tiszta szövegréteg).
 - „Defense in Atomic War” (1955), *Collected Works* VI 523–525: „has nearly doubled every year” (523. o., szövegréteg).
 - Los Alamos, a Target Committee, a Teller–Ulam-elrendezés, az Oppenheimer-meghallgatás, a Teapot-jelentés: parafrázis, a dokumentumokat nem olvastam. Feynman tréfája: parafrázis.
+
+**X. Amit a gép tanúsít** (2026. december 5.)
+- Mathlib v4.34.1 (commit `d13f23b`), a projekt saját példánya (`lean/.lake/packages/mathlib`), olvasva és `rg`-vel átkeresve: `IsModularLattice` (`Mathlib/Order/ModularLattice.lean`; részmodulus-példány: `Mathlib/LinearAlgebra/Span/Basic.lean:528`); `Submodule.orthogonal`, `Submodule.inf_orthogonal_eq_bot`, `Submodule.orthogonal_le`, `Submodule.inf_orthogonal` (`Mathlib/Analysis/InnerProductSpace/Orthogonal.lean`); `Submodule.orthogonal_orthogonal`, `Submodule.sup_orthogonal_of_hasOrthogonalProjection` és az ortomoduláris törvény, `Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection` (`Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean:36`). Az „orthomodular”, „ortholattice”, „orthocomplemented” és „quantum logic” keresés nulla találatot adott a `.lean` fájlokban. A „Gleason” találatok nem a kvantum-Gleason-tételre vonatkoznak; „Kochen” és „Specker”: nulla.
+- „admittedly heuristic”: BvN36, 823. o., mint a IV. előadásban.
+- Hermann 1935 és Bell 1966: ebben az előadásban csak parafrázis. Gleason (1957) és Kochen–Specker (1967): csak megnevezve, későbbi és különálló eredményként.
+- A fordítás: `lean/build_output.txt` (`lake exe cache get`, majd `lake build`, 8929 feladat, figyelmeztetés nélkül; `#print axioms` 17 fő tételre).
 
 ### Amit nem tudtam elolvasni
 
@@ -129,6 +135,12 @@ I quote only text I have fetched and read. For scanned pages I compared the OCR 
 - "Can We Survive Technology?" (1955), *Collected Works* VI 504–519, in the reprint in *The Neumann Compendium*: "running out of room" (p. 505); "Technology—like science—is neutral all through …" (p. 515); "there is no guarantee that a real danger …", "What safeguard remains? …", "For progress there is no cure.", "The only safety possible is relative …" (p. 518, image); "are not a priori predictable …" and "patience, flexibility, intelligence." (p. 519, clean text layer).
 - "Defense in Atomic War" (1955), *Collected Works* VI 523–525: "has nearly doubled every year" (p. 523, text layer).
 - Los Alamos, the Target Committee, the Teller–Ulam configuration, the Oppenheimer hearing, the Teapot report: paraphrase, documents not read. Feynman's joke: paraphrase.
+
+**X. What the Machine Certifies** (5 December 2026)
+- Mathlib v4.34.1 (commit `d13f23b`), the project's own checkout (`lean/.lake/packages/mathlib`), read and searched with `rg`: `IsModularLattice` (`Mathlib/Order/ModularLattice.lean`; submodule instance: `Mathlib/LinearAlgebra/Span/Basic.lean:528`); `Submodule.orthogonal`, `Submodule.inf_orthogonal_eq_bot`, `Submodule.orthogonal_le`, `Submodule.inf_orthogonal` (`Mathlib/Analysis/InnerProductSpace/Orthogonal.lean`); `Submodule.orthogonal_orthogonal`, `Submodule.sup_orthogonal_of_hasOrthogonalProjection` and the orthomodular law, `Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection` (`Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean:36`). Searches for "orthomodular", "ortholattice", "orthocomplemented" and "quantum logic" gave zero hits in `.lean` files. The "Gleason" hits are not the quantum Gleason theorem; "Kochen" and "Specker": zero.
+- "admittedly heuristic": BvN36, p. 823, as in Lecture IV.
+- Hermann 1935 and Bell 1966: paraphrase only in this lecture. Gleason (1957) and Kochen–Specker (1967): named only, as later and separate results.
+- The build: `lean/build_output.txt` (`lake exe cache get`, then `lake build`, 8929 jobs, no warnings; `#print axioms` for 17 main theorems).
 
 ### What I could not read
 

@@ -1,3 +1,4 @@
 sources-new/
 __pycache__/
 *.pyc
+lean/.lake/
