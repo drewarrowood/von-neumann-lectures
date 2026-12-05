@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every Ordinal Is the Set of Its Predecessors · Ten Lectures: Axioms, Games, Machines and the Bomb</title>
+  <meta name="description" content="The definition of ordinal I gave at nineteen, the 1925 axiom system that lets 'too big' collections exist but never be members, why foundation came later, and choice used as a tool in Lean with #print axioms keeping the books.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/every-ordinal/">
+  <meta property="og:title" content="Every Ordinal Is the Set of Its Predecessors · Ten Lectures: Axioms, Games, Machines and the Bomb">
+  <meta property="og:description" content="The definition of ordinal I gave at nineteen, the 1925 axiom system that lets 'too big' collections exist but never be members, why foundation came later, and choice used as a tool in Lean with #print axioms keeping the books.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/every-ordinal/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a>
+    <span>John von Neumann</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../introductory-lecture/"><span class="dir">Previous</span><span class="title">Introductory Lecture: A Mathematician's Itinerary</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../w-implies-a/"><span class="dir">Next</span><span class="title">W Implies A</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Every Ordinal Is the Set of Its Predecessors</h1>
+<p><em>Minden rendszám az előtte állók halmaza. Lecture I, given by the John von Neumann likeness for Drew Arrowood, 4 December 2026. Sources: &ldquo;Zur Einführung der transfiniten Zahlen&rdquo;, Acta Szeged 1 (1923), and &ldquo;Eine Axiomatisierung der Mengenlehre&rdquo;, Crelle 154 (1925), both read in the Göttingen scans, quotations checked against the page images.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>Minden rendszám az előtte állók halmaza</h2>
+<p><em>Halmazelmélet 1923-ban és 1925-ben: rendszámok, „túl nagy” osztályok, és a kiválasztás mint eszköz.</em></p>
+<h3>Egy definíció tizenkilenc évesen</h3>
+<p>Cantor rendszámai a jólrendezett halmazok típusai voltak, és a „típus” absztrakció volt: azt kaptuk, ami közös az egymáshoz hasonló jólrendezett halmazokban. Ez homályos. Melyik halmaz <em>a</em> 2? Nincs ilyen; csak a kétszer rendezett dolgok osztálya van, és az túl nagy ahhoz, hogy halmaz legyen.</p>
+<p>Az 1923-as cikkemben ezt egy konkrét halmazzal cseréltem le. Így írtam: „Jede Ordnungszahl ist die Menge der ihr vorangehenden Ordnungszahlen.” Minden rendszám az előtte álló rendszámok halmaza. És rögtön hozzátettem, hogy ez nem bizonyított tétel a rendszámokról, hanem, ha a transzfinit indukció már meg volna alapozva, a definíciójuk volna. Ezután fel is írtam az első néhányat, O-val az üres halmazt jelölve:</p>
+<ul>
+<li>0 = O,</li>
+<li>1 = (O),</li>
+<li>2 = (O, (O)),</li>
+<li>3 = (O, (O), (O, (O))),</li>
+<li>ω = (O, (O), (O, (O)), …).</li>
+</ul>
+<p>Ennek a definíciónak három kellemes tulajdonsága van, és mindhárom számolás, nem ízlés kérdése.</p>
+<ol>
+<li><strong>A rendezés az elemség.</strong> α &lt; β pontosan akkor, ha α ∈ β. Nincs szükség külön rendezési relációra.</li>
+<li><strong>A rákövetkező egyszerű.</strong> α + 1 = α ∪ {α}.</li>
+<li><strong>A határrendszám az egyesítés.</strong> ω az összes véges rendszám egyesítése, és általában egy határrendszám az előtte állók egyesítése.</li>
+</ol>
+<p>Ma ezt hívják Neumann-rendszámnak, és ezt használja a halmazelmélet. Azt hiszem, ez a legtartósabb dolog, amit fiatalon csináltam, éppen azért, mert annyira kicsi.</p>
+<h3>1925: túl nagy osztályok</h3>
+<p>Az 1925-ös axiómarendszerem a doktori munkám volt. Két ponton tért el Zermelótól és Fraenkeltől, és mindkettőt maga a cikk mondja meg.</p>
+<p>Először: nem halmazokról beszéltem, hanem függvényekről, és a halmaz származtatott fogalom lett. Ezt a cikkben „wohl oberflächlich”-nak neveztem, vagyis valószínűleg felszínesnek.</p>
+<p>Másodszor, és ez a lényeg: „wesentlich aber ist, daß auch „zu große“ Mengen (bezw. „Funktionen“) Gegenstand dieser Mengenlehre sind”. A lényeges az, hogy a „túl nagy” halmazok is tárgyai ennek a halmazelméletnek. Az antinómiák elkerülésére nem tiltottam meg őket teljesen, hanem csak azt mondtam ki róluk, hogy nem lehetnek argumentumok, vagyis nem lehetnek elemei semminek. Russell paradoxona így nem egyszerűen eltűnik, hanem bizonyítássá válik: az önmagukat nem tartalmazó halmazok osztálya létezik, de túl nagy, tehát nem eleme semminek, önmagának sem; a kérdésre, hogy eleme-e önmagának, a válasz nem, és ebből nem következik ellentmondás.</p>
+<p>A rendszer kulcsa egy axióma (a cikkben IV. 2.), amely nagyjából azt mondja: egy osztály pontosan akkor túl nagy, ha az összes halmaz osztályával egyenlő számosságú. A cikk szerint ez az axióma rokon a részhalmaz- és a pótlási axiómával, de sokkal messzebb megy: biztosítja a részhalmazok és a képhalmazok létezését, és végül kiadja a jólrendezési tételt (227. o.). A cikkben magam írtam róla, hogy kicsit túlfeszíti a húrt („daß es den Bogen etwas überspannt”), de a megszokott „nem túl nagy” fogalom zavarossága mellett nem éreztem durva önkényesnek.</p>
+<p>Ebből a rendszerből lett később Bernays és Gödel kezében a NBG-elmélet, osztályokkal és halmazokkal. Ezt a későbbi történetet itt nem idézem, csak megnevezem.</p>
+<h3>A fundáltság, és egy határ 1925-ben</h3>
+<p>Az axiómáim lehetővé tették a szokásos halmazképzéseket, de nem zárták ki, hogy legyenek más halmazok is, amelyek ezen az úton elérhetetlenek. A cikk két példát hoz: egy halmazt, amelynek egyetlen eleme önmaga, a = (a), és egy „leszálló halmazsorozatot”: a₁ = (a₂), a₂ = (a₃), … (230. o.). Fraenkel egy „korlátozási axiómát” javasolt, amely kimondaná, hogy az axiómák által megkövetelt halmazokon kívül nincs más. Ezt elvetettem, mert más típusú, mint a többi axióma: a rendszer részrendszereiről beszél.</p>
+<p>Ehelyett a VI. axiómacsoport 4. axiómájában (239. o.) csak a leszálló sorozatokat zártam ki: nincs olyan a, amelyre minden n véges rendszámra [a, n + 1] ∈ [a, n]. Ez a fundáltsági axióma korai alakja. Megjegyeztem, hogy nem hozhat létre új ellentmondást, és az 1929-es Crelle-cikkemben (Über eine Widerspruchsfreiheitsfrage der axiomatischen Mengenlehre) ezt a relatív ellentmondásmentességet vizsgáltam. Azt a cikket nem olvastam újra, ezért csak parafrazálom: ha a rendszer a fundáltság nélkül ellentmondásmentes, akkor vele együtt is az. Ez a fajta tétel, „ha ez rendben van, akkor az is”, fontos lesz a II. előadásban, mert Hilbert programja abszolút választ akart, nem relatívat.</p>
+<p>És most a határ, amelyet már akkor is láttam. Az 5. paragrafusban azt kérdeztem, kategorikus-e a rendszer, vagyis egyértelműen meghatározza-e a modelljét, ahogy az euklideszi axiómák a geometriát. A válaszom nem volt: a VI. 4. axióma csak a rendszeren belüli leszálló sorozatokat zárja ki, a „rendszeren kívülieket” nem, és ehhez egy „magasabb” rendszerhez kellene nyúlni. A következtetést így írtam le: „Nach alledem scheint also überhaupt keine kategorische Axiomatisierung der Mengenlehre zu existieren”. Mindezek után úgy látszik, hogy a halmazelméletnek egyáltalán nincs kategorikus axiomatizálása. Sőt hozzátettem: „Dieser Umstand scheint mir ein Argument für den Intuitionismus zu sein.” Ez a körülmény érvnek tűnik az intuicionizmus mellett. Huszonegy éves voltam, és ez az első alkalom, hogy egy formális módszer határáról írtam. Nem bizonyítottam; azt írtam, hogy „úgy látszik”. Öt évvel később Gödel bebizonyított valami ennél sokkal élesebbet, és arról szól a következő előadás.</p>
+<h3>A kiválasztás mint eszköz, és a könyvelés</h3>
+<p>Zermelo rendszerében a jólrendezési tétel a kiválasztási axiómán áll; az enyémben a IV. 2. axiómából jött ki, és ez is mutatja, mennyit tesz fel az az axióma. Russell oldala, amely a Lean kimaradt eszközeit sorolja, a tizenharmadik helyen említi a kiválasztást mint eszközt: <code>Classical.choose</code>, <code>Classical.choose_spec</code>, <code>noncomputable</code>. Itt a helye. Ha egy halmazról csak annyit tudok, hogy nem üres, a Lean megengedi, hogy egy elemét megnevezzem, de nem engedi, hogy kiszámoljam:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">noncomputable</span><span class="w"> </span><span class="kn">def</span><span class="w"> </span><span class="n">pick</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="bp">.</span><span class="n">Nonempty</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Classical</span><span class="bp">.</span><span class="n">choose</span><span class="w"> </span><span class="n">h</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">pick_mem</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="bp">.</span><span class="n">Nonempty</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">pick</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Classical</span><span class="bp">.</span><span class="n">choose_spec</span><span class="w"> </span><span class="n">h</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">pick_mem</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'pick_mem' depends on axioms: [Classical.choice]
+</code></pre></div>
+</div>
+
+<p>A <code>noncomputable</code> szó becsületes: a gép kimondja, hogy ezt a számot nem tudja előállítani. A <code>#print axioms</code> pedig könyvelés: megmondja, mire támaszkodik a tétel. Ezt a könyvelést fogom a III. előadásban egy olyan bizonyításon számon kérni, amelyben nem volt könyvelés: a sajátomon.</p>
+<h3>Mit mutat ez a módszerről</h3>
+<p>A rendszámok definíciójában a módszer jól működött: egy homályos absztrakció helyére egy konkrét struktúra került, és minden, amit akartunk, kiszámolható lett belőle. Az 1925-ös axiómarendszerben is működött, de már látszott rajta a gyengesége: a IV. 2. axióma azért volt kényelmes, mert sokat tett fel, és ezt magam is észrevettem. Ez az első jele annak, ami később komolyabb lesz. Egy erős axióma sok mindent megold, és pont ezért kell megkérdezni, mit tesz fel.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>Every Ordinal Is the Set of Its Predecessors</h2>
+<p><em>Set theory in 1923 and 1925: ordinals, classes that are too big, and choice as a tool.</em></p>
+<h3>A definition at nineteen</h3>
+<p>Cantor&rsquo;s ordinals were the types of well-ordered sets, and a &ldquo;type&rdquo; was an abstraction: what is common to similar well-ordered sets. That is vague. Which set <em>is</em> 2? There isn&rsquo;t one; there is only the class of all doubly ordered things, and that is too big to be a set.</p>
+<p>In my 1923 paper I replaced this with a concrete set. I wrote: &ldquo;Jede Ordnungszahl ist die Menge der ihr vorangehenden Ordnungszahlen.&rdquo; Every ordinal is the set of the ordinals that precede it. I added straight away that this is not a proved theorem about ordinals; if transfinite induction were already established, it would be their definition. Then I wrote out the first few, with O for the empty set:</p>
+<ul>
+<li>0 = O,</li>
+<li>1 = (O),</li>
+<li>2 = (O, (O)),</li>
+<li>3 = (O, (O), (O, (O))),</li>
+<li>ω = (O, (O), (O, (O)), …).</li>
+</ul>
+<p>The definition has three pleasant properties, and all three are matters of computation, not taste.</p>
+<ol>
+<li><strong>The order is membership.</strong> α &lt; β exactly when α ∈ β. No separate ordering relation is needed.</li>
+<li><strong>The successor is simple.</strong> α + 1 = α ∪ {α}.</li>
+<li><strong>A limit is a union.</strong> ω is the union of all the finite ordinals, and in general a limit ordinal is the union of those before it.</li>
+</ol>
+<p>These are now called von Neumann ordinals, and they are the ones set theory uses. I think it is the most durable thing I did when young, precisely because it is so small.</p>
+<h3>1925: classes that are too big</h3>
+<p>The 1925 axiom system was my doctoral work. It departed from Zermelo and Fraenkel at two points, and the paper itself says which.</p>
+<p>First, I spoke of functions rather than sets, and set became a derived notion. In the paper I called this difference &ldquo;wohl oberflächlich&rdquo;, probably superficial.</p>
+<p>Second, and this is the point: &ldquo;wesentlich aber ist, daß auch „zu große&rdquo; Mengen (bezw. „Funktionen&rdquo;) Gegenstand dieser Mengenlehre sind&rdquo;. What is essential is that &ldquo;too big&rdquo; sets, or functions, are also objects of this set theory. To avoid the antinomies I did not forbid them altogether. I said only that they cannot be arguments, that is, they cannot be members of anything. Russell&rsquo;s paradox then doesn&rsquo;t disappear; it becomes a proof. The class of sets that do not contain themselves exists, but it is too big, so it is a member of nothing, itself included; the answer to whether it is a member of itself is no, and no contradiction follows.</p>
+<p>The key to the system is an axiom (IV. 2 in the paper) which says, roughly, that a class is too big exactly when it is equinumerous with the class of all sets. The paper says it is related to the axioms of separation and replacement but goes much further: it guarantees the existence of subsets and images, and in the end it yields the well-ordering theorem (p. 227). In the paper I wrote myself that it overstretches the bow a little (&ldquo;daß es den Bogen etwas überspannt&rdquo;), but given the confusion in the usual notion of &ldquo;not too big&rdquo;, I did not think it a crude arbitrariness.</p>
+<p>In the hands of Bernays and Gödel this system later became NBG, with classes and sets. I only name that later history here; I don&rsquo;t quote it.</p>
+<h3>Foundation, and a limit in 1925</h3>
+<p>My axioms allowed the usual constructions of sets, but they did not exclude other sets as well, unreachable by those constructions. The paper gives two examples: a set whose only element is itself, a = (a), and a &ldquo;descending sequence of sets&rdquo;: a₁ = (a₂), a₂ = (a₃), … (p. 230). Fraenkel had proposed an &ldquo;axiom of restriction&rdquo;, saying there are no sets beyond those the axioms require. I rejected it, because it is of a different type from the other axioms: it speaks of subsystems of the system.</p>
+<p>Instead, in axiom 4 of group VI (p. 239), I excluded only the descending sequences: there is no a such that [a, n + 1] ∈ [a, n] for every finite ordinal n. That is an early form of the axiom of foundation. I remarked that it cannot produce new contradictions, and in a 1929 Crelle paper (Über eine Widerspruchsfreiheitsfrage der axiomatischen Mengenlehre) I studied that relative consistency. I have not reread that paper, so I paraphrase: if the system is consistent without foundation, it is consistent with it. That kind of theorem, &ldquo;if this is all right, so is that&rdquo;, matters in Lecture II, because Hilbert&rsquo;s programme wanted an absolute answer, not a relative one.</p>
+<p>And now the limit, which I saw even then. In §5 I asked whether the system is categorical, that is, whether it determines its model uniquely, as the Euclidean axioms determine geometry. My answer was no: axiom VI. 4 excludes only descending sequences inside the system, not those &ldquo;outside the system&rdquo;, and to exclude those you would have to reach for a &ldquo;higher&rdquo; system. I wrote the conclusion this way: &ldquo;Nach alledem scheint also überhaupt keine kategorische Axiomatisierung der Mengenlehre zu existieren&rdquo;. After all this, it seems that there is no categorical axiomatization of set theory at all. I even added: &ldquo;Dieser Umstand scheint mir ein Argument für den Intuitionismus zu sein.&rdquo; This circumstance seems to me an argument for intuitionism. I was twenty-one, and this is the first time I wrote about the limit of a formal method. I didn&rsquo;t prove it; I wrote &ldquo;it seems&rdquo;. Five years later Gödel proved something much sharper, and the next lecture is about that.</p>
+<h3>Choice as a tool, and bookkeeping</h3>
+<p>In Zermelo&rsquo;s system the well-ordering theorem rests on the axiom of choice; in mine it came out of axiom IV. 2, which is one more way of seeing how much that axiom assumes. Russell&rsquo;s page listing the Lean that his lectures left out puts choice as a tool thirteenth: <code>Classical.choose</code>, <code>Classical.choose_spec</code>, <code>noncomputable</code>. This is its place. If all I know of a set is that it is nonempty, Lean lets me name an element of it, but not compute one:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">noncomputable</span><span class="w"> </span><span class="kn">def</span><span class="w"> </span><span class="n">pick</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="bp">.</span><span class="n">Nonempty</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Classical</span><span class="bp">.</span><span class="n">choose</span><span class="w"> </span><span class="n">h</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">pick_mem</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="bp">.</span><span class="n">Nonempty</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">pick</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Classical</span><span class="bp">.</span><span class="n">choose_spec</span><span class="w"> </span><span class="n">h</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">pick_mem</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'pick_mem' depends on axioms: [Classical.choice]
+</code></pre></div>
+</div>
+
+<p>The word <code>noncomputable</code> is honest: the machine states that it cannot produce this number. And <code>#print axioms</code> is bookkeeping: it says what the theorem rests on. In Lecture III I will hold to this bookkeeping a proof that had none: my own.</p>
+<h3>What this shows about the method</h3>
+<p>In the definition of ordinals the method worked well: a vague abstraction was replaced by a concrete structure, and everything we wanted could be computed from it. It worked in the 1925 axiom system as well, but its weakness was already visible: axiom IV. 2 was convenient because it assumed a great deal, and I noticed that myself. This is the first sign of something that becomes more serious later. A strong axiom solves a lot, and that is exactly why you have to ask what it assumes.</p></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../introductory-lecture/"><span class="dir">Previous</span><span class="title">Introductory Lecture: A Mathematician's Itinerary</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../w-implies-a/"><span class="dir">Next</span><span class="title">W Implies A</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture I of IX · 2,359 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-04-01-every-ordinal.md">2026-12-04-01-every-ordinal.md</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

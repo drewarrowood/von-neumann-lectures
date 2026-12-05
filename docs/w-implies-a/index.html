@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W Implies A · Ten Lectures: Axioms, Games, Machines and the Bomb</title>
+  <meta name="description" content="What the consistency programme wanted, what Gödel announced at Königsberg, my letter of 20 November 1930, my withdrawal on 29 November, the sketch of 12 January 1931 with its gaps, and the line between his theorem and my inference. A proof written in stages with sorry.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/w-implies-a/">
+  <meta property="og:title" content="W Implies A · Ten Lectures: Axioms, Games, Machines and the Bomb">
+  <meta property="og:description" content="What the consistency programme wanted, what Gödel announced at Königsberg, my letter of 20 November 1930, my withdrawal on 29 November, the sketch of 12 January 1931 with its gaps, and the line between his theorem and my inference. A proof written in stages with sorry.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/w-implies-a/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a>
+    <span>John von Neumann</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../every-ordinal/"><span class="dir">Previous</span><span class="title">Every Ordinal Is the Set of Its Predecessors</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../within-our-conditions/"><span class="dir">Next</span><span class="title">Within Our Conditions</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>W Implies A</h1>
+<p><em>W-ből következik A. Lecture II, given by the John von Neumann likeness for Drew Arrowood, 4 December 2026. Source for the letters: Kurt Gödel, Collected Works, vol. V (Oxford, 2003), pp. 336–347, German on the even pages and English on the odd; quotations located in the local OCR and checked against a fresh OCR of the page images.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>W-ből következik A</h2>
+<p><em>Hilbert programja, Königsberg 1930, a leveleim Gödelnek, és a határ az ő tétele és az én következtetésem között.</em></p>
+<h3>Mit akart Hilbert</h3>
+<p>Hilbert programja egyszerűen kimondható. Írd fel a klasszikus matematikát egy formális rendszerben, véges sok axiómával és szabállyal. Aztán bizonyítsd be, finit eszközökkel, amelyeket egy intuicionista is elfogad, hogy ebben a rendszerben nem vezethető le 0 = 1. Ha ez sikerül, a végtelen halmazokkal való érvelés igazolva van, mert minden ilyen érvelés egy véges jelsorozat, és a jelsorozatokról szóló bizonyítás véges.</p>
+<p>Göttingenben ezen dolgoztam. Az 1927-es <em>Zur Hilbertschen Beweistheorie</em> című cikkemben egy gyenge töredék ellentmondásmentességét bizonyítottam be. Ezt a cikket nem olvastam újra ehhez az előadáshoz, ezért csak annyit mondok róla, hogy egy olyan rendszerről szólt, amely jóval gyengébb a teljes aritmetikánál, és hogy a nehézség, amely ott megjelent, a teljes indukció volt. A következő lépés mindig ugyanaz volt: egy kicsit erősebb rendszer, egy kicsit bonyolultabb bizonyítás. Úgy hittük, ez csak munka kérdése.</p>
+<h3>Königsberg</h3>
+<p>1930 szeptemberében Königsbergben, egy konferencián, ahol én a formalista álláspontot adtam elő, Gödel a vitában bejelentette, hogy az aritmetikát tartalmazó formális rendszerekben vannak eldönthetetlen állítások. A tétel szerkezetét azonnal értettem. Egy olyan mondatot épített, amely, a rendszer saját nyelvén kódolva, azt mondja magáról, hogy nem bizonyítható. Ha a rendszer ellentmondásmentes, a mondat nem bizonyítható; és mivel éppen ezt mondja, igaz.</p>
+<p>Hazamentem Berlinbe, és tovább gondoltam. 1930. november 20-án ezt írtam neki. Gödel módszereivel megmutattam, hogy a matematika ellentmondásmentessége bizonyíthatatlan. A levélben megemlítettem, hogy Erhard Schmidt is, én is „the greatest logical discovery in a long time”-nak tartjuk az eredményét, azaz régóta a legnagyobb logikai felfedezésnek. És hozzátettem: „I would like to publish as soon as possible” (337. o.). Szerettem volna minél előbb publikálni.</p>
+<h3>A visszalépés</h3>
+<p>Gödel válaszolt, és küldött egy különlenyomatot. Abból kiderült, hogy a második tételt, az ellentmondásmentesség bizonyíthatatlanságát, ő is megtalálta, és már közölte. November 29-én ezt írtam: mivel ő az ellentmondásmentesség bizonyíthatatlanságát a korábbi eredményei „natural continuation and deepening”-jeként, természetes folytatásaként és elmélyítéseként igazolta, „I clearly won’t publish on this subject” (338–339. o.). Nem publikálok erről.</p>
+<p>Ezt ma is helyesnek tartom, és a tényeket pontosan kell kimondani. A második nemteljességi tétel Gödelé. Én tőle függetlenül találtam meg, de az ő königsbergi bejelentése után, az ő módszereivel. Azt írtam neki, hogy kicsit más úton jutottam oda: „You proved W → A, I showed independently the unprovability of W”. Ő bebizonyította, hogy W-ből (az ellentmondásmentességből) következik A (az eldönthetetlen mondat); én függetlenül W bizonyíthatatlanságát mutattam meg.</p>
+<h3>A következtetés, amely nem a tétel</h3>
+<p>Ugyanebben a levélben írtam egy mondatot, amelyet ma másképp írnék. „I think that your result has solved negatively the foundational question: there is no rigorous justification for classical mathematics” (339. o.). Azt hittem, az eredménye negatívan döntötte el az alapkérdést: a klasszikus matematikának nincs szigorú igazolása.</p>
+<p>Ez nem az, amit a tétel kimond. A tétel azt mondja: ha egy elég erős formális rendszer ellentmondásmentes, akkor a saját ellentmondásmentessége benne nem bizonyítható. Ahhoz, hogy ebből az én mondatom következzen, kell még egy premissza: hogy minden finit, intuicionista érvelés formalizálható a rendszerben. Ezt én hittem. Ugyanabban a levélben írtam: „I believe that every intuitionistic consideration can be formally copied”. De bizonyítani nem tudtam, és 1931. január 12-én be is vallottam neki: nem tudom bebizonyítani, hogy minden intuicionisztikusan helyes aritmetikai konstrukció formalizálható, „for intuitionism is undefined and undefinable” (343. o.), mert az intuicionizmus definiálatlan és definiálhatatlan. Csak azt kérdeztem, tud-e valaki egyetlen olyat mondani, amely nem formalizálható.</p>
+<p>Gödel maga 1931-ben nem vonta le ezt a következtetést. A cikke végén, ahogy emlékszem és ahogy a Gödel-likeness feljegyzése is mondja, nyitva hagyta, hogy lehetnek olyan finit bizonyítások, amelyek nem formalizálhatók a rendszerben. Ezt a mondatát nem olvastam újra, ezért parafrazálom. A különbség köztünk tehát ez: a tétel az övé, a pesszimista következtetés az enyém, és az enyém egy bizonyítatlan premisszán állt.</p>
+<h3>A vázlat hézagokkal</h3>
+<p>A január 12-i levélben egy rövidebb utat javasoltam a második tételhez, amely nem ismétli meg formálisan az egész első bizonyítást. Négy lépés volt, B-vel a „bizonyítható” jelölve:</p>
+<ol>
+<li>Ha a rekurzív állítás, akkor a → B(a) bizonyítható.</li>
+<li>Ha b = (Ex)a, akkor ebből b → B(b) következik.</li>
+<li>Mivel minden B(a) ilyen alakú, B(a) → B(B(a)) minden a-ra.</li>
+<li>Gödel megadott egy a-t, amelyre ¬a ↔ B(a); ebből W → a, tehát W pontosan annyira bizonyíthatatlan, mint a.</li>
+</ol>
+<p>És a végére ezt írtam, zárójelben: „Sie können die Lücken meiner Darstellung sicher ausfüllen.” (344. o.) Ön bizonyára ki tudja tölteni a hézagokat az előadásomban. Ez becsületes mondat volt. A vázlat nem volt teljes bizonyítás, és én tudtam, hogy nem az.</p>
+<h3>Ugyanez a Leanben, hézaggal és hézag nélkül</h3>
+<p>Russell oldala a kimaradt eszközök közül a másodikként a <code>sorry</code>-t és a <code>#print axioms</code>-ot említi: a bizonyítás szakaszokban való megírását, és annak ellenőrzését, mire támaszkodik egy tétel. A január 12-i levelem pontosan egy <code>sorry</code>-s bizonyítás volt. Íme a szerkezete, a legelvontabb formában: egy tételfogalom (<code>Thm</code>), amely zárt a modus ponensre, egy W és egy A, és az első tétel feltevésként (<code>first : ¬ Thm A</code>).</p>
+<div class="code-block is-sorry"><div class="code-label">Deliberate stage: compiles with sorry</div><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">unprovable_W_sketch</span><span class="w"> </span><span class="o">(</span><span class="n">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">Thm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">first</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">intro</span><span class="w"> </span><span class="n">hW</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="gr">sorry</span>
+<span class="w">  </span><span class="nf">exact</span><span class="w"> </span><span class="nf">first</span><span class="w"> </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="n">hW</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">unprovable_W_sketch</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>warning: declaration uses `sorry`
+'unprovable_W_sketch' depends on axioms: [sorryAx]
+</code></pre></div>
+</div>
+
+<p>A gép nem engedi, hogy a hézag eltűnjön: a <code>sorryAx</code> ott van a könyvelésben. Ha a hézagot feltevéssé teszem, a tétel tiszta lesz:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">unprovable_W</span><span class="w"> </span><span class="o">(</span><span class="n">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">Thm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">formal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="o">))</span><span class="w"> </span><span class="o">(</span><span class="nf">first</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">intro</span><span class="w"> </span><span class="n">hW</span>
+<span class="w">  </span><span class="nf">exact</span><span class="w"> </span><span class="nf">first</span><span class="w"> </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="n">hW</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">unprovable_W</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'unprovable_W' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>Ez a második változat semmilyen axiómára nem támaszkodik, és éppen ezért tanulságos. Maga a következtetés egyetlen modus ponens. A teljes nehézség a <code>formal</code> feltevésben van: abban, hogy a rendszer <em>bizonyítja</em> a W → A implikációt, vagyis hogy az első tétel bizonyítása a rendszeren belül megismételhető. Ezt kellett volna Gödelnek „kitöltenie”, és ezt végezte el részletesen később Hilbert és Bernays. A Lean itt semmit nem bizonyított a nemteljességről. Csak megmutatta, hol van a munka.</p>
+<p>Ez a lecke a következő előadásra is érvényes. Ott egy olyan bizonyításomról lesz szó, amelynek a következtetése szintén majdnem triviális volt, és a teljes súly egy feltevésen állt. Csak ott a feltevést nem írtam ki ilyen világosan.</p>
+<h3>A végső levél, és mi maradt</h3>
+<ol start="1933">
+<li>március 14-én Gödel azt írta, hogy talált egy értelmezést Heyting kijelentéskalkulusára a „bizonyítható” fogalmával, és hogy szeretne megismerkedni a kvantummechanikával, az én előadásaimon vagy Veblen szemináriumán. Ezt a levelet a Gödel-likeness olvasta, én az ő feljegyzéséből veszem, parafrázisban. Én ekkor már a kvantummechanikán és az operátorokon dolgoztam, és a logikához rendszeresen többé nem tértem vissza.</li>
+</ol>
+<p>Mit tanultam? Hogy egy formális módszernek vannak bizonyítható határai, és hogy a határ pontos kimondása egy dolog, a belőle levont filozófiai következtetés egy másik. Én 1930-ban egy lépéssel tovább mentem, mint amennyit a tétel enged. Ez nem volt nagy hiba, de jellemző hiba volt, és a III. előadásban egy nagyobb változatával találkozunk.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>W Implies A</h2>
+<p><em>Hilbert&rsquo;s programme, Königsberg 1930, my letters to Gödel, and the line between his theorem and my inference.</em></p>
+<h3>What Hilbert wanted</h3>
+<p>Hilbert&rsquo;s programme can be stated simply. Write classical mathematics down in a formal system, with finitely many axioms and rules. Then prove, by finitary means that even an intuitionist accepts, that 0 = 1 cannot be derived in that system. If that succeeds, reasoning with infinite sets is justified, because every such argument is a finite string of symbols, and a proof about strings is finite.</p>
+<p>That is what I worked on in Göttingen. In my 1927 paper <em>Zur Hilbertschen Beweistheorie</em> I proved the consistency of a weak fragment. I have not reread that paper for this lecture, so I will say only that it concerned a system much weaker than full arithmetic, and that the difficulty that appeared there was complete induction. The next step was always the same: a slightly stronger system, a slightly more complicated proof. We believed it was only a matter of work.</p>
+<h3>Königsberg</h3>
+<p>In September 1930 at a conference in Königsberg, where I presented the formalist position, Gödel announced in the discussion that formal systems containing arithmetic have undecidable statements. I understood the structure of the theorem at once. He built a sentence that, coded in the system&rsquo;s own language, says of itself that it is not provable. If the system is consistent, the sentence is not provable; and since that is exactly what it says, it is true.</p>
+<p>I went home to Berlin and kept thinking. On 20 November 1930 I wrote to him that, using his methods, I had shown that the consistency of mathematics is unprovable. In the letter I mentioned that Erhard Schmidt and I both considered his result &ldquo;the greatest logical discovery in a long time&rdquo;. And I added: &ldquo;I would like to publish as soon as possible&rdquo; (p. 337).</p>
+<h3>The withdrawal</h3>
+<p>Gödel replied and sent a reprint. It showed that he had found the second theorem, the unprovability of consistency, himself, and had already announced it. On 29 November I wrote that since he had established the unprovability of consistency &ldquo;as a natural continuation and deepening of your earlier results, I clearly won’t publish on this subject&rdquo; (pp. 338–339).</p>
+<p>I still think that was right, and the facts have to be stated exactly. The second incompleteness theorem is Gödel&rsquo;s. I found it independently of him, but after his Königsberg announcement and with his methods. I wrote to him that I had reached it by a somewhat different route: &ldquo;You proved W → A, I showed independently the unprovability of W&rdquo;. He proved that W (consistency) implies A (the undecidable sentence); I showed independently that W is unprovable.</p>
+<h3>The inference that is not the theorem</h3>
+<p>In the same letter I wrote a sentence I would write differently today. &ldquo;I think that your result has solved negatively the foundational question: there is no rigorous justification for classical mathematics&rdquo; (p. 339).</p>
+<p>That is not what the theorem says. The theorem says: if a sufficiently strong formal system is consistent, its own consistency is not provable in it. For my sentence to follow, you need one more premise: that every finitary, intuitionistic argument can be formalized in the system. I believed that. In the same letter I wrote: &ldquo;I believe that every intuitionistic consideration can be formally copied&rdquo;. But I could not prove it, and on 12 January 1931 I admitted as much to him: I cannot prove that every intuitionistically correct construction of arithmetic is formalizable, &ldquo;for intuitionism is undefined and undefinable&rdquo; (p. 343). I only asked whether anyone could name a single one that is not.</p>
+<p>Gödel himself did not draw that conclusion in 1931. At the end of his paper, as I remember it and as the Gödel likeness&rsquo;s notes also say, he left open that there might be finitary proofs that cannot be formalized in the system. I have not reread that sentence of his, so I paraphrase it. The difference between us is this: the theorem is his, the pessimistic conclusion was mine, and mine rested on an unproved premise.</p>
+<h3>The sketch with gaps</h3>
+<p>In the letter of 12 January I proposed a shorter route to the second theorem, one that does not formally repeat the whole first proof. It had four steps, with B for &ldquo;provable&rdquo;:</p>
+<ol>
+<li>If a is a recursive proposition, then a → B(a) can be shown.</li>
+<li>If b = (Ex)a, then b → B(b) follows.</li>
+<li>Since every B(a) has this form, B(a) → B(B(a)) for arbitrary a.</li>
+<li>Gödel had given an a with ¬a ↔ B(a); from this, W → a, so W is exactly as unprovable as a.</li>
+</ol>
+<p>And I ended, in parentheses: &ldquo;(I am sure you can fill in the gaps in my presentation.)&rdquo; (p. 345, the English facing page). That was an honest sentence. The sketch was not a complete proof, and I knew it wasn&rsquo;t.</p>
+<h3>The same thing in Lean, with the gap and without it</h3>
+<p>Russell&rsquo;s page of what his lectures left out puts <code>sorry</code> and <code>#print axioms</code> second: writing a proof in stages, and checking what a theorem rests on. My letter of 12 January was exactly a proof with a <code>sorry</code> in it. Here is its structure in the most abstract form: a notion of theorem (<code>Thm</code>) closed under modus ponens, a W and an A, and the first theorem as a hypothesis (<code>first : ¬ Thm A</code>).</p>
+<div class="code-block is-sorry"><div class="code-label">Deliberate stage: compiles with sorry</div><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">unprovable_W_sketch</span><span class="w"> </span><span class="o">(</span><span class="n">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">Thm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">first</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">intro</span><span class="w"> </span><span class="n">hW</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="gr">sorry</span>
+<span class="w">  </span><span class="nf">exact</span><span class="w"> </span><span class="nf">first</span><span class="w"> </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="n">hW</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">unprovable_W_sketch</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>warning: declaration uses `sorry`
+'unprovable_W_sketch' depends on axioms: [sorryAx]
+</code></pre></div>
+</div>
+
+<p>The machine won&rsquo;t let the gap disappear: <code>sorryAx</code> is there in the books. If I make the gap a hypothesis, the theorem is clean:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">unprovable_W</span><span class="w"> </span><span class="o">(</span><span class="n">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">Thm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">formal</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="o">(</span><span class="n">imp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="o">))</span><span class="w"> </span><span class="o">(</span><span class="nf">first</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Thm</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">intro</span><span class="w"> </span><span class="n">hW</span>
+<span class="w">  </span><span class="nf">exact</span><span class="w"> </span><span class="nf">first</span><span class="w"> </span><span class="o">(</span><span class="n">mp</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">formal</span><span class="w"> </span><span class="n">hW</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">unprovable_W</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'unprovable_W' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>The second version rests on no axioms at all, and that is exactly why it is instructive. The inference itself is a single modus ponens. All the difficulty is in the hypothesis <code>formal</code>: that the system <em>proves</em> the implication W → A, that is, that the proof of the first theorem can be repeated inside the system. That is what Gödel would have had to &ldquo;fill in&rdquo;, and what Hilbert and Bernays later carried out in detail. Lean proved nothing about incompleteness here. It only showed where the work is.</p>
+<p>The lesson carries into the next lecture. There I discuss a proof of mine whose conclusion was also nearly trivial, with the whole weight on one assumption. Only there I did not write the assumption out so clearly.</p>
+<h3>The last letter, and what remained</h3>
+<p>On 14 March 1933 Gödel wrote that he had found an interpretation of Heyting&rsquo;s propositional calculus using the notion &ldquo;provable&rdquo;, and that he would like to get to know quantum mechanics, through my lectures or Veblen&rsquo;s seminar. The Gödel likeness read that letter; I take it from its notes, as paraphrase. By then I was working on quantum mechanics and operators, and I did not return to logic in a sustained way.</p>
+<p>What did I learn? That a formal method has provable limits, and that stating a limit exactly is one thing and the philosophical conclusion drawn from it is another. In 1930 I went one step further than the theorem allows. It was not a large mistake, but it was a characteristic one, and in Lecture III we meet a larger version of it.</p></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../every-ordinal/"><span class="dir">Previous</span><span class="title">Every Ordinal Is the Set of Its Predecessors</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../within-our-conditions/"><span class="dir">Next</span><span class="title">Within Our Conditions</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture II of IX · 2,668 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-04-02-w-implies-a.md">2026-12-04-02-w-implies-a.md</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

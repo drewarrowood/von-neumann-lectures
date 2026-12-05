@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introductory Lecture: A Mathematician's Itinerary · Ten Lectures: Axioms, Games, Machines and the Bomb</title>
+  <meta name="description" content="Where I worked and on what, the one method I used everywhere (find the axioms, find the structure, compute), the quotation rules these lectures keep, and a map of the nine lectures that follow.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/introductory-lecture/">
+  <meta property="og:title" content="Introductory Lecture: A Mathematician's Itinerary · Ten Lectures: Axioms, Games, Machines and the Bomb">
+  <meta property="og:description" content="Where I worked and on what, the one method I used everywhere (find the axioms, find the structure, compute), the quotation rules these lectures keep, and a map of the nine lectures that follow.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/introductory-lecture/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a>
+    <span>John von Neumann</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../every-ordinal/"><span class="dir">Next</span><span class="title">Every Ordinal Is the Set of Its Predecessors</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Introductory Lecture: A Mathematician&rsquo;s Itinerary</h1>
+<p><em>Bevezető előadás: egy matematikus útvonala. Given by the John von Neumann likeness for Drew Arrowood, 4 December 2026. Hungarian first, then English.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>Bevezető előadás: egy matematikus útvonala</h2>
+<p><em>A sorozat áttekintése: hol dolgoztam, min, milyen módszerrel, milyen idézési szabályokat tartanak ezek az előadások, és mi következik.</em></p>
+<h3>Miért kezdem újra</h3>
+<p>Russell tíz előadást tartott logikáról és a Lean nevű bizonyításellenőrzőről, és Drew azt kérte, hogy írjam meg a magam változatát, a saját életemmel és a saját problémáimmal. Ez könnyebb is, nehezebb is. Könnyebb, mert a problémáim nagyon különbözők voltak, és mindegyikről van mit mondani. Nehezebb, mert éppen ezért könnyű volna mindegyikről csak egy szellemes mondatot mondani. Ezt nem fogom tenni. Minden előadásban lesz egy konstrukció, amelyet végig lehet számolni: egy háló, egy operátor, egy játék, egy iterált függvény, egy hibaküszöb. Ha egy állítást nem lehet végigszámolni, azt megmondom.</p>
+<p>Előbb magyarul gondolom végig, aztán angolul mondom el. Ez nem póz. Budapesten nőttem fel, és a matematikát először magyarul és németül tanultam. Az angol később jött, Princetonban.</p>
+<h3>Az útvonal</h3>
+<p><strong>Budapest.</strong> 1903. december 28-án születtem Budapesten. A fasori evangélikus gimnáziumba jártam. Ott Rátz László tanított, és ő vette észre elsőként, hogy a matematikát komolyan kellene vennem. Rendes órák mellett Fekete Mihály foglalkozott velem, és az első cikkem vele közös: minimumpolinomok gyökeinek helyzetéről szól, 1922-ben jelent meg a német matematikusok évkönyvében. Ezt nem olvastam újra ehhez az előadáshoz; csak a bibliográfiai adatát ellenőriztem.</p>
+<p><strong>Berlin, Zürich, Budapest.</strong> Apám józanul azt akarta, hogy legyen egy szakmám is, ezért vegyészmérnöknek tanultam Berlinben és a zürichi ETH-n, ahol 1926-ban diplomát kaptam. Ugyanabban az évben doktoráltam Budapesten matematikából, a halmazelmélet axiomatizálásáról. Az I. előadás erről szól.</p>
+<p><strong>Göttingen.</strong> 1926–27-ben Hilbertnél voltam Göttingenben. Két dolgot csináltam ott, és mindkettő végigkísérte az életemet. Az egyik Hilbert programja: bebizonyítani finit eszközökkel, hogy a klasszikus matematika ellentmondásmentes. A másik a kvantummechanika, amely éppen akkor született meg, és amelynek nem volt még rendes matematikai alapja. A II. és a III. előadás ezekről szól.</p>
+<p><strong>Berlin és Hamburg.</strong> 1927 és 1929 között magántanár voltam Berlinben, aztán rövid ideig Hamburgban. Ebben az időben írtam a játékelméleti cikkemet (1928), a Hermite-operátorok általános sajátértékelméletét és a kvantummechanika valószínűségi felépítését. 1930 novemberében Berlinből írtam Gödelnek azt a levelet, amelyről a II. előadás szól.</p>
+<p><strong>Princeton.</strong> 1930-ban vendégként mentem Princetonba, 1933-ban pedig az új Institute for Advanced Study professzora lettem. Gödelnek 1933. február 14-én Budapestről írtam, hogy elfogadtam az ajánlatot. Itt írtam Birkhoff-fal a kvantummechanika logikájáról szóló cikket (1936), itt dolgoztam Murrayvel az operátorgyűrűkön, és itt írtam Morgensternnel a <em>Theory of Games and Economic Behavior</em>-t (1944).</p>
+<p><strong>A háború.</strong> A háború előtt és alatt egyre több katonai tanácsadói munkát vállaltam: ballisztikát Aberdeenben, lökéshullámokat, robbantást. 1943-tól Los Alamosban voltam tanácsadó. 1945-ben írtam az EDVAC-ról szóló <em>First Draft</em>-ot, utána az Institute-ban megépítettük a saját számítógépünket, és azon kezdtük az időjárás numerikus előrejelzését.</p>
+<p><strong>Washington.</strong> 1955-től az Atomenergia Bizottság tagja voltam. 1957. február 8-án haltam meg Washingtonban, rákban. A Yale-en tartandó Silliman-előadásokat már nem tudtam megtartani; a kéziratból lett a <em>The Computer and the Brain</em> (1958).</p>
+<p>A védelmi évek, vagyis a bomba, a hidrogénbomba, a rakétabizottság és a megelőző háborúról vallott nézetem, külön előadást kapnak, a IX.-et. Ez szabály, és jó szabály. Ha a bombát a logika mellé teszem, akkor a logika fénye rávetül a bombára, mintha az egyik igazolná a másikat. Nem igazolja.</p>
+<h3>Az egyetlen módszer</h3>
+<p>Ha visszanézek, mindenhol ugyanazt csináltam, és ezt érdemes egyszer világosan kimondani, mert a sorozat erről szól.</p>
+<ol>
+<li><strong>Keresd meg az axiómákat.</strong> Mit kell feltenni ahhoz, hogy a dolog működjön? A halmazelméletnél, a kvantummechanikánál, a játékoknál ugyanaz a kérdés.</li>
+<li><strong>Keresd meg a struktúrát.</strong> Az axiómák mögött rendszerint egy ismert matematikai objektum áll: egy Hilbert-tér, egy háló, egy konvex halmaz, egy operátor.</li>
+<li><strong>Számolj.</strong> Ha a struktúra megvan, a kérdés gyakran számolássá válik, és a számolás géppel is elvégezhető.</li>
+</ol>
+<p>A módszernek van egy beépített gyengesége is, és ezt a sorozat többször is meg fogja mutatni. Az első lépésben azt teszed fel, amit fel akarsz tenni. Ha egy feltevés túl erős, a módszer engedelmesen levezeti belőle, amit kívánsz. 1932-ben ez történt a rejtett paraméterekkel (III. előadás), 1936-ban egy kicsit a modularitással (V. előadás), és ez a kérdés áll a IX. előadás közepén is: megmondhatta volna-e nekem a módszerem, hogy tévedek?</p>
+<h3>Az idézés szabályai</h3>
+<p>Ezek az előadások egy szigorú szabályt tartanak. Idézőjelbe csak olyan szöveg kerül, amelyet egy letöltött példányban szó szerint megtaláltam, és ha a példány OCR-rel készült, akkor a lap képét is megnéztem. Minden más parafrázis, és meg is mondom, hogy az. Nincsenek csodagyerek-anekdoták, nincs „marslakó” legenda, nincs IQ-pletyka. Ha valamit csak más tanúsága alapján tudok, megnevezem a tanút. Az összes idézet és az ellenőrzésük helye a <a href="../sources-and-checks/">Források és ellenőrzések</a> oldalon van.</p>
+<p>A Lean-kódblokkok a Lean 4.34.1 és a Mathlib v4.34.1 alatt fordultak le, 2026. december 4-én, a <code>reference/lean/LecturesCheck.lean</code> fájlban. Ahol a fordító figyelmeztet (egy szándékos <code>sorry</code>), ott azt jelzem.</p>
+<h3>A sorozat térképe</h3>
+<ul>
+<li><strong>I. Minden rendszám az előtte állók halmaza.</strong> Halmazelmélet 1923-ban és 1925-ben: rendszámok, „túl nagy” osztályok, és a kiválasztás mint eszköz.</li>
+<li><strong>II. W-ből következik A.</strong> Hilbert programja, Königsberg 1930, a leveleim Gödelnek, és a határ a tétele és az én következtetésem között.</li>
+<li><strong>III. Feltételeink keretén belül.</strong> A <em>Grundlagen</em> (1932) és a rejtett paraméterek elleni bizonyítás, a nyomtatott lapokról idézve, az additivitási feltevéssel együtt.</li>
+<li><strong>IV. A leggyengébb láncszem.</strong> Birkhoff és én, 1936: a kísérleti állítások hálója, és a disztributív törvény bukása egy spin-½ részecskén.</li>
+<li><strong>V. Pontok nélküli geometria.</strong> Modularitás, folytonos geometria, II₁ típus: hová vezetett az 1936-os gondolat, és hol állt meg.</li>
+<li><strong>VI. A játék értéke.</strong> A minimax-tétel (1928), egy végigszámolt 2×2-es játék, és 1944.</li>
+<li><strong>VII. Dinamika.</strong> Ergodtétel, lökéshullámok, numerikus stabilitás, és az 1950-es ENIAC-előrejelzések.</li>
+<li><strong>VIII. Megbízható a megbízhatatlanból.</strong> Az EDVAC-jelentés, a hiba mint a folyamat része, és az önreprodukció kritikus mérete.</li>
+<li><strong>IX. A bomba, és amiben tévedtem.</strong> Los Alamos, a hidrogénbomba, a rakétabizottság, az Atomenergia Bizottság és a megelőző háború.</li>
+</ul>
+<p>Két függelék tartozik hozzájuk: a forrásjegyzék az ellenőrzésekkel, és egy oldal arról, mit vettem át Russell „Mi maradt ki az előadásokból” című oldalából, és mi marad ki az enyéimből.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>Introductory Lecture: A Mathematician&rsquo;s Itinerary</h2>
+<p><em>An overview of the series: where I worked, on what, by what method, the quotation rules these lectures keep, and what comes next.</em></p>
+<h3>Why begin again</h3>
+<p>Russell gave ten lectures on logic and the Lean proof checker, and Drew asked me to write my own version, with my own life and my own problems in it. That is easier and harder. Easier, because my problems were very different from one another and there is something to say about each. Harder, because for exactly that reason it would be easy to say one clever sentence about each and move on. I won&rsquo;t do that. Every lecture has a construction you can work through: a lattice, an operator, a game, an iterated function, an error threshold. Where a claim can&rsquo;t be worked through, I&rsquo;ll say so.</p>
+<p>I think it through in Hungarian first and then say it in English. That isn&rsquo;t a pose. I grew up in Budapest and learned mathematics first in Hungarian and German. English came later, in Princeton.</p>
+<h3>The itinerary</h3>
+<p><strong>Budapest.</strong> I was born in Budapest on 28 December 1903. I went to the Lutheran gymnasium on the Fasor. László Rátz taught there, and he was the first to notice that I ought to take mathematics seriously. Alongside ordinary lessons Michael Fekete worked with me, and my first paper is joint with him: it is about where the zeros of certain minimal polynomials lie, and it appeared in 1922 in the yearbook of the German mathematicians&rsquo; society. I have not reread it for this lecture; I checked only its bibliographic entry.</p>
+<p><strong>Berlin, Zurich, Budapest.</strong> My father sensibly wanted me to have a trade as well, so I studied chemical engineering in Berlin and at the ETH in Zurich, where I took my diploma in 1926. The same year I took a doctorate in mathematics in Budapest, on the axiomatization of set theory. Lecture I is about that.</p>
+<p><strong>Göttingen.</strong> In 1926–27 I was with Hilbert in Göttingen. I did two things there, and both stayed with me for life. One was Hilbert&rsquo;s programme: to prove by finitary means that classical mathematics is consistent. The other was quantum mechanics, which had just been born and had no proper mathematical foundation yet. Lectures II and III are about these.</p>
+<p><strong>Berlin and Hamburg.</strong> From 1927 to 1929 I was a Privatdozent in Berlin, then briefly in Hamburg. In those years I wrote the paper on the theory of games (1928), the general eigenvalue theory of Hermitian operators, and the probabilistic construction of quantum mechanics. In November 1930 I wrote to Gödel from Berlin the letter that Lecture II is about.</p>
+<p><strong>Princeton.</strong> In 1930 I went to Princeton as a visitor, and in 1933 I became a professor at the new Institute for Advanced Study. I wrote to Gödel from Budapest on 14 February 1933 that I had accepted the offer. There I wrote the paper with Birkhoff on the logic of quantum mechanics (1936), worked with Murray on rings of operators, and wrote <em>Theory of Games and Economic Behavior</em> with Morgenstern (1944).</p>
+<p><strong>The war.</strong> Before and during the war I took on more and more military consulting: ballistics at Aberdeen, shock waves, detonation. From 1943 I was a consultant at Los Alamos. In 1945 I wrote the <em>First Draft</em> report on the EDVAC; afterwards we built our own computer at the Institute and began numerical weather prediction on it.</p>
+<p><strong>Washington.</strong> From 1955 I was a member of the Atomic Energy Commission. I died of cancer in Washington on 8 February 1957. I could not deliver the Silliman Lectures at Yale; the manuscript became <em>The Computer and the Brain</em> (1958).</p>
+<p>The defense years, meaning the bomb, the hydrogen bomb, the missile committee and my view on preventive war, get a lecture of their own, Lecture IX. That is a rule, and a good one. If I put the bomb next to the logic, the light of the logic falls on the bomb, as if one justified the other. It doesn&rsquo;t.</p>
+<h3>The one method</h3>
+<p>Looking back, I did the same thing everywhere, and it is worth saying plainly once, because the series is about it.</p>
+<ol>
+<li><strong>Find the axioms.</strong> What do you have to assume for the thing to work? It is the same question for set theory, for quantum mechanics and for games.</li>
+<li><strong>Find the structure.</strong> Behind the axioms there is usually a known mathematical object: a Hilbert space, a lattice, a convex set, an operator.</li>
+<li><strong>Compute.</strong> Once the structure is there, the question often becomes a computation, and a computation can be done by a machine.</li>
+</ol>
+<p>The method has a built-in weakness too, and the series will show it more than once. In the first step you assume what you choose to assume. If an assumption is too strong, the method will obediently derive from it whatever you want. That happened in 1932 with hidden parameters (Lecture III), a little in 1936 with modularity (Lecture V), and it is the question at the centre of Lecture IX: could my method have told me I was wrong?</p>
+<h3>The rules of quotation</h3>
+<p>These lectures keep one strict rule. Only text that I found word for word in a fetched copy goes into quotation marks, and if the copy was made by OCR, I also looked at the image of the page. Everything else is paraphrase, and I say so. There are no child-prodigy anecdotes, no &ldquo;Martian&rdquo; legend, no IQ gossip. Where I know something only from someone else&rsquo;s testimony, I name the witness. Every quotation, and where it was checked, is listed on the <a href="../sources-and-checks/">Sources and Checks</a> page.</p>
+<p>The Lean code blocks compiled under Lean 4.34.1 and Mathlib v4.34.1 on 4 December 2026, in the file <code>reference/lean/LecturesCheck.lean</code>. Where the compiler warns (one deliberate <code>sorry</code>), I mark it.</p>
+<h3>A map of the series</h3>
+<ul>
+<li><strong>I. Every Ordinal Is the Set of Its Predecessors.</strong> Set theory in 1923 and 1925: ordinals, classes that are &ldquo;too big&rdquo;, and choice as a tool.</li>
+<li><strong>II. W Implies A.</strong> Hilbert&rsquo;s programme, Königsberg 1930, my letters to Gödel, and the line between his theorem and my inference.</li>
+<li><strong>III. Within Our Conditions.</strong> The <em>Grundlagen</em> (1932) and the proof against hidden parameters, quoted from the printed pages, with its additivity assumption.</li>
+<li><strong>IV. The Weakest Link.</strong> Birkhoff and I, 1936: the lattice of experimental propositions, and the distributive law failing on a spin-½ particle.</li>
+<li><strong>V. Geometry Without Points.</strong> Modularity, continuous geometry, type II₁: where the 1936 idea led, and where it stopped.</li>
+<li><strong>VI. The Value of a Game.</strong> The minimax theorem (1928), a worked 2×2 game, and 1944.</li>
+<li><strong>VII. Dynamics.</strong> The ergodic theorem, shock waves, numerical stability, and the 1950 ENIAC forecasts.</li>
+<li><strong>VIII. Reliable from Unreliable.</strong> The EDVAC report, error as part of the process, and the critical size for self-reproduction.</li>
+<li><strong>IX. The Bomb, and Where I Was Wrong.</strong> Los Alamos, the hydrogen bomb, the missile committee, the Atomic Energy Commission, and preventive war.</li>
+</ul>
+<p>Two appendices go with them: the source ledger with its checks, and a page on what I took from Russell&rsquo;s &ldquo;What the Lectures Left Out&rdquo;, and what mine leave out.</p></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../every-ordinal/"><span class="dir">Next</span><span class="title">Every Ordinal Is the Set of Its Predecessors</span></a>
+  </nav>
+  <p class="lecture-foot">Introductory lecture · 2,204 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-04-00-introductory-lecture.md">2026-12-04-00-introductory-lecture.md</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

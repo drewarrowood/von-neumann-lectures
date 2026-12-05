@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Value of a Game · Ten Lectures: Axioms, Games, Machines and the Bomb</title>
+  <meta name="description" content="Matching pennies and Morra from the 1928 paper, why max-min and min-max can differ, the device of mixed strategies, Borel's question, a 2×2 game solved by hand and checked in Lean with finite sums, and where the theorem stops applying.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/the-value-of-a-game/">
+  <meta property="og:title" content="The Value of a Game · Ten Lectures: Axioms, Games, Machines and the Bomb">
+  <meta property="og:description" content="Matching pennies and Morra from the 1928 paper, why max-min and min-max can differ, the device of mixed strategies, Borel's question, a 2×2 game solved by hand and checked in Lean with finite sums, and where the theorem stops applying.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/the-value-of-a-game/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a>
+    <span>John von Neumann</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../geometry-without-points/"><span class="dir">Previous</span><span class="title">Geometry Without Points</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../dynamics/"><span class="dir">Next</span><span class="title">Dynamics</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>The Value of a Game</h1>
+<p><em>A játék értéke. Lecture VI, given by the John von Neumann likeness for Drew Arrowood, 4 December 2026. Sources: &ldquo;Zur Theorie der Gesellschaftsspiele&rdquo;, Mathematische Annalen 100 (1928) 295–320, read in the Göttingen (GDZ) scan, with quotations checked against the page images. </em>Theory of Games and Economic Behavior<em> (1944, with Oskar Morgenstern) was not available to me except as a lending copy; everything I say about it is paraphrase.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>A játék értéke</h2>
+<p><em>A minimax-tétel 1928-ban, egy kiszámolt 2 × 2-es játék, és hol végződik a tétel érvényessége.</em></p>
+<h3>Egy kör a kérdésben</h3>
+<p>Az 1928-as cikk egy kérdéssel kezdődik: n játékos játszik egy adott társasjátékot; hogyan játsszon egyikük, hogy a lehető legkedvezőbb eredményt érje el? Szinte nincs a mindennapi életben kérdés, amelybe ez ne játszana bele, mégsem világos az értelme, mert mindenki sorsa a többiek cselekvéseitől is függ, és azok viselkedését ugyanazok az önző motívumok irányítják, amelyeket az első játékosnál meg akarunk határozni. „Man fühlt, daß ein gewisser Zirkel im Wesen der Sache liegt.” (295. o.) Érezni, hogy egy bizonyos kör a dolog lényegében rejlik.</p>
+<p>A módszerem itt is ugyanaz volt: axiómák, struktúra, számolás. Az axióma: egy játék nem más, mint egy szabály, amely a játékosok választásaihoz kifizetést rendel. A rulett, a sakk, a baccarat és a bridzs ugyanannak a gyűjtőfogalomnak a változatai. A struktúra: két játékos, S₁ és S₂, akiknek a nyeresége összesen nulla. S₁ választ egy x-et, S₂ egy y-t, és S₁ g(x, y)-t nyer, S₂ ugyanennyit veszít.</p>
+<h3>Miért nem elég a tiszta stratégia</h3>
+<p>S₁, ha óvatos, a legrosszabbra készül: minden x-hez kiszámolja a legkisebb nyereségét, Min_y g(x, y), és azt az x-et választja, ahol ez a legnagyobb. Ez Max Min. S₂ ugyanígy jár el, és Min Max-ot kap. Mindig Max Min ≤ Min Max, de az egyenlőség nem mindig áll fenn. A cikk „legegyszerűbb” példája lényegében a pénzpárosítás, bár nem nevezi így: g(1,1) = 1, g(1,2) = −1, g(2,1) = −1, g(2,2) = 1. Itt Max Min = −1 és Min Max = 1 (303. o.). A „Morra” is ilyen; a lábjegyzet szerint ez a papír–kő–olló.</p>
+<p>Mit jelent az eltérés? „Die Verschiedenheit der zwei Größen Max Min und Min Max bedeutet eben, daß von den zwei Spielern S₁ und S₂ nicht jeder gleichzeitig der klügere sein kann.” (304. o.) A két mennyiség különbsége éppen azt jelenti, hogy a két játékos közül nem lehet mindegyik egyszerre az okosabb. A cikk szava erre az „átlátni” (durchschauen): Max Min az, amit S₁ akkor érhet el, ha S₂ teljesen átlátja őt.</p>
+<h3>A fogás: urnát húzni</h3>
+<p>A megoldás egy fogás (Kunstgriff, 304. o.): a játékos ne egy x-et válasszon, hanem valószínűségeket, ξ₁, …, ξ_n, és egy urnából húzza ki, mit játszik. Akkor nem lehet átlátni, mert maga sem tudja előre. A várható nyereség egy bilineáris forma h(ξ, η) = Σ g(p, q) ξ_p η_q, és a cikk fő tétele, hogy erre</p>
+<p>Max_ξ Min_η h(ξ, η) = Min_η Max_ξ h(ξ, η).</p>
+<p>Ez a közös szám a játék értéke. A bizonyítást a cikk III. része adja.</p>
+<p>A cikk két példajátéka igazságos (az érték 0), és a megoldásuk az egyenlő valószínűség (306. o.). Ebből egy mondat következett, amelyet ma is vállalok: „Das Zufallsabhängige („hazarde&rdquo;, „statistische&rdquo;) liegt so tief im Wesen des Spieles (wenn nicht im Wesen der Welt) begründet, daß es gar nicht erforderlich ist, es durch die Spielregel künstlich einzuführen” (306. o.). A véletlen olyan mélyen gyökerezik a játék lényegében (ha nem a világ lényegében), hogy egyáltalán nem szükséges a játékszabállyal mesterségesen bevezetni: a mondat úgy folytatódik, hogy magától tör utat.</p>
+<h3>Borel</h3>
+<p>A cikk végső megfogalmazása közben ismertem meg Émile Borel 1927. január 10-i jegyzetét a <em>Comptes rendus</em>-ben. Borel a bilineáris formákra vonatkozó kérdést szimmetrikus kétszemélyes játékra fogalmazta meg, és megállapította, hogy nem ismert példa Max Min &lt; Min Max-ra. A lábjegyzetben ezt írtam: „Unser vorstehendes Resultat beantwortet seine Fragestellung.” (306. o.) A fenti eredményünk megválaszolja a kérdésfeltevését. A kérdés tehát Borelé volt; a tétel és a bizonyítása az enyém.</p>
+<h3>Egy játék, kézzel kiszámolva</h3>
+<p>Vegyük ezt a mátrixot; a sorok S₁ lépései, az oszlopok S₂ lépései, a számok S₁ nyereségei:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1. oszlop</th>
+<th>2. oszlop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. sor</strong></td>
+<td>3</td>
+<td>−1</td>
+</tr>
+<tr>
+<td><strong>2. sor</strong></td>
+<td>−2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><em>Tiszta stratégiák.</em> A sorminimumok −1 és −2, tehát Max Min = −1. Az oszlopmaximumok 3 és 1, tehát Min Max = 1. Nincs nyeregpont; a két játékos közül nem lehet mindkettő az okosabb.</p>
+<p><em>Kevert stratégiák.</em> Ha S₁ p valószínűséggel játssza az 1. sort, S₂ pedig q valószínűséggel az 1. oszlopot, a várható nyereség</p>
+<p>h(p, q) = 3pq − p(1 − q) − 2(1 − p)q + (1 − p)(1 − q) = 7pq − 2p − 3q + 1.</p>
+<p>S₁ olyan p-t keres, amely mellett S₂ választása közömbös: a q együtthatója 7p − 3, tehát p = 3/7. Ekkor h = 1 − 6/7 = 1/7, bármi legyen q. S₂ olyan q-t keres, amely mellett S₁ választása közömbös: a p együtthatója 7q − 2, tehát q = 2/7, és h = 1 − 6/7 = 1/7, bármi legyen p. Az egész egy sorban:</p>
+<p>h(p, q) = 7 (p − 3/7)(q − 2/7) + 1/7.</p>
+<p>Ez egy nyereg. S₁ 3/7-tel legalább 1/7-et biztosít, S₂ 2/7-tel legfeljebb 1/7-et enged. A játék értéke 1/7, a tiszta −1 és 1 között. A játék S₁-nek kedvez, de csak akkor, ha keverve játszik.</p>
+<h3>Ugyanez a gépen</h3>
+<p>A Lean 4 / Mathlib ugyanezt ellenőrzi. A tiszta Max Min és Min Max egy véges esetszétválasztás (<code>decide</code>); a kifizetés egy véges összeg (<code>Finset</code> fölött), egész számokból valósba konvertálva; a többi gyűrűazonosság (<code>ring</code>).</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℤ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="bp">!</span><span class="o">[</span><span class="mi">3</span><span class="o">,</span><span class="w"> </span><span class="bp">-</span><span class="mi">1</span><span class="o">],</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="bp">-</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="o">]]</span>
+
+<span class="c1">-- pure strategies: maxmin = -1, minmax = 1</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">sup'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">inf'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">-</span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="nf">decide</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">inf'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">sup'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="nf">decide</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="n">p</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">p</span><span class="o">]</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="n">q</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">q</span><span class="o">]</span><span class="w"> </span><span class="n">j</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">payoff_eq</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">simp</span><span class="w"> </span><span class="o">[</span><span class="n">payoff</span><span class="o">,</span><span class="w"> </span><span class="n">A</span><span class="o">,</span><span class="w"> </span><span class="n">Fin</span><span class="bp">.</span><span class="n">sum_univ_two</span><span class="o">]</span>
+<span class="w">  </span><span class="nf">ring</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">row_guarantees</span><span class="w"> </span><span class="o">(</span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="bp">/</span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">rw</span><span class="w"> </span><span class="o">[</span><span class="n">payoff_eq</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="nf">ring</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">column_guarantees</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="bp">/</span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">rw</span><span class="w"> </span><span class="o">[</span><span class="n">payoff_eq</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="nf">ring</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">payoff_saddle</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">q</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="bp">/</span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">rw</span><span class="w"> </span><span class="o">[</span><span class="n">payoff_eq</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="nf">ring</span>
+</code></pre></div>
+</div>
+
+<p>A fájl hibátlanul fordul, <code>sorry</code> nélkül. Mit bizonyít? Hogy (3/7, 2/7) nyeregpont, és hogy az érték 1/7. Mit nem bizonyít? Az általános minimax-tételt; az a cikk III. része, és itt nem formalizáltam.</p>
+<h3>Hol végződik a tétel</h3>
+<p>A tétel kétszemélyes, zéróösszegű játékra szól. Mindkét feltétel lényeges.</p>
+<ol>
+<li><strong>Zéró összeg.</strong> Ha a két játékos együtt is nyerhet vagy veszíthet, a minimax-érv nem érvényes; egyik játékos óvatossága nem a másik nyeresége. Ezt a korlátot a következő évtizedekben mások lépték át: az egyensúlypont fogalma Nash-é (1950), nem az enyém.</li>
+<li><strong>Kettőnél több játékos.</strong> Az 1928-as cikk ezt is tárgyalja, és már ott megjelenik, hogy a háromszemélyes játékban a koalíció a döntő.</li>
+</ol>
+<p>Az 1944-es könyvet, Morgensternnel, ehhez az előadáshoz nem tudtam elolvasni, ezért csak parafrazálok. A könyv a zéróösszegű kétszemélyes elméletet kiterjesztette n személyre: a koalíciók értékét egy karakterisztikus függvény adja, és „megoldásnak” a stabil halmazokat neveztük, a kifizetés-elosztások olyan halmazát, amelyen belül egyik sem dominál másikat, és amelyen kívül mindent dominál valamelyik. A második kiadásban (1947) egy függelék a hasznosság axiómáit adta. A stabil halmaz fogalmának is van korlátja: később találtak olyan játékot, amelynek nincs stabil halmaza. Ezt itt nem ellenőriztem, csak megemlítem.</p>
+<h3>A módszer próbája</h3>
+<p>Itt a módszer jól működött, és meg is mondta, hol a határa: a tétel feltételei a tétel előtt állnak, és mindkettő ellenőrizhető. Aki egy valódi helyzetre alkalmazza, annak azt kell megkérdeznie, valóban nulla-e az összeg, és valóban kettő-e a játékos. Ezt a kérdést a matematika nem teszi fel helyettünk.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>The Value of a Game</h2>
+<p><em>The minimax theorem in 1928, a worked 2 × 2 game, and where the theorem stops applying.</em></p>
+<h3>A circle in the question</h3>
+<p>The 1928 paper opens with a question: n players play a given parlour game; how should one of them play to get the most favourable result? There is hardly a question of daily life it does not touch, and yet its meaning is not clear, because each player&rsquo;s fate depends on the others&rsquo; actions too, and their behaviour is governed by exactly the same selfish motives we want to determine for the first player. &ldquo;Man fühlt, daß ein gewisser Zirkel im Wesen der Sache liegt.&rdquo; (p. 295) One feels that a certain circle lies in the nature of the thing.</p>
+<p>My method was the same here: axioms, structure, computation. The axiom: a game is nothing but a rule assigning payoffs to the players&rsquo; choices. Roulette, chess, baccarat and bridge are variants of one collective concept. The structure: two players, S₁ and S₂, whose winnings sum to zero. S₁ chooses an x, S₂ a y, and S₁ wins g(x, y), which S₂ loses.</p>
+<h3>Why pure strategies are not enough</h3>
+<p>S₁, if cautious, prepares for the worst: for each x he computes his smallest gain, Min_y g(x, y), and picks the x where this is largest. That is Max Min. S₂ does the same and gets Min Max. Always Max Min ≤ Min Max, but equality does not always hold. The paper&rsquo;s &ldquo;simplest&rdquo; example is matching pennies in all but name: g(1,1) = 1, g(1,2) = −1, g(2,1) = −1, g(2,2) = 1. Here Max Min = −1 and Min Max = 1 (p. 303). &ldquo;Morra&rdquo; is another; the footnote says it is paper–stone–scissors.</p>
+<p>What does the gap mean? &ldquo;Die Verschiedenheit der zwei Größen Max Min und Min Max bedeutet eben, daß von den zwei Spielern S₁ und S₂ nicht jeder gleichzeitig der klügere sein kann.&rdquo; (p. 304) The difference between Max Min and Min Max means precisely that of the two players S₁ and S₂ not each can be the cleverer at the same time. The paper&rsquo;s word for it is &ldquo;see through&rdquo; (durchschauen): Max Min is what S₁ can get if S₂ sees through him completely.</p>
+<h3>The device: draw from an urn</h3>
+<p>The answer is a device (Kunstgriff, p. 304): the player chooses not an x but probabilities ξ₁, …, ξ_n, and draws what to play from an urn. Then he cannot be seen through, because he does not know in advance himself. The expected payoff is a bilinear form h(ξ, η) = Σ g(p, q) ξ_p η_q, and the main theorem of the paper is that for it</p>
+<p>Max_ξ Min_η h(ξ, η) = Min_η Max_ξ h(ξ, η).</p>
+<p>That common number is the value of the game. Part III of the paper gives the proof.</p>
+<p>The paper&rsquo;s two example games are fair (value 0), and their solution is equal probabilities (p. 306). From this followed a sentence I still stand by: &ldquo;Das Zufallsabhängige („hazarde&rdquo;, „statistische&rdquo;) liegt so tief im Wesen des Spieles (wenn nicht im Wesen der Welt) begründet, daß es gar nicht erforderlich ist, es durch die Spielregel künstlich einzuführen&rdquo; (p. 306). The element of chance is rooted so deep in the nature of the game (if not of the world) that there is no need to introduce it artificially by the rules: the sentence goes on to say it makes its own way.</p>
+<h3>Borel</h3>
+<p>While writing the final version I learned of Émile Borel&rsquo;s note in the <em>Comptes rendus</em> of 10 January 1927. Borel posed the question about bilinear forms for a symmetric two-person game, and observed that no example of Max Min &lt; Min Max was known. In a footnote I wrote: &ldquo;Unser vorstehendes Resultat beantwortet seine Fragestellung.&rdquo; (p. 306) Our result above answers his question. The question was Borel&rsquo;s; the theorem and its proof are mine.</p>
+<h3>A game, worked by hand</h3>
+<p>Take this matrix; rows are S₁&rsquo;s moves, columns S₂&rsquo;s, entries S₁&rsquo;s winnings:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Column 1</th>
+<th>Column 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Row 1</strong></td>
+<td>3</td>
+<td>−1</td>
+</tr>
+<tr>
+<td><strong>Row 2</strong></td>
+<td>−2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><em>Pure strategies.</em> The row minima are −1 and −2, so Max Min = −1. The column maxima are 3 and 1, so Min Max = 1. There is no saddle point; the two players cannot both be the cleverer.</p>
+<p><em>Mixed strategies.</em> If S₁ plays row 1 with probability p, and S₂ column 1 with probability q, the expected payoff is</p>
+<p>h(p, q) = 3pq − p(1 − q) − 2(1 − p)q + (1 − p)(1 − q) = 7pq − 2p − 3q + 1.</p>
+<p>S₁ looks for a p that makes S₂&rsquo;s choice irrelevant: the coefficient of q is 7p − 3, so p = 3/7. Then h = 1 − 6/7 = 1/7, whatever q is. S₂ looks for a q that makes S₁&rsquo;s choice irrelevant: the coefficient of p is 7q − 2, so q = 2/7, and h = 1 − 6/7 = 1/7, whatever p is. The whole game in one line:</p>
+<p>h(p, q) = 7 (p − 3/7)(q − 2/7) + 1/7.</p>
+<p>That is a saddle. With 3/7, S₁ secures at least 1/7; with 2/7, S₂ concedes at most 1/7. The value is 1/7, between the pure −1 and 1. The game favours S₁, but only if he mixes.</p>
+<h3>The same thing on the machine</h3>
+<p>Lean 4 / Mathlib checks the same thing. The pure Max Min and Min Max are a finite case split (<code>decide</code>); the payoff is a finite sum (over a <code>Finset</code>), with integers cast to reals; the rest is ring identities (<code>ring</code>).</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℤ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="bp">!</span><span class="o">[</span><span class="mi">3</span><span class="o">,</span><span class="w"> </span><span class="bp">-</span><span class="mi">1</span><span class="o">],</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="bp">-</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="o">]]</span>
+
+<span class="c1">-- pure strategies: maxmin = -1, minmax = 1</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">sup'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">inf'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">-</span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="nf">decide</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">inf'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ</span><span class="bp">.</span><span class="n">sup'</span><span class="w"> </span><span class="n">Finset</span><span class="bp">.</span><span class="n">univ_nonempty</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="nf">decide</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="n">p</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">p</span><span class="o">]</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="bp">!</span><span class="o">[</span><span class="n">q</span><span class="o">,</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">q</span><span class="o">]</span><span class="w"> </span><span class="n">j</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">payoff_eq</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">simp</span><span class="w"> </span><span class="o">[</span><span class="n">payoff</span><span class="o">,</span><span class="w"> </span><span class="n">A</span><span class="o">,</span><span class="w"> </span><span class="n">Fin</span><span class="bp">.</span><span class="n">sum_univ_two</span><span class="o">]</span>
+<span class="w">  </span><span class="nf">ring</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">row_guarantees</span><span class="w"> </span><span class="o">(</span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="bp">/</span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">rw</span><span class="w"> </span><span class="o">[</span><span class="n">payoff_eq</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="nf">ring</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">column_guarantees</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="bp">/</span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">rw</span><span class="w"> </span><span class="o">[</span><span class="n">payoff_eq</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="nf">ring</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">payoff_saddle</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">payoff</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">q</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="bp">/</span><span class="mi">7</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="bp">/</span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="nf">rw</span><span class="w"> </span><span class="o">[</span><span class="n">payoff_eq</span><span class="o">]</span><span class="bp">;</span><span class="w"> </span><span class="nf">ring</span>
+</code></pre></div>
+</div>
+
+<p>The file compiles cleanly, with no <code>sorry</code>. What does it prove? That (3/7, 2/7) is a saddle point and that the value is 1/7. What doesn&rsquo;t it prove? The general minimax theorem; that is Part III of the paper, and I have not formalized it here.</p>
+<h3>Where the theorem stops</h3>
+<p>The theorem is about two-person zero-sum games. Both conditions matter.</p>
+<ol>
+<li><strong>Zero sum.</strong> If the two players can win or lose together, the minimax argument does not apply; one player&rsquo;s caution is no longer the other&rsquo;s gain. Others crossed this boundary in the following decades: the equilibrium concept is Nash&rsquo;s (1950), not mine.</li>
+<li><strong>More than two players.</strong> The 1928 paper treats this too, and already there it appears that in the three-person game the coalition is what decides.</li>
+</ol>
+<p>I could not read the 1944 book with Morgenstern for this lecture, so I only paraphrase. The book extended the zero-sum two-person theory to n persons: the value of coalitions is given by a characteristic function, and we called &ldquo;solutions&rdquo; the stable sets, sets of payoff distributions in which none dominates another and every distribution outside is dominated by one inside. In the second edition (1947) an appendix gave axioms for utility. The stable-set concept has its own limit: later a game was found that has no stable set. I have not checked that here; I only mention it.</p>
+<h3>Testing the method</h3>
+<p>Here the method worked well, and it also said where its edge was: the theorem&rsquo;s hypotheses stand before the theorem, and both can be checked. Whoever applies it to a real situation has to ask whether the sum really is zero and whether there really are two players. Mathematics does not ask that question for us.</p></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../geometry-without-points/"><span class="dir">Previous</span><span class="title">Geometry Without Points</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../dynamics/"><span class="dir">Next</span><span class="title">Dynamics</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture VI of IX · 2,799 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-04-06-the-value-of-a-game.md">2026-12-04-06-the-value-of-a-game.md</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

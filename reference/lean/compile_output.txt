@@ -1,0 +1,11 @@
+(lake notice about local changes in the shared Mathlib checkout omitted)
+'pick_mem' depends on axioms: [Classical.choice]
+/tmp/LecturesCheck.lean:17:8: warning: declaration uses `sorry`
+'unprovable_W_sketch' depends on axioms: [sorryAx]
+'unprovable_W' does not depend on any axioms
+'no_additive_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maj_iter_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m7.664s
+user	0m5.909s
+sys	0m3.348s

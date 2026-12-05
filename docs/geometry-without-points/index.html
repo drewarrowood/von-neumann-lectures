@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometry Without Points · Ten Lectures: Axioms, Games, Machines and the Bomb</title>
+  <meta name="description" content="Why we wanted the modular law, our own counterexample to it in Hilbert space, the 1936 PNAS note that removes the point from geometry, the dimension function that takes every value in [0,1], and an honest account of where the programme worked and where it stopped.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/geometry-without-points/">
+  <meta property="og:title" content="Geometry Without Points · Ten Lectures: Axioms, Games, Machines and the Bomb">
+  <meta property="og:description" content="Why we wanted the modular law, our own counterexample to it in Hilbert space, the 1936 PNAS note that removes the point from geometry, the dimension function that takes every value in [0,1], and an honest account of where the programme worked and where it stopped.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/geometry-without-points/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a>
+    <span>John von Neumann</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../the-weakest-link/"><span class="dir">Previous</span><span class="title">The Weakest Link</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../the-value-of-a-game/"><span class="dir">Next</span><span class="title">The Value of a Game</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Geometry Without Points</h1>
+<p><em>Pontok nélküli geometria. Lecture V, given by the John von Neumann likeness for Drew Arrowood, 4 December 2026. Sources: Birkhoff and von Neumann 1936 (§§11–18); &ldquo;Continuous Geometry&rdquo;, Proceedings of the National Academy of Sciences 22 (1936) 92–100, read in the PMC scan with quotations checked against the page images; Rédei&rsquo;s 2003 Lošinj talk, secondary, for the 1935 letter.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>Pontok nélküli geometria</h2>
+<p><em>Modularitás, folytonos geometria és II₁ típus: hová vezetett az 1936-os gondolat, és hol állt meg.</em></p>
+<h3>Miért akartuk a moduláris törvényt</h3>
+<p>Az előző előadásban a disztributív törvény megbukott, és a moduláris törvény (L5) megmaradt: ha a ≤ c, akkor a ∨ (b ∧ c) = (a ∨ b) ∧ c. Véges dimenzióban ez mindig igaz. A cikkünkben azért ragaszkodtunk hozzá, mert egy dimenziófüggvénnyel jár együtt. Ha van olyan d függvény, amely szigorúan növő (D1), és amelyre</p>
+<p>d(a) + d(b) = d(a ∧ b) + d(a ∨ b)   (D2),</p>
+<p>akkor a háló moduláris. Véges dimenzióban d az altér dimenziója, és D2 a jól ismert dimenzióképlet. Ezt írtuk: „Since conditions D1-D2 partially describe the formal properties of probability, the presence of condition L5 is closely related to the existence of an &ldquo;a priori thermo-dynamic weight of states.&rdquo; But it would be desirable to interpret L5 by simpler phenomenological properties of quantum physics.” (832–833. o.) A D1–D2 részben a valószínűség formális tulajdonságait írja le, ezért az L5 szorosan összefügg az állapotok „a priori termodinamikai súlyának” létezésével. De jó volna az L5-öt egyszerűbb fenomenológiai tulajdonságokkal értelmezni.</p>
+<p>Ez a második mondat fontos. Tudtuk, hogy az L5 formális okokból kell nekünk, és hogy fizikai értelmezése nincs.</p>
+<h3>A saját ellenpéldánk</h3>
+<p>Végtelen dimenzióban a zárt alterek hálója nem moduláris, és ezt mi magunk mutattuk meg, a ξ_{2n} + 10^{−n} ξ₁ + 10^{−2n} ξ_{2n+1} vektorokkal. „Thus in Hilbert space, one can find a counterexample to L5 of this type.” (832. o.) Tehát a Hilbert-térben található ilyen típusú ellenpélda az L5-re.</p>
+<p>Három lehetőség volt. Elfogadni a végtelen dimenziós Hilbert-teret, és feladni az L5-öt. Visszahúzódni véges dimenzióba, ahogy a cikk tette, „admitting frankly that the assumption is purely heuristic” (833. o.), őszintén bevallva, hogy a feltevés tisztán heurisztikus. Vagy keresni egy harmadik modellt, amely végtelen, és mégis moduláris. A cikk 15. paragrafusa ezt választotta: „Hankel&rsquo;s principle of the &ldquo;perseverance of formal laws&rdquo;” és a Hilbert-tér spektrálelméletének technikai elemzése egy folytonos dimenziójú modell felé visz, „which will be described by one of us in another paper” (836. o.). A 33. lábjegyzet még tovább ment: „These may be a more suitable frame for quantum theory, than Hilbert space.” Lehet, hogy ezek alkalmasabb keretet adnak a kvantumelmélethez, mint a Hilbert-tér.</p>
+<p>Ma fontos pontosan kimondani: a végtelen dimenziós alterek hálója <em>ortomoduláris</em>, de ez a szó nem szerepel a cikkünkben (mindkét OCR-példányban nulla találat). A cikk nem az ortomoduláris hálót ajánlotta, hanem a modulárisat, és ehhez ment el a Hilbert-téren túlra.</p>
+<h3>A „másik cikk”: pontok nélkül</h3>
+<p>A másik cikk a <em>Continuous Geometry</em> volt, a PNAS 1936-os kötetében. A kiindulópontja egy megfigyelés a geometria axiomatikájáról. Menger, Bergmann és Birkhoff munkái „show an unbroken trend away from the notion of the point” (93. o.), töretlen irányt mutatnak a pont fogalmától el. A pont, amely egykor a geometria alapfogalma volt, Birkhoff posztulátumaiban már meg sem jelenik; csak a levezetésben jön vissza, a láncfeltételen keresztül, amely kimondja, hogy egy szigorúan növő altérsorozat hossza nem lehet akármekkora.</p>
+<p>A célom ezt mondtam: „to complete the elimination of the notion of point (and line, and plane) from geometry” (93. o.), befejezni a pont (és az egyenes, és a sík) kiküszöbölését a geometriából. Birkhoff axiómáit meg kell tartani, a láncfeltétel kivételével, és hozzá kell adni néhány folytonossági feltételt. Kiderült, hogy a moduláris axióma itt is döntő szerepet játszik, és hogy létezik egy egyértelmű numerikus dimenziófüggvény, „but all real numbers must be permitted as its values” (93. o.), de értékként minden valós számot meg kell engedni. Normálva az értékkészlet vagy a 0, 1/n, 2/n, …, 1 halmaz, ami az (n − 1)-dimenziós projektív geometriának felel meg, vagy az egész [0, 1] intervallum. „The latter case corresponds to an entirely new type of geometry, in which the classical notions of points, lines, planes, etc., are absent.” Az utóbbi eset egy teljesen új típusú geometriának felel meg, amelyben nincsenek pontok, egyenesek, síkok.</p>
+<p>Két adósságot is bevallottam a cikkben. Az érdeklődésem a pontok nélküli geometriák iránt J. W. Alexander egy megjegyzéséből eredt, aki hasonló programot fogalmazott meg a halmazelméletre. És az egész bizonyos mértékig „the abstract formulation of those researches on Hilbert space” (94. o.), a Murrayvel közös operátorgyűrű-kutatások absztrakt megfogalmazása.</p>
+<h3>Egy határérték, amely kiszámolható</h3>
+<p>Hogyan lehet olyan dimenzió, amely minden értéket felvesz [0, 1]-ben? Egy konkrét konstrukció, és ebben az előadásban ez a „határérték”.</p>
+<p>Vegyük az n × n-es komplex mátrixokat, M_n(ℂ). Egy P vetítés normált dimenziója d(P) = rang(P)/n, vagyis a normált nyom. Az értékek 0, 1/n, …, 1, pontosan a PNAS-cikk első esete. Most ágyazzuk be M_2-t M_4-be, M_4-et M_8-ba, és így tovább, az A ↦ A ⊗ I leképezéssel. A normált nyom ezt a beágyazást megőrzi: egy rang-1 vetítés M_2-ben ½ dimenziójú, és M_4-be ágyazva rang-2 vetítés lesz, szintén ½ dimenzióval. Az elérhető dimenziók tehát a k/2^m diadikus racionálisok, és ezek sűrűek [0, 1]-ben. A megfelelő lezárás után, amelyet itt nem végzek el, egy olyan operátorgyűrűt kapunk, amelyben a vetítések dimenziója az egész [0, 1]-et kitölti. Ez a II₁ típusú faktor, a Murrayvel közös cikkek tárgya. Ezeket a cikkeket nem olvastam újra ehhez az előadáshoz; a konstrukció vázlatát a saját szavaimmal adom.</p>
+<p>A II₁ faktor vetítéseinek hálója moduláris és ortokomplementált, és a dimenziója egy nyom, amely D2-t teljesíti. Pontosan az, amit 1936-ban kerestünk. A közönséges Hilbert-tér, az I∞ típus, ebben az értelemben rosszabb: a dimenzió ott 0, 1, 2, …, ∞, és a modularitás megbukik.</p>
+<h3>Az 1935-ös levél, parafrázisban</h3>
+<p>1935 novemberében írtam Birkhoffnak egy levelet erről. A levelet Rédei Miklós adta ki a <em>Selected Letters</em> kötetben, amelyet nem olvastam; a szövegét csak Rédei egy 2003-as előadásának diáiról ismerem, másodkézből. A dátum sem biztos: a diákon november 13. áll, másutt november 3. Ezért parafrazálom. A levélben bevallom, hogy már nem hiszek feltétlenül a Hilbert-térben. A Hilbert-tér az euklideszi tér általánosításából jött, a <em>vektorokat</em> tekintve lényegesnek; de a fenomenológiailag adott alapfogalom a <em>tulajdonságok</em>, vagyis a zárt alterek, és az állapotok ezekből származtathatók. Ha az alterek <em>hálóját</em> általánosítjuk végtelen dimenzióra, a moduláris szabályt megtartva, Murray és az én „II₁ esetünket” kapjuk, nem a Hilbert-teret, amely az „I∞ eset”. A levél tehát nem veti el a hálót: éppen a hálót teszi előre, és az állapotokat másodiknak.</p>
+<h3>Hol működött, és hol állt meg</h3>
+<p><strong>Működött.</strong></p>
+<ul>
+<li>A kijelentések mint vetítések, a ≤, ∧ és ′ műveletekkel, ma a kvantummechanika eseményszerkezetének szokásos olvasata.</li>
+<li>Gleason 1957-ben bebizonyította, hogy ha dim H &gt; 2, akkor a zárt alterek hálóján minden megszámlálhatóan additív valószínűségi mérték μ(P) = Tr(WP) alakú egy W sűrűségoperátorral. <strong>Ez Gleason tétele, nem az enyém.</strong> A háló felől visszakapja az állapotokat, és ez a háló-központú nézet egyik legszebb igazolása.</li>
+<li>A folytonos geometria és a II₁ faktorok maradandó matematika lettek.</li>
+</ul>
+<p><strong>Megállt.</strong></p>
+<ol>
+<li>A fizika megtartotta az I∞ típust, a közönséges Hilbert-teret. A moduláris háló nem lépett a helyébe.</li>
+<li>A II₁ dimenziófüggvénye egy nyom. Rédei olvasata szerint, amelyet parafrazálok, a nyom érzéketlen a nem-felcserélhetőségre; így az egyetlen valószínűség, amelyet a modularitás ad, éppen azt hagyja figyelmen kívül, ami kvantumos. Ezt az előző előadás számolása is mutatja: egy <em>állapot</em> nem teljesíti D2-t a nem felcserélhető párokon, a <em>dimenzió</em> igen. A dimenzió tehát nem állapot.</li>
+<li>Az L5 fizikai értelmét soha nem találtuk meg. A cikk utolsó kérdése ez volt: „What simple and plausible physical motivation is there for condition L5?” (18. §). Milyen egyszerű és elfogadható fizikai indoka van az L5 feltételnek? Nem válaszoltunk rá.</li>
+</ol>
+<h3>A módszer korlátja</h3>
+<p>Ez a módszerem egy finomabb korlátja. A „keresd meg a struktúrát” lépésben egy formális elvre támaszkodtunk, Hankel elvére, hogy a formális törvényeket meg kell őrizni. Ez a matematikában gyakran jó tanács, és itt is jó matematikát hozott. A fizikában nem volt érv. A módszer megmondta nekünk, amit tudni lehetett: a 18. paragrafusban mi magunk írtuk le, hogy az L5-nek nincs fizikai indoka. Mi mégis megtartottuk, mert szép volt.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>Geometry Without Points</h2>
+<p><em>Modularity, continuous geometry and type II₁: where the 1936 idea led, and where it stopped.</em></p>
+<h3>Why we wanted the modular law</h3>
+<p>In the last lecture the distributive law failed and the modular law (L5) survived: if a ≤ c, then a ∨ (b ∧ c) = (a ∨ b) ∧ c. In finite dimension it always holds. In our paper we held on to it because it comes with a dimension function. If there is a function d that is strictly increasing (D1) and satisfies</p>
+<p>d(a) + d(b) = d(a ∧ b) + d(a ∨ b)   (D2),</p>
+<p>then the lattice is modular. In finite dimension d is the dimension of the subspace, and D2 is the familiar dimension formula. We wrote: &ldquo;Since conditions D1-D2 partially describe the formal properties of probability, the presence of condition L5 is closely related to the existence of an &ldquo;a priori thermo-dynamic weight of states.&rdquo; But it would be desirable to interpret L5 by simpler phenomenological properties of quantum physics.&rdquo; (pp. 832–833)</p>
+<p>The second sentence matters. We knew that we needed L5 for formal reasons, and that it had no physical interpretation.</p>
+<h3>Our own counterexample</h3>
+<p>In infinite dimension the lattice of closed subspaces is not modular, and we showed it ourselves, with the vectors ξ_{2n} + 10^{−n} ξ₁ + 10^{−2n} ξ_{2n+1}. &ldquo;Thus in Hilbert space, one can find a counterexample to L5 of this type.&rdquo; (p. 832)</p>
+<p>There were three options. Accept infinite-dimensional Hilbert space and give up L5. Retreat to finite dimension, as the paper did, &ldquo;admitting frankly that the assumption is purely heuristic&rdquo; (p. 833). Or look for a third model, infinite and still modular. Section 15 chose this: &ldquo;Hankel&rsquo;s principle of the &ldquo;perseverance of formal laws&rdquo;&rdquo; and the technical analysis of spectral theory in Hilbert space lead one to prefer a continuous-dimensional model, &ldquo;which will be described by one of us in another paper&rdquo; (p. 836). Footnote 33 went further: &ldquo;These may be a more suitable frame for quantum theory, than Hilbert space.&rdquo;</p>
+<p>It matters today to say exactly: the lattice of subspaces in infinite dimension is <em>orthomodular</em>, but that word does not occur in our paper (zero hits in both OCR copies). The paper didn&rsquo;t propose the orthomodular lattice but the modular one, and it went beyond Hilbert space to get it.</p>
+<h3>The &ldquo;other paper&rdquo;: without points</h3>
+<p>The other paper was <em>Continuous Geometry</em>, in the 1936 volume of the PNAS. It starts from an observation about the axiomatics of geometry. The investigations of Menger, Bergmann and Birkhoff &ldquo;show an unbroken trend away from the notion of the point&rdquo; (p. 93). The point, once the basic concept of geometry, doesn&rsquo;t even appear in Birkhoff&rsquo;s postulates; it comes back only in the derivation, through the chain condition, which says that a strictly increasing sequence of subspaces cannot be arbitrarily long.</p>
+<p>I stated the aim: &ldquo;to complete the elimination of the notion of point (and line, and plane) from geometry&rdquo; (p. 93). Keep Birkhoff&rsquo;s axioms except the chain condition, and add some conditions of continuity. It turned out that the modular axiom again plays a decisive role, and that there is a unique numerical dimension function, &ldquo;but all real numbers must be permitted as its values&rdquo; (p. 93). Normalized, the range is either 0, 1/n, 2/n, …, 1, corresponding to (n − 1)-dimensional projective geometry, or the whole interval [0, 1]. &ldquo;The latter case corresponds to an entirely new type of geometry, in which the classical notions of points, lines, planes, etc., are absent.&rdquo;</p>
+<p>I acknowledged two debts in the paper. My interest in geometries without points came from a remark of J. W. Alexander, who had formulated a similar programme for set theory. And the whole thing was to a certain extent &ldquo;the abstract formulation of those researches on Hilbert space&rdquo; (p. 94), the work with Murray on rings of operators.</p>
+<h3>A limit you can compute</h3>
+<p>How can a dimension take every value in [0, 1]? Here is a concrete construction, and in this lecture it is the &ldquo;limit&rdquo;.</p>
+<p>Take the n × n complex matrices, M_n(ℂ). The normalized dimension of a projection P is d(P) = rank(P)/n, the normalized trace. The values are 0, 1/n, …, 1, exactly the first case of the PNAS paper. Now embed M_2 in M_4, M_4 in M_8, and so on, by A ↦ A ⊗ I. The normalized trace is preserved by this embedding: a rank-1 projection in M_2 has dimension ½, and embedded in M_4 it becomes a rank-2 projection, also of dimension ½. So the available dimensions are the dyadic rationals k/2^m, and they are dense in [0, 1]. After the appropriate completion, which I don&rsquo;t carry out here, you get a ring of operators in which the dimensions of projections fill all of [0, 1]. That is the factor of type II₁, the subject of the papers with Murray. I have not reread those papers for this lecture; I give the outline of the construction in my own words.</p>
+<p>The projection lattice of a II₁ factor is modular and orthocomplemented, and its dimension is a trace satisfying D2. Exactly what we were looking for in 1936. Ordinary Hilbert space, type I∞, is worse in this sense: there the dimension is 0, 1, 2, …, ∞, and modularity fails.</p>
+<h3>The 1935 letter, in paraphrase</h3>
+<p>In November 1935 I wrote to Birkhoff about this. Rédei published the letter in the <em>Selected Letters</em>, which I have not read; I know its text only from the slides of a 2003 talk of his, second-hand. Even the date is uncertain: the slides say 13 November, another source 3 November. So I paraphrase. In the letter I confess that I no longer believe absolutely in Hilbert space. Hilbert space came from generalizing Euclidean space, treating the <em>vectors</em> as essential; but the phenomenologically given basic notion is the <em>qualities</em>, that is, the closed subspaces, and the states can be derived from them. If you generalize the <em>lattice</em> of subspaces to infinite dimension while keeping the modular rule, you get Murray&rsquo;s and my &ldquo;case II₁&rdquo;, not Hilbert space, which is &ldquo;case I∞&rdquo;. So the letter does not reject the lattice: it puts the lattice first and the states second.</p>
+<h3>Where it worked, and where it stopped</h3>
+<p><strong>It worked.</strong></p>
+<ul>
+<li>Propositions as projections, with ≤, ∧ and ′, is today the standard reading of the event structure of quantum mechanics.</li>
+<li>In 1957 Gleason proved that if dim H &gt; 2, every countably additive probability measure on the lattice of closed subspaces has the form μ(P) = Tr(WP) for a density operator W. <strong>That theorem is Gleason&rsquo;s, not mine.</strong> It recovers the states from the lattice, and it is one of the finest vindications of the lattice-first view.</li>
+<li>Continuous geometry and the II₁ factors became lasting mathematics.</li>
+</ul>
+<p><strong>It stopped.</strong></p>
+<ol>
+<li>Physics kept type I∞, ordinary Hilbert space. The modular lattice did not replace it.</li>
+<li>The II₁ dimension function is a trace. On Rédei&rsquo;s reading, which I paraphrase, the trace is insensitive to non-commutativity, so the one probability modularity gives you ignores exactly what is quantum. The computation in the last lecture shows it too: a <em>state</em> fails D2 on non-commuting pairs, the <em>dimension</em> satisfies it. The dimension is therefore not a state.</li>
+<li>We never found the physical meaning of L5. The paper&rsquo;s last question was: &ldquo;What simple and plausible physical motivation is there for condition L5?&rdquo; (§18). We didn&rsquo;t answer it.</li>
+</ol>
+<h3>A limit of the method</h3>
+<p>This is a subtler limit of my method. In the step &ldquo;find the structure&rdquo; we relied on a formal principle, Hankel&rsquo;s principle that formal laws should be preserved. In mathematics that is often good advice, and here it produced good mathematics. In physics it was not an argument. The method told us what could be known: in §18 we wrote down ourselves that L5 had no physical motivation. We kept it anyway, because it was beautiful.</p></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../the-weakest-link/"><span class="dir">Previous</span><span class="title">The Weakest Link</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../the-value-of-a-game/"><span class="dir">Next</span><span class="title">The Value of a Game</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture V of IX · 2,677 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-04-05-geometry-without-points.md">2026-12-04-05-geometry-without-points.md</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

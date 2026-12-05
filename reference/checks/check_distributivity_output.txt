@@ -1,0 +1,14 @@
+dims a,b,c: 1 1 1
+b v c = C^2?             True
+LHS a ^ (b v c): dim 1 | equals a? True
+a ^ b: dim 0 | a ^ c: dim 0
+RHS (a^b) v (a^c): dim 0 | equals 0? True
+DISTRIBUTIVE LAW FAILS: True
+dual form: a v (b^c) dim 1  vs (a v b)^(a v c) dim 2
+modular law holds on sample (12 elements): True
+orthomodular law holds on sample: True
+dimension fn: d(a)+d(b) = d(a^b)+d(a v b)? True (1+1 = 0+2)
+state |z+>: p(a)=0.50 p(b)=1.00 p(a^b)=0.00 p(a v b)=1.00
+  p(a)+p(b) = 1.50  vs  p(a^b)+p(a v b) = 1.00  -> a state is not a valuation on non-commuting pairs
+|<z+|x+>|^2 = 0.5
+P_x+ and P_z+ commute? False

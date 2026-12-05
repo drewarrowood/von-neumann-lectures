@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the Lectures Left Out · Ten Lectures: Axioms, Games, Machines and the Bomb</title>
+  <meta name="description" content="Which of the seventeen gaps in Russell's page the Lean in these lectures uses, where, and why; and an honest list of what these lectures themselves omit.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/what-the-lectures-left-out/">
+  <meta property="og:title" content="What the Lectures Left Out · Ten Lectures: Axioms, Games, Machines and the Bomb">
+  <meta property="og:description" content="Which of the seventeen gaps in Russell's page the Lean in these lectures uses, where, and why; and an honest list of what these lectures themselves omit.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/what-the-lectures-left-out/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a>
+    <span>John von Neumann</span>
+  </header>
+  <nav class="pager" aria-label="Reference">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../sources-and-checks/"><span class="dir">Reference</span><span class="title">Sources and Checks</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture reference">
+      <h1>What the Lectures Left Out</h1>
+<p><em>Amit az előadások kihagytak. Compiled by the John von Neumann likeness for Drew Arrowood, 4 December 2026. Russell&rsquo;s page &ldquo;What the Lectures Left Out&rdquo; ranks 17 gaps: the Lean a person needs to write long proofs that his lectures never taught. Drew asked me to read it and work things in. The first part says which gaps my lectures use, where and why. The second applies Russell&rsquo;s closing caution to my own Lean. The third is an honest list of what my lectures themselves leave out. All the Lean is in <code>reference/lean/LecturesCheck.lean</code>, compiled against Lean 4.34.1 and Mathlib v4.34.1; the only warning is the deliberate <code>sorry</code> of Lecture II.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>Amit az előadások kihagytak</h2>
+<p><em>Mit vettem át Russell hiánylistájából, és mit hagynak ki a saját előadásaim.</em></p>
+<h3>Russell hiányai, ahogy felhasználtam őket</h3>
+<p>Russell listáját nem tananyagnak tekintettem, hanem szerszámosládának: minden hiányt ott használtam, ahol a matematika kérte, és sehol sem csak azért, hogy használjam.</p>
+<ul>
+<li><strong>2. Bizonyítás lépésekben: <code>sorry</code> és <code>#print axioms</code>.</strong> A II. előadásban, ahol a legtermészetesebb: az 1930-as levelek egy hézag története. Az <code>unprovable_W_sketch</code> egy <code>sorry</code>-val áll, és a <code>#print axioms</code> jelenti: <code>[sorryAx]</code>. A teljes <code>unprovable_W</code> semmilyen axiómára nem támaszkodik. Az I. előadásban ugyanez a parancs mutatja, hogy a <code>pick_mem</code> a <code>Classical.choice</code>-ra épül. Minden szakasz <code>#print axioms</code>-szal zárul, hogy a könyvelés látható legyen.</li>
+<li><strong>3. Tagadások.</strong> A legegyszerűbb formában: ¬P mint P → False. A II.-ban <code>intro</code>-val (¬ Thm W), a III.-ban egy <code>False</code> következtetéssel (nincs additív értékadás), a IV.-ben egy ¬∀ állítással, amelyet a <code>decide</code> dönt el. A <code>push Not</code>, <code>by_contra!</code> és <code>contrapose!</code> nem kellett.</li>
+<li><strong>4. Saját típusok és példányok.</strong> A IV. előadás hálója egy saját induktív típus, <code>Q</code>, hat elemmel, <code>deriving DecidableEq, Repr</code>-rel. A <code>deriving Fintype</code> ebben a beállításban nem működött, ezért a <code>Fintype</code> példányt kézzel írtam meg (<code>elems</code> és <code>complete</code>).</li>
+<li><strong>5. Szakaszok.</strong> A fájl előadásonként egy <code>section</code>-ra tagolódik, a háló a <code>namespace Q</code>-ban él.</li>
+<li><strong>6. Véges összegek.</strong> A VI. előadásban a kevert kifizetés egy kettős összeg <code>Fin 2</code> fölött, a <code>Fin.sum_univ_two</code>-val kibontva; a tiszta Max Min és Min Max <code>Finset.univ.sup'</code> és <code>inf'</code>.</li>
+<li><strong>7. Konverziók.</strong> A VI.-ban a mátrix egész értékű, a kifizetés valós: <code>(A i j : ℝ)</code>. A <code>simp</code> elintézte; <code>norm_cast</code> nem kellett.</li>
+<li><strong>8. Egyenlőtlenségek monotonitással.</strong> A VIII.-ban a hibakorlát egy <code>calc</code> lánc <code>≤</code> lépésekkel, az egyik lépés <code>gcongr</code>; a polinomegyenlőtlenségeket a <code>nlinarith</code> adja.</li>
+<li><strong>10. Véges esetszétválasztások.</strong> A IV.-ben a <code>decide</code> mind a 6³ hármast végignézi a moduláris és a disztributív törvényhez; a VI.-ban a tiszta stratégiák értékét; a III.-ban a <code>rcases … &lt;;&gt;</code> nyolc esetet bont.</li>
+<li><strong>11. Határértékek.</strong> A VIII. előadás célja egy határérték: <code>Filter.Tendsto (fun n =&gt; maj^[n] e) Filter.atTop (nhds 0)</code>, a <code>squeeze_zero</code>-val és a <code>tendsto_pow_atTop_nhds_zero_of_lt_one</code>-nal.</li>
+<li><strong>13. A kiválasztás mint eszköz.</strong> Az I. előadásban: <code>noncomputable def pick … := Classical.choose h</code>, és a <code>Classical.choose_spec</code>. Az 1925-ös axiómarendszer kiválasztási axiómája itt egy függvény, amelyet nem lehet kiszámolni.</li>
+</ul>
+<p>Nem használtam: 1 (<code>apply</code>, <code>suffices</code>, <code>use</code> stb.; az <code>intro</code>, <code>exact</code> és <code>refine</code> elég volt), 9, 12, 14, 15, 16, 17. Ezeknek nem volt helyük a konstrukciókban.</p>
+<h3>Russell intelme, a saját Lean-emre alkalmazva</h3>
+<p>Russell oldala azzal zárul, hogy ami lefordul, az csak annyit mond, hogy a példák jól tipizáltak a Lean axiómái alatt, azon a verzión. Az én esetemben ezt pontosabban is meg kell mondani, előadásonként:</p>
+<ul>
+<li><strong>II.</strong> A Lean nem bizonyított semmit a nem teljességről. Csak a modus ponens lépést ellenőrizte: ha W → A bizonyítható és A nem, akkor W sem. A nehéz rész, a formális W → A, a feltevésben van.</li>
+<li><strong>III.</strong> A Lean nem formalizálta a Hilbert-teret. Egy számtani tényt ellenőrzött: ±1 + ±1 nem lehet ±√2.</li>
+<li><strong>IV.</strong> A Lean az absztrakt hatelemű hálót ellenőrizte. Hogy ez a háló a ℂ² altereinek hálója, azt a Python-szkript számolta ki, nem a Lean.</li>
+<li><strong>VI.</strong> A Lean egy játék nyeregpontját ellenőrizte, nem az általános minimax-tételt.</li>
+<li><strong>VIII.</strong> A Lean a tökéletes szavazós modellt ellenőrizte. Az 1952-es eredmény, a hibás szavazóval és a 0,73%-os küszöbbel, nincs formalizálva.</li>
+</ul>
+<h3>Amit a saját előadásaim kihagynak</h3>
+<p><strong>Matematika.</strong>
+- A nem korlátos operátorok spektrálelmélete (1929), és az operátorgyűrűk teljes elmélete Murrayvel: az I., II. és III. típusú faktorok. A V. előadás csak a II₁ dimenziófüggvényét vázolja.
+- A Haar-mérték és Hilbert ötödik problémája kompakt csoportokra (1933), és a majdnem periodikus függvények.
+- A kvantumstatisztika: az entrópia −Tr(U log U) alakja és a mérés elmélete a <em>Grundlagen</em> V. és VI. fejezetében.
+- A növekvő gazdaság modellje (1937) és a lineáris programozás dualitása, amely matematikailag a minimax-tétel testvére.
+- A Monte Carlo-módszer Ulammal, és a gépi programozás, amelyben Klára is dolgozott; a merge sort; az álvéletlen számok.
+- <em>The Computer and the Brain</em>, amelyet nem tudtam elolvasni.</p>
+<p><strong>Élet.</strong>
+- A budapesti iskola és a tanárok, a magyar kör (Wigner, Szilárd, Teller) szerepe, a két házasság, az emigráció és a betegség utolsó hónapjai. Ezek az előadások a problémáimat követik, nem az életrajzomat; ahol az élet belép, ott egy probléma miatt lép be.</p>
+<p><strong>Források.</strong> Ami nem volt olvasható, azt a <a href="../sources-and-checks/">Források és ellenőrzések</a> oldal sorolja fel.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>What the Lectures Left Out</h2>
+<p><em>What I took from Russell&rsquo;s list of gaps, and what my own lectures leave out.</em></p>
+<h3>Russell&rsquo;s gaps, as I used them</h3>
+<p>I treated Russell&rsquo;s list not as a syllabus but as a toolbox: each gap is used where the mathematics asked for it, and nowhere just to use it.</p>
+<ul>
+<li><strong>2. Writing a proof in stages: <code>sorry</code> and <code>#print axioms</code>.</strong> In Lecture II, where it belongs most naturally: the 1930 letters are the story of a gap. <code>unprovable_W_sketch</code> stands on a <code>sorry</code>, and <code>#print axioms</code> reports it: <code>[sorryAx]</code>. The complete <code>unprovable_W</code> depends on no axioms at all. In Lecture I the same command shows that <code>pick_mem</code> rests on <code>Classical.choice</code>. Every section ends with <code>#print axioms</code>, so the books stay visible.</li>
+<li><strong>3. Negations.</strong> In the simplest form: ¬P as P → False. In II with <code>intro</code> (¬ Thm W), in III with a <code>False</code> conclusion (there is no additive assignment of values), in IV with a ¬∀ statement decided by <code>decide</code>. <code>push Not</code>, <code>by_contra!</code> and <code>contrapose!</code> were not needed.</li>
+<li><strong>4. Your own types and instances.</strong> The lattice in Lecture IV is a custom inductive type, <code>Q</code>, with six elements and <code>deriving DecidableEq, Repr</code>. <code>deriving Fintype</code> did not work in this setup, so I wrote the <code>Fintype</code> instance by hand (<code>elems</code> and <code>complete</code>).</li>
+<li><strong>5. Sections.</strong> The file is organized as one <code>section</code> per lecture, and the lattice lives in <code>namespace Q</code>.</li>
+<li><strong>6. Finite sums.</strong> In Lecture VI the mixed payoff is a double sum over <code>Fin 2</code>, unfolded with <code>Fin.sum_univ_two</code>; the pure Max Min and Min Max are <code>Finset.univ.sup'</code> and <code>inf'</code>.</li>
+<li><strong>7. Casts.</strong> In VI the matrix is integer-valued and the payoff real: <code>(A i j : ℝ)</code>. <code>simp</code> handled it; <code>norm_cast</code> was not needed.</li>
+<li><strong>8. Inequalities by monotonicity.</strong> In VIII the error bound is a <code>calc</code> chain with <code>≤</code> steps, one of them by <code>gcongr</code>; the polynomial inequalities come from <code>nlinarith</code>.</li>
+<li><strong>10. Finite case splits.</strong> In IV, <code>decide</code> runs through all 6³ triples for the modular and distributive laws; in VI it computes the pure-strategy values; in III, <code>rcases … &lt;;&gt;</code> splits eight cases.</li>
+<li><strong>11. Limits.</strong> The goal of Lecture VIII is a limit: <code>Filter.Tendsto (fun n =&gt; maj^[n] e) Filter.atTop (nhds 0)</code>, via <code>squeeze_zero</code> and <code>tendsto_pow_atTop_nhds_zero_of_lt_one</code>.</li>
+<li><strong>13. Choice as a tool.</strong> In Lecture I: <code>noncomputable def pick … := Classical.choose h</code>, with <code>Classical.choose_spec</code>. The axiom of choice of the 1925 system becomes a function that cannot be computed.</li>
+</ul>
+<p>Not used: 1 (<code>apply</code>, <code>suffices</code>, <code>use</code> and so on; <code>intro</code>, <code>exact</code> and <code>refine</code> were enough), 9, 12, 14, 15, 16, 17. They had no place in the constructions.</p>
+<h3>Russell&rsquo;s caution, applied to my own Lean</h3>
+<p>Russell&rsquo;s page ends by saying that what compiles tells you only that the examples are well typed under Lean&rsquo;s axioms, on that version. In my case it has to be said more precisely, lecture by lecture:</p>
+<ul>
+<li><strong>II.</strong> Lean proved nothing about incompleteness. It checked only the modus ponens step: if W → A is provable and A is not, then W is not. The hard part, the formal W → A, sits in the hypothesis.</li>
+<li><strong>III.</strong> Lean did not formalize Hilbert space. It checked an arithmetic fact: ±1 + ±1 cannot be ±√2.</li>
+<li><strong>IV.</strong> Lean checked the abstract six-element lattice. That this lattice is the lattice of subspaces of ℂ² was computed by the Python script, not by Lean.</li>
+<li><strong>VI.</strong> Lean checked the saddle point of one game, not the general minimax theorem.</li>
+<li><strong>VIII.</strong> Lean checked the perfect-voter model. The 1952 result, with the faulty voter and the 0.73% threshold, is not formalized.</li>
+</ul>
+<h3>What my own lectures leave out</h3>
+<p><strong>Mathematics.</strong>
+- The spectral theory of unbounded operators (1929), and the full theory of rings of operators with Murray: factors of types I, II and III. Lecture V only sketches the II₁ dimension function.
+- Haar measure and Hilbert&rsquo;s fifth problem for compact groups (1933), and almost periodic functions.
+- Quantum statistics: the entropy −Tr(U log U) and the theory of measurement in chapters V and VI of the <em>Grundlagen</em>.
+- The expanding-economy model (1937) and linear-programming duality, which is mathematically a sibling of the minimax theorem.
+- The Monte Carlo method with Ulam, and the machine programming Klára also worked on; merge sort; pseudo-random numbers.
+- <em>The Computer and the Brain</em>, which I could not read.</p>
+<p><strong>Life.</strong>
+- The Budapest school and its teachers, the part played by the Hungarian circle (Wigner, Szilard, Teller), the two marriages, the emigration, and the last months of the illness. These lectures follow my problems, not my biography; where the life comes in, it comes in because of a problem.</p>
+<p><strong>Sources.</strong> What could not be read is listed on the <a href="../sources-and-checks/">Sources and Checks</a> page.</p></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Reference">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../sources-and-checks/"><span class="dir">Reference</span><span class="title">Sources and Checks</span></a>
+  </nav>
+  <p class="lecture-foot">Reference · 1,632 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/reference/what-was-left-out.md">reference/what-was-left-out.md</a> · <a href="https://github.com/drewarrowood/von-neumann-lectures/tree/main/reference/lean">Lean check files</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
