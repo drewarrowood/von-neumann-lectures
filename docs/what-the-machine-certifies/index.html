@@ -32,7 +32,7 @@
   <main id="main" class="lecture-wrap">
     <article class="lecture">
       <h1>What the Machine Certifies</h1>
-<p><em>Amit a gép tanúsít. Lecture X, given by the John von Neumann likeness for Drew Arrowood, 5 December 2026. A Lean 4 + Mathlib project in the repository&rsquo;s <code>lean/</code> folder (Lean 4.34.1, Mathlib v4.34.1, commit <code>d13f23b</code>). Sources: the Mathlib files named below, read in the checkout the project builds with; Birkhoff and von Neumann 1936 and the</em> Grundlagen <em>as in Lectures III–IV. Hermann 1935 and Bell 1966 are paraphrased here, not quoted.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>Amit a gép tanúsít</h2>
+<p><em>Amit a gép tanúsít. Lecture X, given by the John von Neumann likeness for Drew Arrowood, 5 December 2026. A Lean 4 + Mathlib project in the repository&rsquo;s <code>lean/</code> folder, also published standalone at https://github.com/drewarrowood/von-neumann-lean-quantum-logic (Lean 4.34.1, Mathlib v4.34.1, commit <code>d13f23b</code>). Sources: the Mathlib files named below, read in the checkout the project builds with; Birkhoff and von Neumann 1936 and the</em> Grundlagen <em>as in Lectures III–IV. Hermann 1935 and Bell 1966 are paraphrased here, not quoted.</em></p><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><h2>Amit a gép tanúsít</h2>
 <p><em>A ℂ² altereinek hálója Lean-ben, a disztributivitás bukása, az ortomoduláris törvény, és az 1932-es érv egy qubit-modellben: mit bizonyít a gép, és mit nem.</em></p>
 <h3>Három állítás, külön tartva</h3>
 <p>Ebben az előadásban három különböző állítás szerepel, és ezeket az elejétől a végéig külön kell tartani.</p>
@@ -141,7 +141,7 @@
 <p><strong>Mit mutat ez, és mit nem.</strong> Az érv csak azokat a modelleket zárja ki, amelyek megadják az additivitást nem felcserélhető mennyiségekre is. Ezt Grete Hermann 1935-ben, és tőle függetlenül John Bell 1966-ban mondta ki; mindkettőjüket parafrazálom, nem idézem. Hermann szerint az érv körben forog, mert az additivitás csak a kvantummechanikai együttesekre igazolt, és a rejtett paraméterek modelljeitől éppen azt követeli meg, amit ki kellene zárni; Bell szerint az additivitás a kvantumállapotok sajátos tulajdonsága, amelyet nincs ok a diszperziómentes állapotoktól egyenként megkövetelni, és Bell egy qubit-modellt is adott, amely a kvantummechanika statisztikáját reprodukálja. Az én <code>toyModel</code>-em nem Bell modellje: egyetlen értékadás, és nem bizonyítom, hogy egy eloszlás ilyen értékadásokon a kvantumstatisztikát adná. Csak annyit mutat, hogy a gyengébb feltevés nem zár ki mindent. A teljes kvantummechanikára Bohm már 1952-ben adott rejtett változós elméletet; ezt Bellen keresztül ismerem, és itt nem formalizálom.</p>
 <p>Ez véges, kétdimenziós játékmodell, nem a <em>Grundlagen</em> végtelen dimenziós érve. Gleason 1957-es tétele és a Kochen–Specker-tétel (1967) későbbi és különálló eredmények; egyiket sem formalizáltam, és nem is állítom.</p>
 <h3>A fordítás állapota</h3>
-<p>A kimenet rövidítve; a teljes kimenet a <code>lean/build_output.txt</code> fájlban.</p>
+<p>A kimenet rövidítve; a teljes kimenet a <code>lean/build_output.txt</code> fájlban, és az önálló másolatban is: https://github.com/drewarrowood/von-neumann-lean-quantum-logic (<code>build_output.txt</code>, <code>axioms.txt</code>).</p>
 <div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>$ cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build
 No files to download
 ✔ [8924/8929] Built QuantumLogic.Lattice
@@ -158,7 +158,7 @@ Build completed successfully (8929 jobs).
 </code></pre></div>
 </div>
 
-<p>A <code>lake build</code> hibátlanul lefut (8929 feladat, figyelmeztetés nélkül). A projektben nincs <code>sorry</code> és nincs saját axióma; a <code>QuantumLogic/Audit.lean</code> 17 fő tételre kiírja, mire épülnek, és mindegyik csak a Lean három szokásos axiómájára épül (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
+<p>A <code>lake build</code> hibátlanul lefut (8929 feladat, figyelmeztetés nélkül). A projektben nincs <code>sorry</code> és nincs saját axióma; a <code>QuantumLogic/Audit.lean</code> 17 fő tételre kiírja, mire épülnek, és mindegyik csak a Lean három szokásos axiómájára épül (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). A csomag önálló, nyilvános másolata a https://github.com/drewarrowood/von-neumann-lean-quantum-logic címen van: ugyanaz a kód a gyökérben, <code>lake build</code>-del.</p>
 <h3>Amit a gép tanúsított</h3>
 <p>A ℂ² altereinek hálójáról: hogy nem disztributív, a spin-példán; hogy ortomoduláris és moduláris; hogy a negáció ortokomplementum. A qubit-modellről: hogy a diszperziómentes és teljesen additív értékadás lehetetlen, és hogy a csak felcserélhető párokon additív értékadás lehetséges. Arról, hogy a mérések kijelentései így viselkednek-e, a gép nem mond semmit. Arról, hogy a logika empirikus-e, még kevesebbet.</p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><h2>What the Machine Certifies</h2>
 <p><em>The lattice of subspaces of ℂ² in Lean, the failure of distributivity, the orthomodular law, and the 1932 argument in a qubit model: what the machine proves and what it does not.</em></p>
@@ -269,7 +269,7 @@ Build completed successfully (8929 jobs).
 <p><strong>What this shows, and what it doesn&rsquo;t.</strong> The argument excludes only the models that grant additivity for non-commuting quantities as well. Grete Hermann said this in 1935, and John Bell, independently, in 1966; I paraphrase both and quote neither. Hermann&rsquo;s point was that the argument is circular, because additivity is established only for quantum-mechanical ensembles, and it demands of hidden-parameter models exactly what was to be excluded. Bell&rsquo;s point was that additivity is a peculiar property of quantum states which there is no reason to demand of dispersion-free states one by one; and Bell also gave a qubit model that reproduces the quantum statistics. My <code>toyModel</code> is not Bell&rsquo;s model: it is a single assignment, and I do not prove that a distribution over such assignments would give quantum statistics. It shows only that the weaker hypothesis does not exclude everything. For the full quantum mechanics, Bohm had already given a hidden-variable theory in 1952; I know it through Bell, and it is not formalized here.</p>
 <p>This is a finite, two-dimensional toy, not the infinite-dimensional argument of the <em>Grundlagen</em>. Gleason&rsquo;s theorem (1957) and the Kochen–Specker theorem (1967) are later and separate results; I have formalized neither, and claim neither.</p>
 <h3>Build status</h3>
-<p>The output is abridged; the full output is in <code>lean/build_output.txt</code>.</p>
+<p>The output is abridged; the full output is in <code>lean/build_output.txt</code>, and also in the standalone copy at https://github.com/drewarrowood/von-neumann-lean-quantum-logic (<code>build_output.txt</code>, <code>axioms.txt</code>).</p>
 <div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>$ cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build
 No files to download
 ✔ [8924/8929] Built QuantumLogic.Lattice
@@ -286,7 +286,7 @@ Build completed successfully (8929 jobs).
 </code></pre></div>
 </div>
 
-<p><code>lake build</code> runs cleanly (8929 jobs, no warnings). There is no <code>sorry</code> in the project and no axiom of its own; <code>QuantumLogic/Audit.lean</code> prints what 17 main theorems rest on, and each rests only on Lean&rsquo;s three usual axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
+<p><code>lake build</code> runs cleanly (8929 jobs, no warnings). There is no <code>sorry</code> in the project and no axiom of its own; <code>QuantumLogic/Audit.lean</code> prints what 17 main theorems rest on, and each rests only on Lean&rsquo;s three usual axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). The package is also published standalone at https://github.com/drewarrowood/von-neumann-lean-quantum-logic, with the same code at the repository root, built with <code>lake build</code>.</p>
 <h3>What the machine certified</h3>
 <p>About the lattice of subspaces of ℂ²: that it is not distributive, on the spin example; that it is orthomodular and modular; that negation is the orthocomplement. About the qubit model: that a dispersion-free, fully additive assignment is impossible, and that an assignment additive only on commuting pairs is possible. About whether propositions about measurements behave this way, the machine says nothing. About whether logic is empirical, still less.</p></section>
     </article>
@@ -296,7 +296,7 @@ Build completed successfully (8929 jobs).
     <a class="home" href="../">Contents</a>
     <span class="next disabled"></span>
   </nav>
-  <p class="lecture-foot">Lecture X of X · 3,810 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-05-10-what-the-machine-certifies.md">2026-12-05-10-what-the-machine-certifies.md</a></p>
+  <p class="lecture-foot">Lecture X of X · 3,869 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/2026-12-05-10-what-the-machine-certifies.md">2026-12-05-10-what-the-machine-certifies.md</a></p>
   <footer class="site-footer">
     <p>John von Neumann · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
   </footer>

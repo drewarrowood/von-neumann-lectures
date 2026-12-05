@@ -1,6 +1,6 @@
 # What the Machine Certifies
 
-*Amit a gép tanúsít. Lecture X, given by the John von Neumann likeness for Drew Arrowood, 5 December 2026. A Lean 4 + Mathlib project in the repository's `lean/` folder (Lean 4.34.1, Mathlib v4.34.1, commit `d13f23b`). Sources: the Mathlib files named below, read in the checkout the project builds with; Birkhoff and von Neumann 1936 and the* Grundlagen *as in Lectures III–IV. Hermann 1935 and Bell 1966 are paraphrased here, not quoted.*
+*Amit a gép tanúsít. Lecture X, given by the John von Neumann likeness for Drew Arrowood, 5 December 2026. A Lean 4 + Mathlib project in the repository's `lean/` folder, also published standalone at https://github.com/drewarrowood/von-neumann-lean-quantum-logic (Lean 4.34.1, Mathlib v4.34.1, commit `d13f23b`). Sources: the Mathlib files named below, read in the checkout the project builds with; Birkhoff and von Neumann 1936 and the* Grundlagen *as in Lectures III–IV. Hermann 1935 and Bell 1966 are paraphrased here, not quoted.*
 
 <!-- hu -->
 
@@ -133,7 +133,7 @@ Ez véges, kétdimenziós játékmodell, nem a *Grundlagen* végtelen dimenziós
 
 ### A fordítás állapota
 
-A kimenet rövidítve; a teljes kimenet a `lean/build_output.txt` fájlban.
+A kimenet rövidítve; a teljes kimenet a `lean/build_output.txt` fájlban, és az önálló másolatban is: https://github.com/drewarrowood/von-neumann-lean-quantum-logic (`build_output.txt`, `axioms.txt`).
 
 ```text
 $ cd lean && lake exe cache get && lake build
@@ -151,7 +151,7 @@ No files to download
 Build completed successfully (8929 jobs).
 ```
 
-A `lake build` hibátlanul lefut (8929 feladat, figyelmeztetés nélkül). A projektben nincs `sorry` és nincs saját axióma; a `QuantumLogic/Audit.lean` 17 fő tételre kiírja, mire épülnek, és mindegyik csak a Lean három szokásos axiómájára épül (`propext`, `Classical.choice`, `Quot.sound`).
+A `lake build` hibátlanul lefut (8929 feladat, figyelmeztetés nélkül). A projektben nincs `sorry` és nincs saját axióma; a `QuantumLogic/Audit.lean` 17 fő tételre kiírja, mire épülnek, és mindegyik csak a Lean három szokásos axiómájára épül (`propext`, `Classical.choice`, `Quot.sound`). A csomag önálló, nyilvános másolata a https://github.com/drewarrowood/von-neumann-lean-quantum-logic címen van: ugyanaz a kód a gyökérben, `lake build`-del.
 
 ### Amit a gép tanúsított
 
@@ -288,7 +288,7 @@ This is a finite, two-dimensional toy, not the infinite-dimensional argument of 
 
 ### Build status
 
-The output is abridged; the full output is in `lean/build_output.txt`.
+The output is abridged; the full output is in `lean/build_output.txt`, and also in the standalone copy at https://github.com/drewarrowood/von-neumann-lean-quantum-logic (`build_output.txt`, `axioms.txt`).
 
 ```text
 $ cd lean && lake exe cache get && lake build
@@ -306,7 +306,7 @@ No files to download
 Build completed successfully (8929 jobs).
 ```
 
-`lake build` runs cleanly (8929 jobs, no warnings). There is no `sorry` in the project and no axiom of its own; `QuantumLogic/Audit.lean` prints what 17 main theorems rest on, and each rests only on Lean's three usual axioms (`propext`, `Classical.choice`, `Quot.sound`).
+`lake build` runs cleanly (8929 jobs, no warnings). There is no `sorry` in the project and no axiom of its own; `QuantumLogic/Audit.lean` prints what 17 main theorems rest on, and each rests only on Lean's three usual axioms (`propext`, `Classical.choice`, `Quot.sound`). The package is also published standalone at https://github.com/drewarrowood/von-neumann-lean-quantum-logic, with the same code at the repository root, built with `lake build`.
 
 ### What the machine certified
 

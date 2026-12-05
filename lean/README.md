@@ -2,6 +2,8 @@
 
 Lean `v4.34.1` (pinned in `lean-toolchain`), Mathlib `v4.34.1` (commit `d13f23b`, pinned in `lake-manifest.json`).
 
+This package is also published as a standalone repository, with the same code at the root, at https://github.com/drewarrowood/von-neumann-lean-quantum-logic (`axioms.txt` is generated from `QuantumLogic/Audit.lean`; `build_output.txt` records a successful `lake build`).
+
 ```bash
 cd lean
 lake exe cache get   # Mathlib's prebuilt files
