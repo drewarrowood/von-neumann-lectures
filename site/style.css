@@ -394,6 +394,20 @@ article.lecture code {
 .lecture-foot a { color: var(--muted); }
 .lecture-foot a:hover { color: var(--accent); }
 
+.lecture-reply {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+}
+
+article.reply h2 { scroll-margin-top: 1rem; }
+article.reply h2 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+article.reply h2 a:hover { color: var(--accent); }
+
 .site-footer {
   padding: 1.4rem 0 2.6rem;
   border-top: 1px solid var(--rule);
