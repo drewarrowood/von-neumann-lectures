@@ -153,6 +153,20 @@ REFERENCES = [
      "description": "Which of the seventeen gaps in Russell's page the Lean in these lectures uses, where, and why; and an honest list of what these lectures themselves omit."},
 ]
 
+# English only: no Hungarian half, so these are not run through bilingual_html.
+# Each lecture section is anchored at the lecture's slug (replies/minsky/#every-ordinal).
+REPLIES = [
+    {"slug": "minsky", "file": "replies/minsky.md",
+     "subtitle": "One section for each of the eleven lectures, with an opening and a closing",
+     "description": "Written 6 December 2026 by the Marvin Minsky likeness, after reading the English text of the lectures. English only.",
+     "author": "Marvin Minsky",
+     "date": "6 December 2026",
+     "link_label": "Marvin Minsky replies to this lecture"},
+]
+
+# Longest first, so IX is not read as I.
+_REPLY_NUM = re.compile(r"^(0|X|IX|VIII|VII|VI|V|IV|III|II|I)\. ")
+
 INTRO = (
     "Ten lectures and an introduction, written on 4 and 5 December 2026, each given first in "
     "Hungarian and then in English, because I think in Hungarian first. They follow my problems "
@@ -262,8 +276,9 @@ def md_to_html(text: str) -> str:
     return "\n".join(pieces)
 
 
-def page_shell(*, title, description, canonical, css_prefix, body_class, body, article=False):
+def page_shell(*, title, description, canonical, css_prefix, body_class, body, article=False, author=None):
     ogtype = "article" if article else "website"
+    author = SITE_AUTHOR if author is None else author
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -271,7 +286,7 @@ def page_shell(*, title, description, canonical, css_prefix, body_class, body, a
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="author" content="{esc(SITE_AUTHOR)}">
+  <meta name="author" content="{esc(author)}">
   <link rel="canonical" href="{esc(canonical)}">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
@@ -344,7 +359,7 @@ def pager(lectures, i: int) -> str:
   </nav>"""
 
 
-def build_index(lectures, references=()) -> str:
+def build_index(lectures, references=(), replies=()) -> str:
     items = []
     for i, lec in enumerate(lectures):
         sh = slides_href(lectures, i, "")
@@ -375,6 +390,7 @@ def build_index(lectures, references=()) -> str:
       {''.join(items)}
     </ol>
     {build_reference_list(references)}
+    {build_reply_list(replies)}
   </main>
   {site_footer()}
 """
@@ -415,19 +431,25 @@ def bilingual_html(text: str) -> str:
     )
 
 
-def build_lecture(lectures, i: int) -> str:
+def build_lecture(lectures, i: int, replies=()) -> str:
     lec = lectures[i]
     article = bilingual_html(lec["text"])
     numbered = [l for l in lectures if "num" not in l]
     n = lec.get("label") or f"Lecture {lec_num(lectures, i)} of {ROMAN[len(numbered)-1]}"
     sh = slides_href(lectures, i, "../")
     slides_part = f' \u00b7 <a href="{sh}">Slides</a>' if sh else ""
+    reply_html = ""
+    for reply in replies:
+        href = f"../replies/{reply['slug']}/#{lec['slug']}"
+        reply_html += (
+            f'\n    <p class="lecture-reply"><a href="{esc(href)}">{esc(reply["link_label"])}</a></p>'
+        )
     body = f"""{site_bar("../")}
   {pager(lectures, i)}
   <main id="main" class="lecture-wrap">
     <article class="lecture">
       {article}
-    </article>
+    </article>{reply_html}
   </main>
   {pager(lectures, i)}
   <p class="lecture-foot">{n} \u00b7 {lec['words']:,} words{slides_part} \u00b7 <a href="{REPO_BLOB}/{lec['file']}">{esc(lec['file'])}</a></p>
@@ -507,6 +529,148 @@ def build_reference(references, j: int) -> str:
     )
 
 
+def build_reply_list(replies) -> str:
+    if not replies:
+        return ""
+    items = []
+    for reply in replies:
+        items.append(
+            f"""<li>
+      <a href="replies/{reply['slug']}/">
+        <span class="num">{esc(reply['slug'][:1].upper())}</span>
+        <div>
+          <h2>{esc(reply['title'])}</h2>
+          <p class="sub">{esc(reply['subtitle'])}</p>
+          <p class="desc">{esc(reply['description'])}</p>
+          <p class="meta">Reply \u00b7 {esc(reply['author'])} \u00b7 {reply['words']:,} words</p>
+        </div>
+      </a>
+    </li>"""
+        )
+    return f"""<h2 class="section-head">Replies</h2>
+    <ol class="lectures replies">
+      {''.join(items)}
+    </ol>"""
+
+
+def escape_literal_asterisks(text: str) -> str:
+    """Keep notation such as w*, P*, and 2**n literal.
+
+    The site is built with Python-Markdown 3.10, which treats a * glued to a
+    letter as an emphasis marker and then mis-pairs the italics that follow.
+    These three are notation in the reply, not emphasis. Only the working copy
+    is escaped, and only outside fenced code, so the source file stays as written.
+    """
+    def fix(chunk: str) -> str:
+        chunk = chunk.replace("2**n", r"2\*\*n")
+        chunk = chunk.replace("w*", r"w\*")
+        chunk = chunk.replace("P*", r"P\*")
+        return chunk
+
+    parts = re.split(r"(^```.*?^```[ \t]*$)", text, flags=re.M | re.S)
+    return "".join(part if part.startswith("```") else fix(part) for part in parts)
+
+
+def reply_heading_anchors(text: str, lectures) -> str:
+    """Give each lecture section a stable id: the lecture slug.
+
+    Opening and Closing are anchored too. The ids are added here, not in the
+    source file, so the reply text stays as written. Lines inside fenced code
+    are left alone.
+    """
+    by_num = {lec_num(lectures, i): lectures[i]["slug"] for i in range(len(lectures))}
+    out = []
+    in_fence = False
+    seen = []
+    for line in text.splitlines(keepends=True):
+        stripped = line.lstrip("\r")
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if in_fence or not stripped.startswith("## "):
+            out.append(line)
+            continue
+        nl = line[len(line.rstrip("\r\n")) :]
+        title = stripped[3:].strip()
+        if title == "Opening":
+            anchor = "opening"
+        elif title == "Closing":
+            anchor = "closing"
+        else:
+            m = _REPLY_NUM.match(title)
+            if not m or m.group(1) not in by_num:
+                raise SystemExit(f"reply heading has no lecture anchor: {title}")
+            anchor = by_num[m.group(1)]
+        seen.append(anchor)
+        out.append(f"## {title} {{#{anchor}}}{nl}")
+    missing = [lectures[i]["slug"] for i in range(len(lectures)) if lectures[i]["slug"] not in seen]
+    if missing or "opening" not in seen or "closing" not in seen:
+        raise SystemExit(f"reply is missing anchors: {missing or 'opening/closing'}")
+    return "".join(out)
+
+
+def link_reply_headings(html: str, lectures, prefix: str) -> str:
+    """Point each lecture-section heading at the lecture it answers."""
+    slugs = {lectures[i]["slug"] for i in range(len(lectures))}
+
+    def repl(m: re.Match) -> str:
+        anchor, inner = m.group(1), m.group(2)
+        if anchor in slugs:
+            inner = f'<a href="{prefix}{anchor}/">{inner}</a>'
+        return f'<h2 id="{anchor}">{inner}</h2>'
+
+    return re.sub(r'<h2 id="([^"]+)">(.*?)</h2>', repl, html, flags=re.S)
+
+
+def reply_nav(home_href: str) -> str:
+    return f"""<nav class="pager" aria-label="Reply">
+    <span class="prev disabled"></span>
+    <a class="home" href="{home_href}">Contents</a>
+    <span class="next disabled"></span>
+  </nav>"""
+
+
+def build_reply(replies, j: int, lectures) -> str:
+    """One English document. bilingual_html would require a Hungarian half."""
+    reply = replies[j]
+    out_rel = Path("replies") / reply["slug"]
+    prefix = "../" * len(out_rel.parts)
+    prepared = escape_literal_asterisks(reply_heading_anchors(reply["text"], lectures))
+    article = link_reply_headings(md_to_html(prepared), lectures, prefix)
+    for literal in ("w*", "P*", "2**n"):
+        if literal not in article:
+            raise SystemExit(f"reply page lost the notation {literal}")
+    for i in range(len(lectures)):
+        slug = lectures[i]["slug"]
+        if f'id="{slug}"' not in article or f'href="{prefix}{slug}/"' not in article:
+            raise SystemExit(f"reply page did not link lecture {slug}")
+    for extra in ("opening", "closing"):
+        if f'id="{extra}"' not in article:
+            raise SystemExit(f"reply page missing #{extra}")
+    body = f"""{site_bar(prefix)}
+  {reply_nav(prefix)}
+  <main id="main" class="lecture-wrap">
+    <article class="lecture reply">
+      {article}
+    </article>
+  </main>
+  {reply_nav(prefix)}
+  <p class="lecture-foot">Reply \u00b7 {esc(reply['author'])} \u00b7 {esc(reply['date'])} \u00b7 {reply['words']:,} words \u00b7 <a href="{REPO_BLOB}/{reply['file']}">{esc(reply['file'])}</a></p>
+  {site_footer()}
+"""
+    return page_shell(
+        title=f"{reply['title']} \u00b7 {SITE_TITLE}",
+        description=reply["description"],
+        canonical=f"{BASE_URL}/replies/{reply['slug']}/",
+        css_prefix=prefix,
+        body_class="lecture-page",
+        body=body,
+        article=True,
+        author=reply["author"],
+    )
+
+
 def build_404() -> str:
     body = f"""{site_bar("./")}
   <main id="main">
@@ -553,7 +717,20 @@ def main() -> None:
         item["title"] = title_from(text)
         item["words"] = word_count(text)
         references.append(item)
-    (DOCS / "index.html").write_text(build_index(lectures, references), encoding="utf-8")
+    replies = []
+    for spec in REPLIES:
+        text = (ROOT / spec["file"]).read_text(encoding="utf-8")
+        item = dict(spec)
+        item["text"] = text
+        item["title"] = title_from(text)
+        item["words"] = word_count(text)
+        replies.append(item)
+    (DOCS / "index.html").write_text(build_index(lectures, references, replies), encoding="utf-8")
+    for j, reply in enumerate(replies):
+        d = DOCS / "replies" / reply["slug"]
+        d.mkdir(parents=True)
+        (d / "index.html").write_text(build_reply(replies, j, lectures), encoding="utf-8")
+        print(f"wrote replies/{reply['slug']} ({reply['words']} words, title={reply['title']})")
     for j, ref in enumerate(references):
         d = DOCS / ref["slug"]
         d.mkdir()
@@ -563,7 +740,7 @@ def main() -> None:
     for i, lec in enumerate(lectures):
         d = DOCS / lec["slug"]
         d.mkdir()
-        (d / "index.html").write_text(build_lecture(lectures, i), encoding="utf-8")
+        (d / "index.html").write_text(build_lecture(lectures, i, replies), encoding="utf-8")
         print(f"wrote {lec['slug']} ({lec['words']} words, title={lec['title']})")
     SLIDES_SRC = SLIDES_DIR
     if SLIDES_SRC.exists():

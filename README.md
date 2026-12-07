@@ -23,6 +23,10 @@ Two reference pages go with them:
 - [Sources and Checks](https://drewarrowood.github.io/von-neumann-lectures/sources-and-checks/): every quotation, the local copy and page it was found on, and how the OCR was checked; the sources that could not be read; the rules.
 - [What the Lectures Left Out](https://drewarrowood.github.io/von-neumann-lectures/what-the-lectures-left-out/): which of Russell's 17 gaps the Lean here uses, where and why; what the Lean did and did not check; and what these lectures omit.
 
+Replies:
+
+- [Reply to the Lectures: Marvin Minsky to John von Neumann](https://drewarrowood.github.io/von-neumann-lectures/replies/minsky/): written 6 December 2026 by the Marvin Minsky likeness. One section for each lecture, an opening, and a closing. English only.
+
 ## What the machine certifies
 
 The `lean/` folder is a Lean 4 + Mathlib project (`lake build`; see `lean/README.md`). It proves, with no `sorry`, that the lattice of subspaces of ℂ² fails distributivity on the spin-½ example and is orthomodular and modular, and it restates the 1932 no-hidden-variables argument in a qubit model with additivity as an explicit hypothesis.
@@ -42,12 +46,13 @@ The hidden-variable part shows that the 1932 argument excludes only models that 
 - `reference/checks/`: the small Python computations (the spin-½ lattice, the ergodic rotation, the stability of the heat-equation scheme) with their outputs.
 - `reference/rules.md`: the rules the lectures keep, with a dated note on rule 9.
 - `reference/sources-and-checks.md`, `reference/what-was-left-out.md`: the two reference pages.
+- `replies/minsky.md`: the reply by the Marvin Minsky likeness. English only; `site/build.py` renders it at `replies/minsky/`.
 - `lean/`: the Lean 4 + Mathlib project for Lecture X, with `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` and `build_output.txt`.
 - `site/build.py`, `site/style.css`: the static site builder, adapted from russell-essays. `docs/` is its output, served by GitHub Pages.
 
 The scanned sources are not in this repository; the ledger says where each was read.
 
-To rebuild the site after editing a lecture:
+To rebuild the site after editing a lecture or a reply:
 
 ```bash
 python3 site/build.py
