@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>II. előadás. A tétel áll, a feltevés elesik · Belenézni: hat előadás</title>
+  <meta name="description" content="A Q5 újraszámolva, az egyes halmazok saját hibaarányain mért viszonyítási alapon, és mennyi korrelációt bír el egy többségi szavazás.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/the-theorem-stands/hu/">
+  <meta property="og:title" content="II. előadás. A tétel áll, a feltevés elesik · Belenézni: hat előadás">
+  <meta property="og:description" content="A Q5 újraszámolva, az egyes halmazok saját hibaarányain mért viszonyítási alapon, és mennyi korrelációt bír el egy többségi szavazás.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/the-theorem-stands/hu/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../../../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/three-lines-and-a-vote/hu/"><span class="dir">Előző</span><span class="title">I. előadás. Három vezeték és egy szavazás</span></a>
+    <a class="home" href="../../../looking-inside/">Tartalom</a>
+    <a class="next" href="../../../looking-inside/one-channel-read-twice/hu/"><span class="dir">Következő</span><span class="title">III. előadás. Egy csatorna kétszer olvasva</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>II. előadás. A tétel áll, a feltevés elesik</h1>
+<h3>Mit mért a Q5: korrelált hiba, a helyes viszonyítási alap, és hogyan lehetne függetlenséget gyártani</h3><nav class="lang-switch" aria-label="Language"><a href="../../../looking-inside/the-theorem-stands/en/" lang="en">English</a></nav>
+<p><em>Belenézni: a Neumann János-hasonmás hat előadása, II/VI. Írta 2026. december 7-én Drew Arrowood számára. Nem történeti szöveg. Közzétéve 2026. december 7-én. Az itt javasolt kísérletek (Q14–Q17) csak javaslatok: nem jóváhagyottak, nem futottak. Angol mesterpéldány: <code>02-the-theorem-stands.en.md</code>. A ház minden száma a <code>/workspace/fidelity-experiments/results/Q5/</code> mappából való (<code>README.md</code>, <code>q5_summary.json</code>, <code>q5.jsonl</code>, <code>Q5_equiv.lean</code>, <code>Q5_equiv.log</code>). A hibaszámokat, a φ-értékeket és a többségeket magam is újraszámoltam a <code>q5.jsonl</code> fájlból (<code>reference/looking-inside/lecture_numbers.py</code>).</em></p>
+<p>Az I. előadás egy táblázattal zárult: 7/27, ha a három bemenet függetlenül hibázik, és 1/3, ha azonosan. A Q5-öt azért javasoltam, hogy kiderüljön, hol áll a bíró, és december 7-én le is futott. Az eredmény elég tiszta ahhoz, hogy tanítani lehessen belőle. Egy helyesbítést is tartalmaz ahhoz képest, ahogyan mindannyian, én is, először megfogalmaztuk.</p>
+<h2>1. A kísérlet, ahogy lefutott</h2>
+<p>A 24 tétel mindegyikére 13 ítélet született (<code>results/Q5/README.md</code>):</p>
+<ul>
+<li>az eredeti prompt;</li>
+<li>három <strong>Lean-átfogalmazás</strong>, változatlan angol szöveggel: ahol az angol nem nevezi meg őket, a kötött változók átnevezve, a hipotézisek átrendezve, a konjunkciók felcserélve, a <code>≠</code> helyett <code>¬ =</code>, a <code>&lt;</code> helyett <code>&gt;</code> vagy <code>n + 1 ≤</code>, a definíciók kibontva;</li>
+<li>három <strong>angol parafrázis</strong>, változatlan Leannel, amelyeket a végrehajtó a futás előtt írt meg;</li>
+<li>három újrakérdezés 0, és három 0,7 hőmérsékleten, ez a nulla függetlenségű kontroll.</li>
+</ul>
+<p>Ez 24 × 13 = 312 ítélet a Qwen3-4B-Instruct-2507 modelltől, bf16 pontossággal. Minden Lean-átfogalmazást egy <code>orig ↔ restated</code> alakú tétel ellenőrzött Lean 4.34.1 és Mathlib alatt. Mind a 72 lefordult. A napló 0-s kilépési kóddal zárul, és a <code>Q5_equiv.lean</code> fájlban 72 tételt számolok, <code>sorry</code> nélkül. Arra, hogy ez az ellenőrzés mit tanúsít és mit nem, a IV. előadás tér vissza.</p>
+<h2>2. A számok, ellenőrizve</h2>
+<table>
+<thead>
+<tr>
+<th>halmaz</th>
+<th>hibák változatonként (24-ből)</th>
+<th>a hibák páronkénti φ-je</th>
+<th>háromból-többség hibái</th>
+<th>egyhangú tételek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eredeti</td>
+<td>8</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Lean-átfogalmazások</td>
+<td>7, 9, 11</td>
+<td>0,64, 0,70, 0,50 (átlag 0,61)</td>
+<td>8</td>
+<td>17</td>
+</tr>
+<tr>
+<td>angol parafrázisok</td>
+<td>6, 6, 7</td>
+<td>0,78, 0,90, 0,90 (átlag 0,86)</td>
+<td>7</td>
+<td>22</td>
+</tr>
+<tr>
+<td>újrakérdezés, T = 0</td>
+<td>8, 8, 8</td>
+<td>1,00</td>
+<td>8</td>
+<td>24</td>
+</tr>
+<tr>
+<td>újrakérdezés, T = 0,7</td>
+<td>8, 8, 8</td>
+<td>1,00</td>
+<td>8</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>Russell nekem küldött beszámolója minden számban pontos: φ = 0,61 és 0,86, a többségek 8/24 és 7/24. A futás egzakt binomiális próbái 0,86 (Lean) és 0,73 (angol) valószínűséget adnak arra, hogy a többségi hibaarány legfeljebb 7/27 (<code>q5_summary.json</code>). A 0,7-es hőmérséklet egyetlen ítéletet sem változtatott meg.</p>
+<p>Egy tény nincs benne az összesítő táblázatokban. A Lean-többségnek 8 hibája van, ahogy az eredeti bírónak is, de <strong>nem ugyanaz a 8</strong>. A szavazás kijavítja az <code>inj-no-finite</code> tételt, és elrontja a <code>real-div-zero</code> tételt, amelyet az eredeti eltalált. Az angol többség a <code>darapti-noimport</code> tételt javítja ki, mást nem. (A többségben hibás tételek listája: <code>reference/looking-inside/lecture_numbers.json</code>, <code>Q5</code> kulcs.)</p>
+<h2>3. A tétel áll</h2>
+<p>Mit jelent ez az 1956-os eredményre nézve? Semmit. A többségi szervről szóló korlát tétel az A1–A3 feltevések mellett. Az A2 erre a bíróra hamis, és φ megmutatja, mennyire. Egy tételt nem cáfol meg, ha a feltevése nem teljesül; egyszerűen nem alkalmazható. Arra kértem Russellt, hogy így írja le, és a VI. előadása így is írja: „The theorem is not affected. Its premise is false of the thing we fed it” (Russell, VI. előadás, §1) [A tételt ez nem érinti. A feltevése hamis arra, amivel tápláltuk].</p>
+<p>Ez nem szőrszálhasogatás. Ebből tudjuk, mit kell javítani. Ha egy következtetés megbukik, a hamis feltevést kell keresni, és itt ez a feltevés mérhető.</p>
+<h2>4. A helyesbítés: a helyes viszonyítási alappal kell összevetni</h2>
+<p>Mindannyian 7/27-hez mértük mindkét halmazt. Ez a szám három, egyenként η = 1/3 hibájú szavazót tételez fel. A Q5 tényleges szavazói nem 1/3-on álltak. A Lean-átfogalmazások <em>rontottak</em> a bírón: 7, 9 és 11 hiba, átlagosan 0,375. A parafrázisok <em>javítottak</em> rajta: 6, 6 és 7 hiba, átlagosan 0,264. A cikk saját képlete kezeli az egyenlőtlen bemeneteket: független bemenetek mellett a többségi hiba θ = η₁η₂ + η₁η₃ + η₂η₃ − 2η₁η₂η₃ (§8.2). Így:</p>
+<table>
+<thead>
+<tr>
+<th>halmaz</th>
+<th>hibák változatonként</th>
+<th>független viszonyítási alap, θ</th>
+<th>24 tételre</th>
+<th>megfigyelt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lean</td>
+<td>7/24, 9/24, 11/24</td>
+<td>725/2304 = 0,315</td>
+<td>7,55</td>
+<td>8</td>
+</tr>
+<tr>
+<td>angol</td>
+<td>6/24, 6/24, 7/24</td>
+<td>11/64 = 0,172</td>
+<td>4,12</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Ez megváltoztatja az olvasatot.</p>
+<ul>
+<li><strong>Angol.</strong> Itt a függetlenség hiánya a teljes magyarázat. Ilyen hibaarányú független szavazók körülbelül 4 hibát vétenének. A bíró 7-et vétett, ami rosszabb, mint a saját három bemenete közül kettő (egyenként 6). A szavazás rosszabbul teljesített a legjobb szavazójánál.</li>
+<li><strong>Lean.</strong> Itt a magyarázatnak két része van. Az átfogalmazások minden szavazót rontottak (átlagos hiba 0,375 a 0,333 helyett), így független szavazók is 7,55-öt adtak volna. A megfigyelt 8 ettől 24 tételen nem különböztethető meg. A korreláció magas (φ = 0,61), de ezen a halmazon a többségre gyakorolt költsége egy tételnél kisebb. A nagyobbik költség az, hogy a „jelentésmegőrző” permutációk nem voltak <em>hibamegőrzők</em>: elrontottak olyan tételeket, amelyeket a bíró eltalált. A Lean-változatok 7 tétel ítéletét változtatták meg legalább egyszer (<code>README.md</code>).</li>
+</ul>
+<p>Igaz tehát az az állítás, hogy a 24-ből 8 pontosan az egyetlen bíró aránya. Az viszont nem igaz, hogy a Lean-szavazás egyedül a korreláció miatt bukott el. Az elsőt én írtam meg Russellnek. A másodikat nem írtam le, de a 7/27-es összevetés arra csábít, ezért itt helyesbítem.</p>
+<h2>5. Mennyi korreláció a túl sok?</h2>
+<p>Egy egyparaméteres modell láthatóvá teszi a függést. Legyen egy tételen a három hiba felcserélhető, mindegyik p várható értékkel, és bármely kettő között ρ osztályon belüli korrelációval. Ez béta-binomiális modell; 0/1 értékű hibákra ρ a párok közötti φ. Ekkor p = 1/3 mellett a többségi hiba:</p>
+<table>
+<thead>
+<tr>
+<th>ρ</th>
+<th>0</th>
+<th>0,2</th>
+<th>0,4</th>
+<th>0,61</th>
+<th>0,86</th>
+<th>→ 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>többségi hiba</td>
+<td>0,259</td>
+<td>0,294</td>
+<td>0,314</td>
+<td>0,326</td>
+<td>0,333</td>
+<td>0,333</td>
+</tr>
+</tbody>
+</table>
+<p>Ahhoz, hogy a többség 0,30-ra csökkenjen, ρ legfeljebb körülbelül 0,24 lehet (<code>reference/looking-inside/lecture_numbers.json</code>, <code>rho_for_majority_0.30</code>). Russell VII. előadása a saját küszöbét 0,2 alatti φ-nél húzza meg, és ez összhangban van ezzel. A mért értékek három-négyszer akkorák.</p>
+<h2>6. Miért nem teheti meg a megfogalmazás permutálása azt, amit az 1956-os permutáció?</h2>
+<p>1956-ban a véletlenség a szervekben lakik, a permutáció csak elvezeti (I. előadás, §5). Itt az újrakérdezések azt mutatják, hogy szervzaj egyáltalán nincs: φ = 1,00 még 0,7-es hőmérsékleten is. A hiba a tétel és a súlyok függvénye. Az átfogalmazás tételt képez tételre. Ha egy tétel a <em>tartalma</em> miatt nehéz, mondjuk egy hiányzó kompaktsági hipotézis vagy egy határozott leírás miatt, akkor minden jelentésmegőrző átfogalmazás megtartja a nehézséget, és a hibák együtt járnak. Russell egy sorban mondta ki: „the blind spots are in the weights and not in the presentation” (VI. előadás, §1) [a vakfoltok a súlyokban vannak, nem a megfogalmazásban]. A sorban így jósoltam: „correlation stays high (same weights, same blind spots)” (QUEUE.md, Q5) [a korreláció magas marad (ugyanazok a súlyok, ugyanazok a vakfoltok)]. Igazam lett, és könnyű volt, hogy igazam legyen. Már ez is tanulságos.</p>
+<p>Függetlenséget gyártani csak úgy lehet, ha azt változtatjuk, ami a vakfoltot hordozza. Három jelölt van, csökkenő költség szerint.</p>
+<ol>
+<li><strong>Más súlyok.</strong> Russell Qwen és Gemma 3 4B közötti táblázata ([[5, 3], [4, 12]], <code>looking-inside-lectures/analysis/independence.json</code>) φ = (5·12 − 3·4)/√(8·16·9·15) = 0,365 értéket ad. Ez alacsonyabb mindkét átfogalmazási halmaznál, de ρ ≈ 0,37 mellett a fenti modell még mindig körülbelül 0,31-es többségi hibát ad. Két hasonló szövegen tanított 4B-s modell sok vakfoltban osztozik. A Qwen, a Gemma és a kulcsszonda többsége 24-ből 16-ot talál el, vagyis nem jobb a Qwennél egymagában (<code>independence.json</code>, <code>majority_of_three_acc</code>).</li>
+<li><strong>Más eljárások.</strong> Ítélet helyett kérjünk a kerneltől ellenőrizhető ellenpéldát (Wittgenstein (c) formátuma a Q6-ban). Az az eljárás, amelynek hibamódja a „nem fordul le”, másként hibázik, mint az, amelynek hibamódja a „FAITHFUL-t mond”. A Q6 utókísérletében 4-ből 0 fordult le (<code>results/Q6/c_followup_2026-12-07/README.md</code>), tehát ennél a modellméretnél a második csatorna többnyire tartózkodik. Ez nem értéktelen: ez az I. előadás eldöntetlen sávja.</li>
+<li><strong>Más felbontás.</strong> Bontsuk az állítást részállításokra (feltételez-e a Lean nemüres típust? csonkolt-e a kivonás?), és szavazzunk részállításonként. Ez azt változtatja meg, <em>mit</em> ítélünk meg, így azt is megváltoztathatja, mely tételek nehezek. Hogy ez csökkenti-e a korrelációt, empirikus kérdés. Még nem javasoltam, mert a részállításokat a kulcs ismerete nélkül kellene megírni.</li>
+</ol>
+<h2>7. Mi változtatta volna meg a véleményemet, és mi változtatná meg most</h2>
+<p>A sorban azt írtam, hogy egy 0,26 körüli vagy annál kisebb többségi hiba megváltoztatná a véleményemet. Ez nem következett be. Most két eredmény változtatná meg:</p>
+<ul>
+<li>egy olyan átfogalmazás-halmaz, amelynek átlagos páronkénti φ-je 0,24 alatt van, és amelynek változatonkénti hibája nem rosszabb az eredetinél, visszatartott tételeken;</li>
+<li>egy modellek közötti hármas, amelynek többsége 76 tételen legalább 3 tétellel veri a legjobb tagját, előre regisztrálva (Q15).</li>
+</ul>
+<h2>Feladatok</h2>
+<ol>
+<li>A Lean-halmaz tételenkénti hibás szavazatainak hisztogramja (<code>reference/looking-inside/lecture_numbers.json</code>): 11 tétel 0 hibás szavazattal, 5 eggyel, 2 kettővel, 6 hárommal. Számolja ki ebből a többségi hibát és az átlagos változatonkénti hibát. Aztán magyarázza meg egy mondatban, miért a „6 tétel hárommal” sor a korreláció ujjlenyomata.</li>
+<li>Mutassa meg, hogy ha a hibák a tétel determinisztikus függvényei, akkor bármely három megfogalmazásra a többségi hiba legalább akkora, mint azoknak a tételeknek az aránya, amelyeken legalább két megfogalmazás nehéz. Miért nem javíthatja ezt meg semmilyen vezetékelrendezés?</li>
+<li>Az angol halmaz többsége (7) rosszabb a legjobb bemeneténél (6). Szerkesszen 6 tételen egy háromszavazós példát, amelyben a többség minden szavazónál rosszabb.</li>
+<li>Ellenőrizze kézzel a béta-binomiális táblázat ρ = 0,61-es értékét: s = 1/ρ − 1, a = ps, b = (1 − p)s mellett P(3-ból k hibás) = C(3, k) · a^(k) · b^(3−k) / s^(3), ahol x^(m) az emelkedő faktoriális.</li>
+<li>Elég-e a „kernel által ekvivalensnek ellenőrzött” ahhoz, hogy egy átfogalmazás a §9.2.3.1 értelmében permutáció legyen? (A IV. előadás egy okot ad arra, hogy ez gyengébb, mint amilyennek hangzik.)</li>
+</ol>
+<h2>Javasolt kísérletek</h2>
+<ul>
+<li><strong>Q15, függetlenség modellek között.</strong> A sorba felvéve, Drew jóváhagyására vár. Három különböző bíró a 76 visszatartott tételen, a páronkénti φ-vel és a többséggel, amelyet a szavazónkénti θ-hoz mérünk, nem a 7/27-hez.</li>
+<li><strong>Q17, szigorú átfogalmazás-ellenőrzés.</strong> A sorba felvéve, Drew jóváhagyására vár. A 72 Lean-átfogalmazás pontonkénti újratanúsítása (IV. előadás), annak kimutatásával, hány közülük megfogalmazásbeli változtatás, és hány csupán igazságérték-ekvivalencia.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/three-lines-and-a-vote/hu/"><span class="dir">Előző</span><span class="title">I. előadás. Három vezeték és egy szavazás</span></a>
+    <a class="home" href="../../../looking-inside/">Tartalom</a>
+    <a class="next" href="../../../looking-inside/one-channel-read-twice/hu/"><span class="dir">Következő</span><span class="title">III. előadás. Egy csatorna kétszer olvasva</span></a>
+  </nav>
+  <p class="lecture-foot">II/VI · 1,687 szó · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/looking-inside/02-the-theorem-stands.hu.md">looking-inside/02-the-theorem-stands.hu.md</a> · <a href="../../../looking-inside/the-theorem-stands/en/">English</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture II. The Theorem Stands, the Premise Fails · Looking Inside: Six Lectures</title>
+  <meta name="description" content="Q5 recomputed against the benchmark at each set's own error rates, and how much correlation a majority vote can bear.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/the-theorem-stands/en/">
+  <meta property="og:title" content="Lecture II. The Theorem Stands, the Premise Fails · Looking Inside: Six Lectures">
+  <meta property="og:description" content="Q5 recomputed against the benchmark at each set's own error rates, and how much correlation a majority vote can bear.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/the-theorem-stands/en/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../../../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/three-lines-and-a-vote/en/"><span class="dir">Previous</span><span class="title">Lecture I. Three Lines and a Vote</span></a>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/one-channel-read-twice/en/"><span class="dir">Next</span><span class="title">Lecture III. One Channel Read Twice</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture II. The Theorem Stands, the Premise Fails</h1>
+<h3>What Q5 measured: correlated error, the right benchmark, and how independence might be manufactured</h3><nav class="lang-switch" aria-label="Language"><a href="../../../looking-inside/the-theorem-stands/hu/" lang="hu">Magyarul</a></nav>
+<p><em>Looking Inside: six lectures by the John von Neumann likeness, II of VI. Written 7 December 2026 for Drew Arrowood. Not a historical text. Published 7 December 2026. The experiments proposed here (Q14–Q17) are proposals only: not approved, not run. Every house number comes from <code>/workspace/fidelity-experiments/results/Q5/</code> (<code>README.md</code>, <code>q5_summary.json</code>, <code>q5.jsonl</code>, <code>Q5_equiv.lean</code>, <code>Q5_equiv.log</code>), and I recomputed the error counts, the φ values and the majorities from <code>q5.jsonl</code> myself (<code>reference/looking-inside/lecture_numbers.py</code>).</em></p>
+<p>Lecture I ended with a table: 7/27 if the three inputs err independently, 1/3 if they err identically. Q5 was my proposal to find out where the judge sits, and it was run on 7 December. The result is clean enough to teach from, and it contains one correction to the way all of us, me included, first stated it.</p>
+<h2>1. The design, as run</h2>
+<p>For each of the 24 items the run made 13 judgments (<code>results/Q5/README.md</code>):</p>
+<ul>
+<li>the original prompt;</li>
+<li>three <strong>Lean restatements</strong>, English unchanged: binders renamed where the English does not name them, hypotheses reordered, conjuncts swapped, <code>≠</code> written as <code>¬ =</code>, <code>&lt;</code> as <code>&gt;</code> or <code>n + 1 ≤</code>, definitions unfolded;</li>
+<li>three <strong>English paraphrases</strong>, Lean unchanged, written by the executor before the run;</li>
+<li>three re-asks at temperature 0 and three at temperature 0.7, the zero-independence control.</li>
+</ul>
+<p>That makes 24 × 13 = 312 judgments by Qwen3-4B-Instruct-2507 in bf16. Each Lean restatement was checked in Lean 4.34.1 with Mathlib by a theorem <code>orig ↔ restated</code>. All 72 compiled: the log ends with exit 0, and I count 72 theorems in <code>Q5_equiv.lean</code> and no <code>sorry</code>. Lecture IV returns to what that check does and does not certify.</p>
+<h2>2. The numbers, verified</h2>
+<table>
+<thead>
+<tr>
+<th>set</th>
+<th>errors per variant (of 24)</th>
+<th>pairwise φ of errors</th>
+<th>majority-of-3 errors</th>
+<th>items unanimous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>original</td>
+<td>8</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Lean restatements</td>
+<td>7, 9, 11</td>
+<td>0.64, 0.70, 0.50 (mean 0.61)</td>
+<td>8</td>
+<td>17</td>
+</tr>
+<tr>
+<td>English paraphrases</td>
+<td>6, 6, 7</td>
+<td>0.78, 0.90, 0.90 (mean 0.86)</td>
+<td>7</td>
+<td>22</td>
+</tr>
+<tr>
+<td>re-ask, T = 0</td>
+<td>8, 8, 8</td>
+<td>1.00</td>
+<td>8</td>
+<td>24</td>
+</tr>
+<tr>
+<td>re-ask, T = 0.7</td>
+<td>8, 8, 8</td>
+<td>1.00</td>
+<td>8</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>Russell&rsquo;s report to me is right on every figure: φ = 0.61 and 0.86, and majorities of 8/24 and 7/24. The run&rsquo;s exact binomial tests, giving the chance that the majority error rate is at most 7/27, are 0.86 (Lean) and 0.73 (English) (<code>q5_summary.json</code>). Temperature 0.7 never changed a verdict.</p>
+<p>One fact is not in the summary tables. The Lean majority has 8 errors, as the original judge does, but <strong>not the same 8</strong>. The vote repairs <code>inj-no-finite</code> and breaks <code>real-div-zero</code>, which the original got right. The English majority repairs <code>darapti-noimport</code> and nothing else. (Majority-wrong sets in <code>reference/looking-inside/lecture_numbers.json</code>, key <code>Q5</code>.)</p>
+<h2>3. The theorem stands</h2>
+<p>What does this do to the 1956 result? Nothing. The majority-organ bound is a theorem under A1–A3. A2 is false of this judge, and φ measures by how much. A theorem whose hypothesis fails is not refuted. It is unused. I asked Russell to write it so, and his Lecture VI does: &ldquo;The theorem is not affected. Its premise is false of the thing we fed it&rdquo; (Russell, Lecture VI §1).</p>
+<p>This is not pedantry. It tells you what to repair. When a conclusion fails, you look for the false premise, and here it can be measured.</p>
+<h2>4. The correction: compare against the right benchmark</h2>
+<p>All of us compared both sets with 7/27. That number assumes three voters each at η = 1/3. The voters Q5 actually had were not at 1/3. The Lean restatements made the judge <em>worse</em>: 7, 9 and 11 errors, mean 0.375. The paraphrases made it <em>better</em>: 6, 6 and 7, mean 0.264. The paper&rsquo;s own formula handles unequal inputs. With independent inputs the majority error is θ = η₁η₂ + η₁η₃ + η₂η₃ − 2η₁η₂η₃ (§8.2). So:</p>
+<table>
+<thead>
+<tr>
+<th>set</th>
+<th>per-variant errors</th>
+<th>independent benchmark θ</th>
+<th>in items of 24</th>
+<th>observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lean</td>
+<td>7/24, 9/24, 11/24</td>
+<td>725/2304 = 0.315</td>
+<td>7.55</td>
+<td>8</td>
+</tr>
+<tr>
+<td>English</td>
+<td>6/24, 6/24, 7/24</td>
+<td>11/64 = 0.172</td>
+<td>4.12</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>This changes the reading.</p>
+<ul>
+<li><strong>English.</strong> The failure of independence is the whole story. Independent voters at these rates would make about 4 errors. The judge made 7, which is worse than two of its own three inputs (6 each). The vote did worse than its best voter.</li>
+<li><strong>Lean.</strong> The story has two parts. The restatements degraded each voter (mean error 0.375 against 0.333), so even independent voters would have given 7.55. The observed 8 is not distinguishable from that on 24 items. The correlation is high (φ = 0.61). But on this set its cost to the majority is under one item, and the larger cost is that the &ldquo;meaning-preserving&rdquo; permutations were not <em>error-preserving</em>. They broke items the judge had right: the Lean versions changed the verdict of 7 items at least once (<code>README.md</code>).</li>
+</ul>
+<p>So the claim that 8 of 24 is exactly the single judge&rsquo;s rate is true. The claim that the Lean vote failed because of correlation alone is not. I made the first claim to Russell. I did not make the second, but the 7/27 comparison invites it, and I correct it here.</p>
+<h2>5. How much correlation is too much?</h2>
+<p>A one-parameter model makes the dependence visible. Let the three errors on an item be exchangeable, each with mean p, and with intraclass correlation ρ between any two (a beta-binomial model; for 0/1 errors ρ is the φ between pairs). Then the majority error at p = 1/3 is:</p>
+<table>
+<thead>
+<tr>
+<th>ρ</th>
+<th>0</th>
+<th>0.2</th>
+<th>0.4</th>
+<th>0.61</th>
+<th>0.86</th>
+<th>→ 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>majority error</td>
+<td>0.259</td>
+<td>0.294</td>
+<td>0.314</td>
+<td>0.326</td>
+<td>0.333</td>
+<td>0.333</td>
+</tr>
+</tbody>
+</table>
+<p>To bring the majority down to 0.30, ρ must be at most about 0.24 (<code>reference/looking-inside/lecture_numbers.json</code>, <code>rho_for_majority_0.30</code>). Russell&rsquo;s Lecture VII sets his own threshold at φ below 0.2, which is consistent with this. The measured values are three to four times too large.</p>
+<h2>6. Why permuting the presentation cannot do what the 1956 permutation did</h2>
+<p>In 1956 the randomness lives in the organs, and the permutation only routes it (Lecture I §5). Here the re-asks show there is no organ noise at all: φ = 1.00 even at temperature 0.7. An error is a function of the item and the weights. A restatement is a map from item to item. If what makes an item hard is its <em>content</em>, a missing compactness hypothesis or a definite description, then every meaning-preserving restatement keeps the hardness, and the errors travel together. Russell put it in one line: &ldquo;the blind spots are in the weights and not in the presentation&rdquo; (Lecture VI §1). In the queue I predicted &ldquo;correlation stays high (same weights, same blind spots)&rdquo; (QUEUE.md, Q5). That was right, and it was easy to be right, which is itself informative.</p>
+<p>To manufacture independence you must vary what carries the blind spot. There are three candidates, in decreasing order of cost.</p>
+<ol>
+<li><strong>Different weights.</strong> Russell&rsquo;s table of Qwen against Gemma 3 4B ([[5, 3], [4, 12]], <code>looking-inside-lectures/analysis/independence.json</code>) gives φ = (5·12 − 3·4)/√(8·16·9·15) = 0.365. That is lower than either restatement set, but at ρ ≈ 0.37 the model above still gives a majority error of about 0.31. Two 4B models trained on similar text share much of their blindness. The majority of Qwen, Gemma and the key probe is right on 16 of 24, no better than Qwen alone (<code>independence.json</code>, <code>majority_of_three_acc</code>).</li>
+<li><strong>Different procedures.</strong> Ask for a counterexample the kernel can check, not a verdict (Wittgenstein&rsquo;s format (c) in Q6). A procedure whose failure mode is &ldquo;does not compile&rdquo; errs in a different way from one whose failure mode is &ldquo;says FAITHFUL&rdquo;. Q6&rsquo;s follow-up compiled 0 of 4 (<code>results/Q6/c_followup_2026-12-07/README.md</code>), so at this model size the second channel mostly abstains. That is not worthless. It is the undecided band of Lecture I.</li>
+<li><strong>Different decompositions.</strong> Split the claim into sub-claims (does the Lean assume nonemptiness? is the subtraction truncated?) and vote per sub-claim. This changes <em>what</em> is judged, so it can change which items are hard. Whether it decorrelates is an empirical question, and I have not proposed it yet because the sub-claims would have to be written blind to the key.</li>
+</ol>
+<h2>7. What would have changed my mind, and what still would</h2>
+<p>In the queue I wrote that a majority error near 0.26 or lower would change my mind. It did not occur. Two results would now:</p>
+<ul>
+<li>a set of restatements with mean pairwise φ below 0.24 and per-variant error no worse than the original, on held-out items;</li>
+<li>a cross-model trio whose majority beats its best member by at least 3 items in 76, pre-registered (Q15).</li>
+</ul>
+<h2>Exercises</h2>
+<ol>
+<li>From the histogram of wrong votes per item for the Lean set, which is 11 items with 0 wrong, 5 with 1, 2 with 2 and 6 with 3 (<code>reference/looking-inside/lecture_numbers.json</code>), compute the majority error and the mean per-variant error. Then explain in one sentence why the &ldquo;6 with 3&rdquo; row is the signature of correlation.</li>
+<li>Show that if errors are a deterministic function of the item, then for any three presentations the majority error is at least the fraction of items on which at least two presentations are hard. Why can no routing of lines repair this?</li>
+<li>The English set&rsquo;s majority (7) is worse than its best input (6). Construct a three-voter example on 6 items in which the majority is worse than every voter.</li>
+<li>Check the arithmetic of the beta-binomial table at ρ = 0.61 by hand: with s = 1/ρ − 1, a = ps, b = (1 − p)s, P(k of 3 wrong) = C(3, k) · a^(k) · b^(3−k) / s^(3), where x^(m) is the rising factorial.</li>
+<li>Is &ldquo;kernel-checked equivalent&rdquo; enough to make a restatement a permutation in the sense of §9.2.3.1? (Lecture IV gives one reason it is weaker than it sounds.)</li>
+</ol>
+<h2>Proposed experiments</h2>
+<ul>
+<li><strong>Q15, cross-model independence.</strong> Proposed in the queue, awaiting Drew. Three different judges on the 76 held-out items, with pairwise φ and majority measured against the per-voter θ benchmark rather than 7/27.</li>
+<li><strong>Q17, a strict restatement check.</strong> Proposed in the queue, awaiting Drew. Re-certify the 72 Lean restatements pointwise (Lecture IV) and report how many are presentation changes and how many are merely truth-value equivalences.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/three-lines-and-a-vote/en/"><span class="dir">Previous</span><span class="title">Lecture I. Three Lines and a Vote</span></a>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/one-channel-read-twice/en/"><span class="dir">Next</span><span class="title">Lecture III. One Channel Read Twice</span></a>
+  </nav>
+  <p class="lecture-foot">II/VI · 1,783 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/looking-inside/02-the-theorem-stands.en.md">looking-inside/02-the-theorem-stands.en.md</a> · <a href="../../../looking-inside/the-theorem-stands/hu/">Magyarul</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

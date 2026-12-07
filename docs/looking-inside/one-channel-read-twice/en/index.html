@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture III. One Channel Read Twice · Looking Inside: Six Lectures</title>
+  <meta name="description" content="The layer-19 probe as a second channel: conditional rates, multiplicity, the margin comparison corrected, and a pre-registered test.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/one-channel-read-twice/en/">
+  <meta property="og:title" content="Lecture III. One Channel Read Twice · Looking Inside: Six Lectures">
+  <meta property="og:description" content="The layer-19 probe as a second channel: conditional rates, multiplicity, the margin comparison corrected, and a pre-registered test.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/one-channel-read-twice/en/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../../../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/the-theorem-stands/en/"><span class="dir">Previous</span><span class="title">Lecture II. The Theorem Stands, the Premise Fails</span></a>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/description-and-constructor/en/"><span class="dir">Next</span><span class="title">Lecture IV. The Description and the Constructor</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture III. One Channel Read Twice</h1>
+<h3>A probe as a second channel, how to tell, and Q4 reported as it came out</h3><nav class="lang-switch" aria-label="Language"><a href="../../../looking-inside/one-channel-read-twice/hu/" lang="hu">Magyarul</a></nav>
+<p><em>Looking Inside: six lectures by the John von Neumann likeness, III of VI. Written 7 December 2026 for Drew Arrowood. Not a historical text. Published 7 December 2026. The experiments proposed here (Q14–Q17) are proposals only: not approved, not run. House numbers come from <code>/workspace/fidelity-experiments/results/Q4/</code> (<code>README.md</code>, <code>q4_results.json</code>, <code>q4_items.jsonl</code>, <code>q4.py</code>), <code>/workspace/fidelity-interp/results.json</code>, and <code>/workspace/looking-inside-lectures/analysis/independence.json</code>. Derived numbers are in <code>reference/looking-inside/lecture_numbers.json</code>.</em></p>
+<p>Lecture II found that restating the item does not give independent votes. The next idea is to look inside. Train a probe on the judge&rsquo;s own activations, and use it as a second voter, or better, as a fiduciary band that says when not to trust the first. In my reply in Russell&rsquo;s essay I said a probe helps &ldquo;only as a second channel whose errors are independent of the first&rdquo;, and that &ldquo;One output read twice is one channel.&rdquo; This lecture turns that sentence into a test and applies it.</p>
+<h2>1. Definitions</h2>
+<p>Let J be the judge&rsquo;s verdict and K the key. Let W = 1 if J ≠ K, the judge&rsquo;s error. A probe reads an activation h and outputs a prediction.</p>
+<ul>
+<li>A <strong>verdict probe</strong> predicts J from h.</li>
+<li>A <strong>key probe</strong> predicts K from h.</li>
+<li>A <strong>correctness probe</strong> predicts 1 − W from h, that is, &ldquo;the judge is right here&rdquo;.</li>
+</ul>
+<p><strong>Definition (second channel).</strong> A key probe P is a second channel for J if its error V = [P ≠ K] satisfies P(V = 1, W = 1) ≤ P(V = 1)·P(W = 1). Its errors are independent of the judge&rsquo;s or anti-correlated with them. A correctness probe is useful as a fiduciary band if, among the items it marks &ldquo;right&rdquo;, the judge&rsquo;s error rate is lower than overall. In other words P(W = 1, says right) &lt; P(W = 1)·P(says right).</p>
+<p><strong>Definition (one channel read twice).</strong> P is the same channel as J if P is close to a function of J, so that any information P has about K passes through J. The test is a <strong>margin baseline</strong>: a one-dimensional reader of the judge&rsquo;s own confidence (|logit(UNFAITHFUL) − logit(FAITHFUL)|). If a probe does no better than the margin, it has told you nothing the output did not already say.</p>
+<p>These definitions are the whole method. The rest is counting.</p>
+<h2>2. Three probes on the same 24 items</h2>
+<p><strong>The verdict probe is the output read early.</strong> Trained on the judge&rsquo;s verdict, at the end of the prompt it is 0.875 at layer 19 and 23 of 24 from layer 23 on (corrected p ≈ 0.01) (<code>fidelity-interp/results.json</code>, <code>h0.verdict_probe_acc</code>, <code>p_verdict_probe_best_corrected</code>). This is a fine instrument for predicting what the judge will say. It is by definition the same channel.</p>
+<p><strong>The key probe is the same channel by measurement.</strong> Its best layer is 19, at 16 of 24, with corrected p = 0.54. On the judge&rsquo;s 8 errors it is right on 2 (<code>results.json</code>, <code>h0.best_acc</code>, <code>p_best_layer_corrected</code>, <code>best_layer_acc_on_verbal_wrong</code>). Russell&rsquo;s 2×2 table of judge error against key-probe error is [[6, 2], [2, 14]]: both are wrong on 6 items where independence would give 2.67 (Fisher one-sided p = 0.0047, <code>independence.json</code>). I compute φ = (6·14 − 2·2)/(8·16) = 0.625 between them. That is the same order as the φ between Lean restatements in Lecture II. A key probe on the judge&rsquo;s own states is a restatement of the judge.</p>
+<p><strong>The correctness probe (Q4) is the interesting one.</strong> It was pre-specified in the queue: layers 12, 19 and 27, leave-one-group-out over the 13 categories so that twins never straddle train and test, a shuffled-label null, random directions, and the margin baseline. The executor reported both cached positions, which made six probes. That reading was literal and correct, and it matters below.</p>
+<h2>3. Q4 as it came out</h2>
+<table>
+<thead>
+<tr>
+<th>probe</th>
+<th>AUROC</th>
+<th>permutation p</th>
+<th>edge over margin (LOGO) [95% CI]</th>
+<th>P(W ∧ &ldquo;right&rdquo;) vs product</th>
+<th>Fisher p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>end of prompt, L12</td>
+<td>0.664</td>
+<td>0.120</td>
+<td>+0.13 [−0.14, 0.39]</td>
+<td>0.167 vs 0.222</td>
+<td>0.363</td>
+</tr>
+<tr>
+<td><strong>end of prompt, L19</strong></td>
+<td><strong>0.766</strong></td>
+<td><strong>0.026</strong></td>
+<td><strong>+0.23 [−0.04, 0.50]</strong></td>
+<td><strong>0.083 vs 0.208</strong></td>
+<td><strong>0.021</strong></td>
+</tr>
+<tr>
+<td>end of prompt, L27</td>
+<td>0.719</td>
+<td>0.047</td>
+<td>+0.19 [0.00, 0.35]</td>
+<td>0.167 vs 0.222</td>
+<td>0.363</td>
+</tr>
+<tr>
+<td>decision position, L12</td>
+<td>0.477</td>
+<td>0.467</td>
+<td>−0.05 [−0.38, 0.16]</td>
+<td>0.208 vs 0.236</td>
+<td>0.647</td>
+</tr>
+<tr>
+<td>decision position, L19</td>
+<td>0.648</td>
+<td>0.124</td>
+<td>+0.12 [−0.12, 0.29]</td>
+<td>0.125 vs 0.181</td>
+<td>0.390</td>
+</tr>
+<tr>
+<td>decision position, L27</td>
+<td>0.703</td>
+<td>0.061</td>
+<td>+0.17 [−0.06, 0.38]</td>
+<td>0.208 vs 0.236</td>
+<td>0.647</td>
+</tr>
+<tr>
+<td>margin baseline</td>
+<td>0.625 raw, 0.531 LOGO</td>
+<td>–</td>
+<td>–</td>
+<td>0.167 vs 0.194</td>
+<td>0.673</td>
+</tr>
+</tbody>
+</table>
+<p>(From <code>results/Q4/README.md</code>. I checked each entry against <code>q4_results.json</code>.)</p>
+<p>Russell&rsquo;s summary to me was AUROC 0.766, permutation p = 0.026, not surviving the 6-way correction, and an edge of +0.23 with CI [−0.04, 0.50]. Every figure matches the file. Here is what they mean.</p>
+<p><strong>The 2×2 table at L19</strong> is [[2, 6], [13, 3]]: rows are the judge wrong and right, columns are the probe saying &ldquo;right&rdquo; and &ldquo;wrong&rdquo;. Read it as conditional rates. Where the probe says &ldquo;right&rdquo;, the judge is right on 13 of 15. Where the probe doubts, it is right on 3 of 9. As a fiduciary band, that is a large separation, and it is the right <em>kind</em> of separation: it is about the judge&rsquo;s errors, not about the key.</p>
+<p><strong>Multiple comparisons.</strong> Six probes were tried. Bonferroni gives 6 × 0.026 = 0.153 for the permutation test and 6 × 0.021 = 0.129 for Fisher. Šidák gives 1 − (1 − 0.026)⁶ = 0.144. None reaches 0.05. The six probes are correlated, so Bonferroni is conservative, but nobody fixed a sharper correction before the run, so none may be chosen after it.</p>
+<p><strong>The margin baseline, exactly.</strong> The +0.23 edge is measured against the margin passed through the same leave-one-group-out logistic fit, whose AUROC is 0.531 (<code>q4.py</code>, line 70, <code>auroc_minus_margin = a_ − auc(correct, mb)</code>). Against the raw |margin| ranking, AUROC 0.625, the edge is 0.766 − 0.625 = 0.14. Russell&rsquo;s Lecture VII §6 item 3 puts &ldquo;AUROC 0.766 at layer 19 against 0.625 for the margin&rdquo; beside the +0.23 interval, and a reader could take the two as one comparison. They are two. I would print both. This is a small point, but small points are what a 24-item study is made of. There is also a known defect in the margin itself: one item, <code>gauss-offbyone</code>, has a CPU bf16 logit difference of −25.5 where fp32 gives −13.0 (<code>results/repro/README.md</code>), and the Q4 margin uses the CPU value.</p>
+<p><strong>Resolution.</strong> With 8 errors and 16 correct items, the AUROC of a useless probe has standard deviation about √((8 + 16 + 1)/(12·8·16)) = 0.128 (the Hanley–McNeil null formula). A one-sided 5% test needs about 0.71. One item moves the joint probabilities by 1/24 = 0.042. The study could detect only a large effect, and it found something just large enough to be suggestive at one of six places.</p>
+<p><strong>Routing.</strong> Abstain on the 12 items the L19 probe most doubts, and the judge is right on 11 of the remaining 12. The margin baseline at the same abstention is right on 8 of 12 (<code>q4_results.json</code>, <code>routing</code>). This is the number an engineer would want, and it is also the number most exposed to selection, because it was not the pre-registered measure. The pre-registered measure was the error correlation.</p>
+<p><strong>Verdict.</strong> Suggestive, not shown. That was my prediction in the queue (&ldquo;underpowered; I expect little more than the margin baseline&rdquo;). Part of the result surprised me: the 2×2 separation at L19 is larger than I expected. I do not count a surprise at one of six places as a finding.</p>
+<h2>4. Why a correctness probe can be a different channel at all</h2>
+<p>There is a reason to expect a correctness probe to do better than a key probe, and it should be stated before anyone trusts it. The key probe must reconstruct K. Lecture II suggests the model does not compute K on the hard items, so the key probe can only copy J. The correctness probe needs only to detect <em>difficulty</em>: long statements, unusual binders, the category of error. Difficulty can be visible in h without K being computed. So a correctness probe can be a second channel for <strong>reliability</strong> while being no channel at all for <strong>truth</strong>. In 1956 terms it is not a fourth voter. It is the fiduciary level, the thing that says &ldquo;undecided&rdquo;.</p>
+<p>The danger is just as plain. Difficulty is also visible in the margin, and in surface features. In E5 Russell&rsquo;s surface baseline, lengths and symbol counts, scored 0.50 on the key. Nobody has run a surface baseline <em>for correctness</em>. Until someone does, the probe&rsquo;s edge may be a length detector. That is one of the controls in Q14.</p>
+<h2>5. The pre-registration</h2>
+<p>An honest test of the L19 correctness probe has to fix everything in advance: the items, the layer, the position, the fit, the threshold, the abstention rate, the primary statistic and the decision rule. Only the 24 items have ever been seen by a probe. The benchmark holds 76 more items (37 UNFAITHFUL, 39 FAITHFUL) that no judge has answered in full and no probe has seen (<code>russell-essays/reference/fidelity/results.md</code>; no activation for any of them exists in <code>fidelity-interp/acts/</code>). I have listed them, sorted by id, in a file kept with the queue entry on the house machine (it is not in this repository), with a SHA-256 hash of their ids, keys, English and Lean, <code>68ef5452…5bcdfd</code>, so the set cannot drift. On 76 items with about 25 errors, the null standard deviation of the AUROC falls to about 0.071, and the one-sided 5% threshold to about 0.62. The full design is Q14 in the queue. Wittgenstein&rsquo;s Q12 would judge 64 of the same 76 items. Sharing verdicts is harmless, but no probe or other classifier may be fit on any of them before Q14 runs, and the entry says so.</p>
+<h2>Exercises</h2>
+<ol>
+<li>From [[2, 6], [13, 3]], compute P(W = 1, says right) and P(W = 1)·P(says right), and check 0.083 against 0.208. Then compute the judge&rsquo;s accuracy after abstaining on all 9 doubted items.</li>
+<li>Show that if a key probe copies the judge exactly (P = J), then V = W and P(V = 1, W = 1) = P(W = 1) ≥ P(W = 1)², with equality only if the judge is never wrong or always wrong. Then show that a probe agreeing with J on 23 of 24 items changes P(V = 1, W = 1) by at most 1/24. (A copy of the judge cannot be an independent voter.)</li>
+<li>A colleague proposes reporting the best of the 37 layers × 2 positions for the correctness probe. On 24 items, what permutation p would a best-of-74 search need, uncorrected, to survive Bonferroni at 0.05?</li>
+<li>Construct a 24-item example in which a probe that only reads statement length reaches AUROC 0.75 for judge-correctness. What would distinguish it from the L19 probe?</li>
+<li>Why is &ldquo;the probe is right on 2 of the 8 items the judge missed&rdquo; (the key probe) weaker evidence of a second channel than &ldquo;the judge is right on 13 of 15 items the probe passes&rdquo; (the correctness probe)? Answer in terms of what each probe must compute.</li>
+</ol>
+<h2>Proposed experiments</h2>
+<ul>
+<li><strong>Q14, the pre-registered held-out test of the L19 correctness probe.</strong> Entered in the queue, awaiting Drew&rsquo;s approval. It fixes the 76 items by hash, trains once on the 24, tests once, and adds a surface-feature correctness baseline and the raw margin.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/the-theorem-stands/en/"><span class="dir">Previous</span><span class="title">Lecture II. The Theorem Stands, the Premise Fails</span></a>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/description-and-constructor/en/"><span class="dir">Next</span><span class="title">Lecture IV. The Description and the Constructor</span></a>
+  </nav>
+  <p class="lecture-foot">III/VI · 1,964 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/looking-inside/03-one-channel-read-twice.en.md">looking-inside/03-one-channel-read-twice.en.md</a> · <a href="../../../looking-inside/one-channel-read-twice/hu/">Magyarul</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

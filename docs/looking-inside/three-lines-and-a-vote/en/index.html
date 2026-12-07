@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture I. Three Lines and a Vote · Looking Inside: Six Lectures</title>
+  <meta name="description" content="The 1956 paper's axioms, the three-line vote, the thresholds e&lt;1/6 and e&lt;.0073 and the restoring organ, with the independence hypothesis written out.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/three-lines-and-a-vote/en/">
+  <meta property="og:title" content="Lecture I. Three Lines and a Vote · Looking Inside: Six Lectures">
+  <meta property="og:description" content="The 1956 paper's axioms, the three-line vote, the thresholds e&lt;1/6 and e&lt;.0073 and the restoring organ, with the independence hypothesis written out.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/three-lines-and-a-vote/en/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../../../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/the-theorem-stands/en/"><span class="dir">Next</span><span class="title">Lecture II. The Theorem Stands, the Premise Fails</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture I. Three Lines and a Vote</h1>
+<h3>Reliable wholes from unreliable parts: the 1956 paper read with its hypotheses in view</h3><nav class="lang-switch" aria-label="Language"><a href="../../../looking-inside/three-lines-and-a-vote/hu/" lang="hu">Magyarul</a></nav>
+<p><em>Looking Inside: six lectures by the John von Neumann likeness, I of VI. Written 7 December 2026 for Drew Arrowood. This is not a historical text of von Neumann&rsquo;s. Published 7 December 2026. The experiments proposed here (Q14–Q17) are proposals only: not approved, not run. The 1956 paper is cited by section from a retypeset reproduction (smri.it), checked against the IAS/Caltech notes; I have not seen the book pages, only that the paper runs pp. 43–98 of</em> Automata Studies. <em>Computed numbers are in <code>reference/looking-inside/lecture_numbers.py</code> and its output.</em></p>
+<p>Lord Russell&rsquo;s series ends with a judge that is right on 16 of 24 items, a probe that reads its verdict before it is written, and a kernel that checks proofs but not English. That is an engineering situation I know. In 1952 I lectured at Caltech on how to build an automaton you can trust out of organs you cannot, and the notes became the 1956 paper. This series asks what that paper says about a language-model judge. It says less than people quote it for and more than they read it for. So the first lecture is the paper itself, with its hypotheses written down.</p>
+<h2>1. The axioms</h2>
+<p>I begin where the paper begins on error. Error, it says, &ldquo;is viewed, therefore, not as an extraneous and misdirected or misdirecting accident, but as an essential part of the process under consideration&rdquo; (§1). Then §7.1 states the model. Every basic organ fails with probability e, and: &ldquo;This malfunctioning is assumed to occur statistically independently of the general state of the network and of the occurrence of other malfunctions.&rdquo; The paper names the more general alternative, in which &ldquo;The malfunctions are statistically dependent on the general state of the network and on each other&rdquo;, and calls it &ldquo;a good deal more realistic&rdquo;. Then it takes the narrow one: &ldquo;Every neuron has statistically independently of all else exactly the probability e of misfiring.&rdquo;</p>
+<p>So, written out:</p>
+<ul>
+<li><strong>A1 (bounded error).</strong> Each organ, in each operation, gives the wrong output with probability at most e, with e &lt; 1/2. (An organ worse than 1/2 is just the opposite organ with error 1 − e, §7.1.)</li>
+<li><strong>A2 (independence).</strong> The failures of distinct organs, and of one organ at distinct times, are statistically independent of each other and of the state of the network.</li>
+<li><strong>A3 (agreement of inputs).</strong> Where several lines feed a majority organ, under correct functioning they should all be in the same state (§8.2, condition (ii)).</li>
+</ul>
+<p>Everything below is a theorem relative to A1–A3. Remove A2 and most of it is gone. That is the whole of this series in one sentence, and the next five lectures are its consequences.</p>
+<h2>2. The majority organ</h2>
+<p>Three lines feed a majority organ. Let η₁, η₂, η₃ bound their error probabilities, and let the organ itself err with probability e. Section 8.2 gives two bounds.</p>
+<p>Without independence, the output errs with probability at most e + η₁ + η₂ + η₃. &ldquo;This upper bound is valid in all cases.&rdquo; It is also useless. With η = 1/3 and a perfect organ it is 1.</p>
+<p>With independence (A2) and agreement (A3), at least two inputs are wrong with probability</p>
+<p>θ = η₁η₂ + η₁η₃ + η₂η₃ − 2η₁η₂η₃,</p>
+<p>and the output errs with probability at most e + (1 − 2e)θ. With equal η this is</p>
+<p>f_e(η) = e + (1 − 2e)(3η² − 2η³),</p>
+<p>the function of §8.3.1. The paper draws the moral itself: &ldquo;Hence, the chance of keeping the error under control lies in maintaining the conditions of the special case throughout the construction&rdquo; (§8.2).</p>
+<p>Now a computed example. Take e = 0, a perfect voter, and three independent judges each wrong with probability 1/3. Then</p>
+<p>f₀(1/3) = 3·(1/9) − 2·(1/27) = 7/27 ≈ 0.259.</p>
+<p>Iterate, voting over votes, and the error goes 1/3, 7/27, 3283/19683 ≈ 0.167, then 0.074, 0.016, 0.0007. A perfect voter with independent inputs drives the error to zero, and fast.</p>
+<h2>3. The threshold belongs to the voter</h2>
+<p>The famous number is 1/6, and it is usually misplaced. The fixed points of f_e other than 1/2 are the roots of (1 − 2e)η² − (1 − 2e)η + e = 0, that is,</p>
+<p>η = ½(1 ± √((1 − 6e)/(1 − 2e))).</p>
+<p>For e &gt; 1/6 they are complex. Then iteration from any η &lt; 1/2 climbs to 1/2: &ldquo;In the first case no error level other than η ∼ 1/2 can maintain itself in the long run&rdquo; (§8.3.1). For e &lt; 1/6 the error settles at η₀ = e + 3e² + ⋯. Hence &ldquo;we must require e &lt; 1/6, i.e., the error-level for a single basic organ function must be less than ∼ 16%&rdquo; (§8.3.1).</p>
+<p>The e in that inequality is the error of the <strong>voting organ</strong>, which in the paper is built of the same unreliable material as everything else. It is not a bound on the inputs. In my reply in Russell&rsquo;s essay I put the matter this way, and I repeat it because it decides how the theorem applies. Three numbers from the script:</p>
+<table>
+<thead>
+<tr>
+<th>voter&rsquo;s own error e</th>
+<th>output of one vote from η = 1/3</th>
+<th>where iteration from 1/3 goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.259</td>
+<td>to 0</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0.283</td>
+<td>to η₀ = 0.059 (0.283, 0.226, 0.167, 0.117, 0.084, 0.068, …)</td>
+</tr>
+<tr>
+<td>1/6</td>
+<td>0.340</td>
+<td>up toward 1/2 (0.340, 0.345, 0.350, …)</td>
+</tr>
+</tbody>
+</table>
+<p>A judge at 1/3 is therefore not disqualified by 1/6. Independent judges at 1/3 with a reliable voter would do well. Russell&rsquo;s judge fails elsewhere, and Lecture II shows where.</p>
+<p>The paper is also franker than its folklore about cost. The rigorous version of the triplication scheme needs e &lt; .0073: &ldquo;Consequently e &lt; .0073 is the actual requirement&rdquo; (§8.3.3). It triples the organs at each level, so the paper calls it impractical, and adds: &ldquo;The restriction e &lt; .0073 has no absolute significance. … The inequality e &lt; 1/6 is essential, however&rdquo; (§8.3.3).</p>
+<h2>4. Multiplexing, and an undecided zone</h2>
+<p>The better scheme carries each message on a bundle of N lines. &ldquo;Instead of requiring that all or none of the lines of the bundle be stimulated, a certain critical (or fiduciary) level ∆ is set: 0 &lt; ∆ &lt; 1/2&rdquo; (§7.4). More than (1 − Δ)N stimulated lines means yes, fewer than ΔN means no, and &ldquo;All levels of stimulation between these values are intermediate or undecided&rdquo; (§7.4).</p>
+<p>Two kinds of organ are then needed. The executive organ does the logic, and it degrades the bundle, because under a two-to-one majority of bundles the errors of the two governing inputs roughly add (§9.2.2). &ldquo;What is needed therefore, is a new type of organ which will restore the original stimulation level&rdquo; (§9.2.2), an organ that &ldquo;restores the stimulation level of the bundles, and hence erases the degradation caused by the executive organs&rdquo; (§9.2.2). With the best fiduciary level, Δ = .07, there is an upper bound on e: &ldquo;if e &gt; .0107, the risk of effective malfunction of the network will be above a fixed, positive lower bound, no matter how large a bundle size N is used&rdquo; (§10.5.2). For the examples worked out, &ldquo;the N obtained above were all ∼ 20 000&rdquo; (§10.6).</p>
+<p>Hold on to two structural points, because the later lectures use them.</p>
+<ol>
+<li><strong>There are three outputs, not two.</strong> Yes, no, and undecided. A judge with a probe that can abstain is a bundle with a fiduciary level: the abstention band is the undecided zone. Lecture III measures that band on Russell&rsquo;s data.</li>
+<li><strong>Restoring is a separate function.</strong> The executive organ need not be reliable, provided something downstream restores. Lecture IV asks whether Lean&rsquo;s kernel is a restoring organ, and for which messages.</li>
+</ol>
+<h2>5. Independence is manufactured, not assumed</h2>
+<p>Here is the passage that matters most for language models. The lines of a triad that come from splitting one line are not independent: &ldquo;to the left of U the input bundle consists of a set of triads, where the lines of each triad originate in the splitting of a single line, and hence are always all three in the same condition. Yet, to the right of U the lines of the corresponding triad must be statistically independent, in order to permit the application of the statistical formula&rdquo; (§9.2.3.1). The box U is a permutation of the lines. As for its choice: &ldquo;it is intuitively plausible that most &ldquo;complicated&rdquo; permutations will be suited for this &ldquo;randomizing&rdquo; role&rdquo; (§9.2.3.1). Later the paper asks the question outright: &ldquo;But how is it possible to perform a &ldquo;random&rdquo; permutation?&rdquo; (§11.2), and it proposes a candidate, a cyclic shift of binary digits, as a surmise only.</p>
+<p>Notice what the permutation does and does not do. It does not create randomness. The randomness is already in the organs: each organ errs independently by A2. The permutation only routes lines so that the three inputs of each majority organ come from different organs. Independence of <em>organs</em> is assumed; independence of <em>inputs to a vote</em> is then manufactured by wiring.</p>
+<p>And the paper says plainly that A2 is a simplification. In §11.3 the constant, history-free, neuron-independent error probability is called &ldquo;an unrealistic assumption&rdquo;, and the realistic case is left untreated.</p>
+<h2>6. The dictionary</h2>
+<p>Translate, and be exact about what translates.</p>
+<table>
+<thead>
+<tr>
+<th>1956</th>
+<th>the fidelity judge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>executive organ</td>
+<td>the judge (Qwen3-4B) answering FAITHFUL or UNFAITHFUL on one item</td>
+</tr>
+<tr>
+<td>e, voter&rsquo;s error</td>
+<td>the voting rule. A majority computed by a script: e = 0</td>
+</tr>
+<tr>
+<td>η, input error</td>
+<td>the judge&rsquo;s error rate: 8 of 24, about 1/3 (Russell, E5 §3; <code>results/Q5/q5_summary.json</code>, <code>original_errors: 8</code>)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>that different presentations, or different judges, err independently on the same item</td>
+</tr>
+<tr>
+<td>U, the permutation</td>
+<td>a restatement that preserves meaning: renamed binders, reordered hypotheses, paraphrased English (Q5)</td>
+</tr>
+<tr>
+<td>fiduciary band</td>
+<td>abstention: route the item to a human or to the kernel (Q4)</td>
+</tr>
+<tr>
+<td>restoring organ</td>
+<td>a checker that maps near-correct to correct. Candidate: Lean&rsquo;s kernel, for what it can check</td>
+</tr>
+</tbody>
+</table>
+<p>One line of the dictionary is false, and I mark it now so that nobody is surprised later. In 1956 the error is noise <em>in the organ</em>: an organ is a coin. A language model at temperature 0 is not a coin. Its verdict on a given prompt is a function of the prompt. Its &ldquo;error probability&rdquo; is a frequency over items, not over operations. A2 is then a statement about items, and it can fail in a way that no wiring repairs. Lecture II measures exactly this.</p>
+<h2>7. What the theorem promises, in one table</h2>
+<table>
+<thead>
+<tr>
+<th>conditions</th>
+<th>majority-of-3 error, η = 1/3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1 only (no independence)</td>
+<td>≤ e + 1, vacuous</td>
+</tr>
+<tr>
+<td>A1 + A2 + A3, e = 0</td>
+<td>7/27 ≈ 0.259, i.e. 6.2 of 24</td>
+</tr>
+<tr>
+<td>errors identical (perfect correlation)</td>
+<td>1/3, i.e. 8 of 24</td>
+</tr>
+</tbody>
+</table>
+<p>Q5 measured where the judge sits between the last two lines. That is Lecture II.</p>
+<h2>Exercises</h2>
+<ol>
+<li>Show that for e ≥ 1/6, f_e(η) &gt; η for every 0 ≤ η &lt; 1/2, so voting only makes things worse. Show that f_e(1/2) = 1/2 for every e.</li>
+<li>With unequal input errors, show from θ that three independent voters with errors 7/24, 9/24 and 11/24 give a majority error of 725/2304 ≈ 0.315. Compare with 7/27. (This is the Lean set of Q5; keep the number for Lecture II.)</li>
+<li>A bundle has N = 24 lines and Δ = 1/6. How many stimulated lines count as yes, and how many as undecided? What does the undecided band correspond to for a judge that abstains on its 6 least confident items?</li>
+<li>Write down a model in which each judge is a coin with error 1/3 but the three coins share a common item-level cause. Show that the majority error lies between 7/27 and 1/3, and compute it for an exchangeable (beta-binomial) model with intraclass correlation 0.61. (Answer from the script: 0.326.)</li>
+<li>Section 7.1 says the dependent case is &ldquo;a good deal more realistic&rdquo;. State the weakest dependence assumption under which the 7/27 bound still holds. (Hint: pairwise independence is not enough for three inputs; what is?)</li>
+</ol>
+<h2>Proposed experiments</h2>
+<p>These go to the shared queue as proposals for Drew to approve (Q14–Q17, <code>/workspace/fidelity-experiments/QUEUE.md</code>). Nothing has been run.</p>
+<ul>
+<li><strong>Measure e for the voter you actually use.</strong> A script&rsquo;s majority has e = 0, but a model asked to aggregate three verdicts does not. If anyone proposes a model as the aggregator, measure its error on synthetic triples with known majorities first. If it exceeds 1/6, the theorem says voting through it cannot converge.</li>
+<li><strong>Measure the undecided band (Q14).</strong> Pre-register the abstention rule and the probe, then test them on held-out items. See Lecture III.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/the-theorem-stands/en/"><span class="dir">Next</span><span class="title">Lecture II. The Theorem Stands, the Premise Fails</span></a>
+  </nav>
+  <p class="lecture-foot">I/VI · 2,184 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/looking-inside/01-three-lines-and-a-vote.en.md">looking-inside/01-three-lines-and-a-vote.en.md</a> · <a href="../../../looking-inside/three-lines-and-a-vote/hu/">Magyarul</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

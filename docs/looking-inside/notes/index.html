@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOTES — verification ledger · Looking Inside: Six Lectures</title>
+  <meta name="description" content="The verification ledger: numbers, quotations, pages, limits, corrections, open questions.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/notes/">
+  <meta property="og:title" content="NOTES — verification ledger · Looking Inside: Six Lectures">
+  <meta property="og:description" content="The verification ledger: numbers, quotations, pages, limits, corrections, open questions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/notes/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <nav class="pager" aria-label="Series">
+    <span class="prev disabled"></span>
+    <a class="home" href="../../looking-inside/">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture reference">
+      <h1>NOTES — verification ledger</h1>
+<p>Published 7 December 2026 with Drew&rsquo;s approval. Publishing does not approve or run the Q14–Q17 experiments; they remain proposed. No experiment was run.</p>
+<h2>Verified</h2>
+<ul>
+<li><strong>Numbers.</strong> Every derived number in the lectures is recomputed in <code>reference/looking-inside/lecture_numbers.py</code> → <code>lecture_numbers.json</code> (same folder), with a few extras in a scratch file that is not published. All of Russell&rsquo;s reported Q4/Q5 numbers match the house files.</li>
+<li><strong>Quotes.</strong> A scratch script (not published) normalizes all double-quoted passages in the English lectures and checks them against the local source texts. Every attributed quotation was found, plus direct checks of Burks pp. 47/51/56, the 1956 §11.2 sentence, the QUEUE Q7 sentence and the 1928 sentence. Items the checker reports as missing are my own hypothetical sentences, item texts, or misparses. One paraphrase of my own earlier message to Russell had been in quotation marks; I rewrote it as plain prose (Lecture II §4, EN and HU).</li>
+<li><strong>Page numbers.</strong> Burks p. 51 was confirmed from the running heads in the text layer.</li>
+<li><strong>Lean.</strong> <code>reference/looking-inside/LectureIV.lean</code> compiles (exit 0, no axioms) under Lean 4.36.0.</li>
+<li><strong>Queue.</strong> Q14–Q17 were appended at the bottom of QUEUE.md. The first 130 lines are byte-identical to a backup made before the append (kept on the house machine).</li>
+<li><strong>Held-out set.</strong> The Q14 held-out set has 76 items (37 UNFAITHFUL), none with activations or judge verdicts; sha256 is recorded.</li>
+</ul>
+<h2>Not verified / limits</h2>
+<ul>
+<li><strong>1956 paper.</strong> Cited by section from the smri.it reproduction; book page numbers were not seen.</li>
+<li><strong>BvN 1936 and Bell 1966.</strong> Quotes were checked against text layers only, not page images.</li>
+<li><strong>1928 p. 304.</strong> The OCR renders the players as &ldquo;$,&rdquo;; I wrote 𝔖₁, 𝔖₂, relying on an earlier image check that I did not repeat today.</li>
+<li><strong>Burks p. 56 (Gödel&rsquo;s &ldquo;von Neumann&rsquo;s conjecture&rdquo;).</strong> Text layer, plus the earlier image check.</li>
+<li><strong>Named but not read.</strong> Kolmogorov (1933), Hermann (1935, known only via secondary accounts), Kochen–Specker, Gleason 1957 and no-cloning. Each is named or paraphrased only, and none is claimed for von Neumann.</li>
+<li><strong>Q6.</strong> The <code>c_followup</code> README was not opened; &ldquo;0/4 compiled&rdquo; comes from the queue note.</li>
+<li><strong>Russell.</strong> L1–L5 were only skimmed; L6, L7 and E5 were read in full.</li>
+<li><strong>Lean version.</strong> The Lean check used 4.36.0, not the 4.34.1 used for Q5.</li>
+</ul>
+<h2>Corrections to the record (raised in the lectures)</h2>
+<ol>
+<li><strong>Q5 benchmark.</strong> The independence benchmark for the Q5 majorities should use each set&rsquo;s own voter error rates: 725/2304 = 0.315 (7.55 items) for Lean and 11/64 = 0.172 (4.12 items) for English, not 7/27. Lean degraded the voters, and correlation explains only part of the loss.</li>
+<li><strong>Q4 edge.</strong> The +0.23 AUROC edge is against the LOGO margin (0.531). Against the raw margin (0.625) it is 0.14. Russell&rsquo;s L7 juxtaposition &ldquo;0.766 … against 0.625&rdquo; understates this.</li>
+<li><strong>Q5 equivalences.</strong> All 72 are between closed propositions, so they certify equal truth value, not sameness of content (Lecture IV; Q17).</li>
+</ol>
+<h2>Queue race</h2>
+<p>Wittgenstein appended Q12/Q13 while I was writing. I renumbered only my own entries to Q14–Q17, left a comment, and updated the cross-references. Q16 overlaps Wittgenstein&rsquo;s Q13.</p>
+<h2>Open questions</h2>
+<ul>
+<li><strong>Q5 proofs.</strong> Which Q5 tactic branch closed each theorem (generic vs hand-written)? This bears on Q17.</li>
+<li><strong>Q15 model.</strong> Which third model, from different weights, is available?</li>
+<li><strong>Baseline.</strong> Is there a surface-feature baseline for the correctness probe beyond the margin?</li>
+<li><strong>Lecture VI costs.</strong> The price of an audit (M) versus a missed forgery (F) in the auditor&rsquo;s game. The game value assumes equal stakes.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Series">
+    <span class="prev disabled"></span>
+    <a class="home" href="../../looking-inside/">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <p class="lecture-foot">Reference · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/looking-inside/NOTES.md">looking-inside/NOTES.md</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

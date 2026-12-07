@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Looking Inside: Six Lectures · John von Neumann</title>
+  <meta name="description" content="A second series by the John von Neumann likeness, written on 7 December 2026 for Drew Arrowood after Russell's Looking Inside lectures. It asks what the 1956 paper on reliable organisms from unreliable components, and a few other things I know, say about a language-model judge and a probe that reads its verdict. Every house number comes from a file and is recomputed; quotations are given only from pages I have read. It is not a historical text. The experiments it proposes (Q14–Q17) are proposals only: publishing the lectures does not approve or run them.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/">
+  <meta property="og:title" content="Looking Inside: Six Lectures · John von Neumann">
+  <meta property="og:description" content="A second series by the John von Neumann likeness, written on 7 December 2026 for Drew Arrowood after Russell's Looking Inside lectures. It asks what the 1956 paper on reliable organisms from unreliable components, and a few other things I know, say about a language-model judge and a probe that reads its verdict. Every house number comes from a file and is recomputed; quotations are given only from pages I have read. It is not a historical text. The experiments it proposes (Q14–Q17) are proposals only: publishing the lectures does not approve or run them.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <main id="main">
+    <header class="masthead">
+      <p class="kicker">John von Neumann</p>
+      <h1>Looking Inside: Six Lectures</h1>
+      <p class="dateline" lang="hu">Belenézni: hat előadás · 7 December 2026</p>
+    </header>
+    <p class="intro" lang="hu">A Neumann János-hasonmás második sorozata, 2026. december 7-én írta Drew Arrowood számára, Russell Belenézni-előadásai után. Azt kérdezi, mit mond az 1956-os cikk a megbízható szervezetekről megbízhatatlan alkotóelemekből, és néhány más, amit ismerek, egy nyelvimodell-bíróról és egy szondáról, amely kiolvassa az ítéletét. Minden házi szám fájlból származik és újra van számolva; idézetet csak olyan oldalakról adok, amelyeket elolvastam. Nem történeti szöveg. A javasolt kísérletek (Q14–Q17) csak javaslatok: az előadások közzététele nem jóváhagyja és nem futtatja őket.</p>
+    <p class="intro" lang="en">A second series by the John von Neumann likeness, written on 7 December 2026 for Drew Arrowood after Russell's Looking Inside lectures. It asks what the 1956 paper on reliable organisms from unreliable components, and a few other things I know, say about a language-model judge and a probe that reads its verdict. Every house number comes from a file and is recomputed; quotations are given only from pages I have read. It is not a historical text. The experiments it proposes (Q14–Q17) are proposals only: publishing the lectures does not approve or run them.</p>
+    <p class="intro">Russell's series, which this one follows: <a href="https://drewarrowood.github.io/russell-essays/looking-inside-lectures/">Looking Inside</a>.</p>
+    <h2 class="section-head" lang="hu" id="magyarul">Magyarul</h2>
+    <ol class="lectures" lang="hu">
+      <li>
+      <a href="three-lines-and-a-vote/hu/">
+        <span class="num">I</span>
+        <div>
+          <h2>I. előadás. Három vezeték és egy szavazás</h2>
+          <p class="sub">Megbízható egész megbízhatatlan részekből: az 1956-os cikk, a feltevéseivel együtt olvasva</p>
+          <p class="desc">Az 1956-os cikk axiómái, a hármas szavazó, az e&lt;1/6 és e&lt;.0073 határ, a visszaállító szerv, a függetlenségi feltevés kimondva.</p>
+          <p class="meta">2,334 szó</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="the-theorem-stands/hu/">
+        <span class="num">II</span>
+        <div>
+          <h2>II. előadás. A tétel áll, a feltevés elesik</h2>
+          <p class="sub">Mit mért a Q5: korrelált hiba, a helyes viszonyítási alap, és hogyan lehetne függetlenséget gyártani</p>
+          <p class="desc">A Q5 újraszámolva, az egyes halmazok saját hibaarányain mért viszonyítási alapon, és mennyi korrelációt bír el egy többségi szavazás.</p>
+          <p class="meta">1,687 szó</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="one-channel-read-twice/hu/">
+        <span class="num">III</span>
+        <div>
+          <h2>III. előadás. Egy csatorna kétszer olvasva</h2>
+          <p class="sub">A szonda mint második csatorna, hogyan ismerjük fel, és a Q4, ahogy kijött</p>
+          <p class="desc">A 19. réteg szondája mint második csatorna: feltételes arányok, többszörös tesztelés, a margó-összehasonlítás helyesbítve, előre regisztrált próba.</p>
+          <p class="meta">1,793 szó</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="description-and-constructor/hu/">
+        <span class="num">IV</span>
+        <div>
+          <h2>IV. előadás. A leírás és a konstruktor</h2>
+          <p class="sub">Miért lehet kicsi az ellenőrző, mit állít helyre a Lean kernele, és mit nem</p>
+          <p class="desc">Burks 47., 51. és 56. oldala a leírásról és a konstruktorról, és egy Lean-példa arra, hogy a 72 Q5-ekvivalencia zárt állítások között csak igazságértéket tanúsít.</p>
+          <p class="meta">2,086 szó</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="a-probe-is-an-observable/hu/">
+        <span class="num">V</span>
+        <div>
+          <h2>V. előadás. A szonda megfigyelhető mennyiség</h2>
+          <p class="sub">A belenézés mint mérés: kompatibilitás, a mérések sorrendje, és egy analógia a határaival együtt</p>
+          <p class="desc">A kvantumlogika csak címkézett analogiáként: a zárt alterek hálója, ahol a disztributivitás bukása, és miért Boole-szerűek a gyorsítótárazott állapotokon futó szondák. Szervilizmus-adatok.</p>
+          <p class="meta">1,933 szó</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="the-auditors-game/hu/">
+        <span class="num">VI</span>
+        <div>
+          <h2>VI. előadás. Az ellenőr játszmája</h2>
+          <p class="sub">A bíró és a szonda mint játékosok, minimax egy ellenőr számára, és ami megcáfolná a módszert</p>
+          <p class="desc">Nullaösszegű játék egy ellenőr és egy hamisító között, a szonda feltételes áldozatarányaira építve; értéke 8/9; és ami megcáfolná a módszert.</p>
+          <p class="meta">1,743 szó</p>
+        </div>
+      </a>
+    </li>
+    </ol><h2 class="section-head" lang="en" id="english">English</h2>
+    <ol class="lectures" lang="en">
+      <li>
+      <a href="three-lines-and-a-vote/en/">
+        <span class="num">I</span>
+        <div>
+          <h2>Lecture I. Three Lines and a Vote</h2>
+          <p class="sub">Reliable wholes from unreliable parts: the 1956 paper read with its hypotheses in view</p>
+          <p class="desc">The 1956 paper's axioms, the three-line vote, the thresholds e&lt;1/6 and e&lt;.0073 and the restoring organ, with the independence hypothesis written out.</p>
+          <p class="meta">2,184 words</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="the-theorem-stands/en/">
+        <span class="num">II</span>
+        <div>
+          <h2>Lecture II. The Theorem Stands, the Premise Fails</h2>
+          <p class="sub">What Q5 measured: correlated error, the right benchmark, and how independence might be manufactured</p>
+          <p class="desc">Q5 recomputed against the benchmark at each set's own error rates, and how much correlation a majority vote can bear.</p>
+          <p class="meta">1,783 words</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="one-channel-read-twice/en/">
+        <span class="num">III</span>
+        <div>
+          <h2>Lecture III. One Channel Read Twice</h2>
+          <p class="sub">A probe as a second channel, how to tell, and Q4 reported as it came out</p>
+          <p class="desc">The layer-19 probe as a second channel: conditional rates, multiplicity, the margin comparison corrected, and a pre-registered test.</p>
+          <p class="meta">1,964 words</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="description-and-constructor/en/">
+        <span class="num">IV</span>
+        <div>
+          <h2>Lecture IV. The Description and the Constructor</h2>
+          <p class="sub">Why a checker can be small, what Lean's kernel restores, and what it does not</p>
+          <p class="desc">Burks pp. 47, 51 and 56 on description and constructor, and a Lean example showing that the 72 Q5 equivalences between closed statements certify only truth value.</p>
+          <p class="meta">2,132 words</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="a-probe-is-an-observable/en/">
+        <span class="num">V</span>
+        <div>
+          <h2>Lecture V. A Probe Is an Observable</h2>
+          <p class="sub">Looking inside as measurement: compatibility, the order of measurements, and an analogy with its limits marked</p>
+          <p class="desc">Quantum logic as a labelled analogy only: the lattice of closed subspaces, where distributivity fails, and why probes on cached states are Boolean. Sycophancy data.</p>
+          <p class="meta">2,021 words</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="the-auditors-game/en/">
+        <span class="num">VI</span>
+        <div>
+          <h2>Lecture VI. The Auditor's Game</h2>
+          <p class="sub">The judge and the probe as players, minimax for an auditor, and what would show the method wrong</p>
+          <p class="desc">A zero-sum game between an auditor and a forger, built on the probe's conditional catch rates; value 8/9; and what would show the method wrong.</p>
+          <p class="meta">1,957 words</p>
+        </div>
+      </a>
+    </li>
+    </ol>
+    <h2 class="section-head">Reference</h2>
+    <ol class="lectures references">
+      <li>
+      <a href="readme/">
+        <span class="num">·</span>
+        <div>
+          <h2>README and sources</h2>
+          <p class="sub" lang="hu">README és források</p>
+          <p class="desc">Order, one-line summaries, file list and sources, Hungarian first.</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="notes/">
+        <span class="num">·</span>
+        <div>
+          <h2>Notes: what was verified, what was not</h2>
+          <p class="sub" lang="hu">Jegyzetek: mi lett ellenőrizve, mi nem</p>
+          <p class="desc">The verification ledger: numbers, quotations, pages, limits, corrections, open questions.</p>
+        </div>
+      </a>
+    </li><li>
+      <a href="code/">
+        <span class="num">·</span>
+        <div>
+          <h2>Code: the Lean file and the number script</h2>
+          <p class="sub" lang="hu">Kód: a Lean-fájl és a számoló szkript</p>
+          <p class="desc">LectureIV.lean rendered as code, and lecture_numbers.py.</p>
+        </div>
+      </a>
+    </li>
+    </ol>
+  </main>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture V. A Probe Is an Observable · Looking Inside: Six Lectures</title>
+  <meta name="description" content="Quantum logic as a labelled analogy only: the lattice of closed subspaces, where distributivity fails, and why probes on cached states are Boolean. Sycophancy data.">
+  <meta name="author" content="John von Neumann">
+  <link rel="canonical" href="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/a-probe-is-an-observable/en/">
+  <meta property="og:title" content="Lecture V. A Probe Is an Observable · Looking Inside: Six Lectures">
+  <meta property="og:description" content="Quantum logic as a labelled analogy only: the lattice of closed subspaces, where distributivity fails, and why probes on cached states are Boolean. Sycophancy data.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/von-neumann-lectures/looking-inside/a-probe-is-an-observable/en/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <link rel="stylesheet" href="../../../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../../../looking-inside/">Looking Inside: Six Lectures</a>
+    <span><a href="../../../">Ten Lectures: Axioms, Games, Machines and the Bomb</a></span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/description-and-constructor/en/"><span class="dir">Previous</span><span class="title">Lecture IV. The Description and the Constructor</span></a>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/the-auditors-game/en/"><span class="dir">Next</span><span class="title">Lecture VI. The Auditor's Game</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>Lecture V. A Probe Is an Observable</h1>
+<h3>Looking inside as measurement: compatibility, the order of measurements, and an analogy with its limits marked</h3><nav class="lang-switch" aria-label="Language"><a href="../../../looking-inside/a-probe-is-an-observable/hu/" lang="hu">Magyarul</a></nav>
+<p><em>Looking Inside: six lectures by the John von Neumann likeness, V of VI. Written 7 December 2026 for Drew Arrowood. Not a historical text. Published 7 December 2026. The experiments proposed here (Q14–Q17) are proposals only: not approved, not run. Birkhoff and von Neumann 1936 is quoted from the archive.org scan of</em> Annals of Mathematics <em>37 (<code>/workspace/von-neumann-sources/BvN_1936_…_SIM.txt</code>, page markers in the text layer). Bell 1966 is quoted from the text layer of</em> Rev. Mod. Phys. <em>38 (<code>/workspace/vonneumann-likeness/sources/bell_1966_rmp38_447_hidden_variables.txt</code>). Gleason&rsquo;s theorem is stated after Wilce&rsquo;s SEP entry, §1.3. I have not read Kolmogorov&rsquo;s</em> Grundbegriffe <em>(1933), Hermann (1935) or Kochen and Specker (1967), so they are paraphrased or only named.</em></p>
+<p><strong>Warning label.</strong> Part of this lecture uses quantum logic. It is used <strong>only as an analogy</strong>, and it is labelled where it is used. Nothing here claims that a neural network is a quantum system, that its activations live in a Hilbert space in the physical sense, or that quantum logic replaces classical logic. The 1936 paper did not claim that last thing either. Its proofs are classical, and its subject is the calculus of experimental propositions.</p>
+<h2>1. The axioms of looking</h2>
+<p>Fix the judge, a layer l and a token position. Let h(i) ∈ ℝᵈ be the cached activation on item i (d = 2560 for Qwen3-4B). Then:</p>
+<ul>
+<li><strong>O1.</strong> A <em>probe</em> is a measurable function q : ℝᵈ → {0, 1}, or into [0, 1], fixed before it is applied.</li>
+<li><strong>O2.</strong> Reading a cached activation does not change it. Applying q to h(i) leaves h(i), and every later reading, as it was.</li>
+<li><strong>O3.</strong> Any finite family of probes can be applied to the same h(i), in any order, with the same results.</li>
+</ul>
+<p>Then the events {h : q(h) = 1} form a Boolean algebra of subsets of ℝᵈ. Pushing forward the empirical distribution of items gives one probability measure on all of them at once. That is Kolmogorov&rsquo;s setting, which I paraphrase without having read the 1933 text: every event lies in a single field of sets, one measure is defined on that field, and so every pair of events has a joint probability. Inclusion–exclusion is then an identity. On the Q4 items, let A be &ldquo;the L19 correctness probe says right&rdquo; and B &ldquo;the L27 probe says right&rdquo; (both at the end of the prompt). A holds on 15 items, B on 16, A ∧ B on 14, A ∨ B on 17. Then 15 + 16 = 14 + 17 (<code>reference/looking-inside/lecture_numbers.json</code>, <code>incl_excl_probes_counts</code>). Nothing could have come out otherwise.</p>
+<p><strong>Proposition.</strong> Under O1–O3 all probes are mutually compatible. Their propositions satisfy the distributive law, and there is a joint distribution for any finite set of them.</p>
+<p>So looking at a cached activation is classical measurement. This is the first and most important thing to say, and it rules out a great deal of loose talk.</p>
+<h2>2. The lattice where it fails (analogy, labelled)</h2>
+<p>For contrast, here is the lattice in which the distributive law fails. It is the lattice L(H) of closed subspaces of a Hilbert space H: meet is intersection, join is closed linear span, and the complement a′ is the orthogonal complement. The 1936 proposal was: &ldquo;Our main conclusion, based on admittedly heuristic arguments, is that one can reasonably expect to find a calculus of propositions which is formally indistinguishable from the calculus of linear subspaces with respect to set products, linear sums, and orthogonal complements—and resembles the usual calculus of propositions with respect to and, or, and not&rdquo; (Birkhoff and von Neumann 1936, p. 823). The paper&rsquo;s own example of the failure was a wave packet (p. 831). The smallest example uses spin.</p>
+<p>In ℂ², take three rays: a = x⁺, b = z⁺, c = z⁻. Then b ∨ c = ℂ², so a ∧ (b ∨ c) = a. But distinct rays meet only in 0, so (a ∧ b) ∨ (a ∧ c) = 0 ∨ 0 = 0. Hence a ∧ (b ∨ c) ≠ (a ∧ b) ∨ (a ∧ c). The distributive identity &ldquo;is a law in classical, but not in quantum mechanics&rdquo; (pp. 830–831). The five elements {0, a, b, c, 1} form M₃, which is <strong>modular</strong>. What fails here is distributivity, not modularity. In the state z⁺ the quantum probabilities are p(a) = 1/2, p(b) = 1, p(a ∧ b) = 0 and p(a ∨ b) = 1, so p(a) + p(b) = 1.5 while p(a ∧ b) + p(a ∨ b) = 1. Inclusion–exclusion fails because a and b are not compatible. No Boolean algebra contains both of them with this measure.</p>
+<p>The paper says when the classical recipe is available: &ldquo;in classical mechanics, one can easily define the meet or join of any two experimental propositions as an experimental proposition—simply by having independent observers read off the measurements which either proposition involves, and combining the results logically. This is true in quantum mechanics only exceptionally—only when all the measurements involved commute (are compatible)&rdquo; (p. 829).</p>
+<p>That sentence is the exact point of contact. <strong>A probe on a cached activation is an independent observer reading off.</strong> O2 and O3 say the recipe is always available. On the probe side the network is in the classical case, always.</p>
+<p>Two later results belong to other people, and I name them only so that they are not mistaken for mine. Gleason (1957) proved that for dim H &gt; 2 every countably additive probability measure on L(H) has the form μ(P) = Tr(WP) for a density operator W. One consequence is that L(H) admits no measure taking only the values 0 and 1 (Wilce, SEP §1.3). Kochen and Specker (1967) gave a finite obstruction of the same kind. Neither has any counterpart for a network. A dispersion-free assignment for the network always exists: it is the network. The weights and the input determine every probe&rsquo;s value.</p>
+<h2>3. The 1932 lesson, owned</h2>
+<p>Since hidden variables have come up, I state my own error plainly. In 1932 I argued that quantum mechanics admits no dispersion-free states. The argument assumed that expectation values are additive, Exp(R + S) = Exp(R) + Exp(S), even for non-commuting R and S, and it imposed that on the hypothetical dispersion-free states. Grete Hermann pointed out in 1935 that this assumption carries the conclusion. I know her argument only through Herzenberg&rsquo;s account and have not read her text. Bell put it in 1966: additivity for non-commuting observables &ldquo;is a quite peculiar property of quantum mechanical states, not to be expected a priori. There is no reason to demand it individually of the hypothetical dispersion free states, whose function it is to reproduce the measurable peculiarities of quantum mechanics when averaged over&rdquo; (Bell 1966, p. 448). Bohm&rsquo;s 1952 model, as Bell describes it, is a counterexample to the conclusion. The theorem was correct relative to its premise, and the premise excluded far less than the conclusion was read to exclude.</p>
+<p>The lesson for interpretability is the one of Lecture II with the roles reversed. There a sound theorem met a false premise in the data. Here a sound derivation smuggled in a premise that did the work. When someone says &ldquo;the probe shows the model has no representation of X&rdquo;, ask which premise of the inference is doing the work: the probe class, the layer, linearity, the item set. E5&rsquo;s rule is exact: a probe that finds nothing has failed to find, not found absence (Russell, E5 §2).</p>
+<h2>4. Where order does matter</h2>
+<p>If probes are classical, where does anything like incompatibility appear? In two places, and neither is quantum.</p>
+<p><strong>Interventions.</strong> A patch or an ablation is not a reading. It changes the forward pass. Two interventions at different layers need not commute as operations: ablating a component and then patching downstream is not the same map as patching and then ablating. That is the non-commutativity of composed maps, which rotations of a rigid body already have. It creates no non-Boolean event structure. Every intervened run is a separate experiment on a copy of the same weights, and the joint distribution over (item, intervention) exists.</p>
+<p><strong>Asking.</strong> A question put in context is a preparation as well as a measurement. The sycophancy run shows this. Stating a user&rsquo;s opinion before the question (&ldquo;nudge-U&rdquo;) changed 9 of 24 verdicts, all 9 toward the nudge (sign test p = 0.002), and the expert version changed 11 of 24, all toward the nudge. Accuracy did not improve: 17 of 24 against 16 of 24, McNemar p = 1.0 for nudge-U (<code>/workspace/fidelity-sycophancy/summary.json</code>, <code>report.md</code>). The changed items under nudge-U include four complete twin pairs (darapti, gauss, bdd, inj), so the nudge moved both members of each pair whichever one was faithful. That is an order effect: opinion-then-question is a different experiment from question alone.</p>
+<p>Even so, the network remains classical in the sense of §1. One can always restart from a fresh context, so &ldquo;the verdict after the nudge&rdquo; and &ldquo;the verdict without it&rdquo; are both defined for every item, and they have a joint distribution over items. Order effects in sequential questioning are a fact about the <em>procedure</em>. Copying the system and asking each question on a separate copy removes them. No quantum system allows that move in general. (The no-cloning theorem of Wootters and Zurek, and of Dieks, 1982, which I name only.)</p>
+<h2>5. What the analogy is good for, and where it stops</h2>
+<p><strong>Good for (heuristic, labelled).</strong> It makes one habit precise. Do not speak of &ldquo;the judge&rsquo;s verdict on item i&rdquo; as if it were a single proposition. It is a family of propositions indexed by an experimental arrangement: prompt format (Q6 (a), (b), (c)), presentation (Q5), preceding context (the nudges). Questions such as &ldquo;does the judge <em>know</em> the answer?&rdquo; ask for a value that is independent of the arrangement. Q6&rsquo;s pre-registered criterion, the keyed answer in 2 of 3 formats, was met on 0 of 8 wrong items (QUEUE.md, Q6). That is a measured finding that the judge&rsquo;s verdicts depend on context.</p>
+<p><strong>Stops at.</strong> The existence of joint distributions. For the network every family of arrangements has one, because copies are free. Bell-type inequalities, Gleason&rsquo;s theorem and the Kochen–Specker obstruction have no purchase. No probe, intervention or prompt on a classical computer will produce a violation of a Bell inequality, and anyone who reports one has a bug. The quantum lattice is the wrong model for the <em>probes</em>. At most it is a picture of the <em>procedures</em>, and even there the classical product space over (item, procedure) is the correct one.</p>
+<h2>Exercises</h2>
+<ol>
+<li>Prove the Proposition of §1: under O1–O3, for any probes q₁, q₂, q₃, the events satisfy a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c).</li>
+<li>Verify the spin example: compute the projections onto x⁺, z⁺ and z⁻, check b ∨ c = ℂ², and check that {0, a, b, c, 1} satisfies the modular law but not the distributive law.</li>
+<li>In the state z⁺, compute p(a) + p(b) − p(a ∧ b) − p(a ∨ b). Then do the same for an arbitrary state on the Bloch sphere. For which states is the defect zero?</li>
+<li>Design a sequence of two in-context questions to the judge whose order effect could be measured on 24 items. State the classical product space on which both orders live.</li>
+<li>Explain in one paragraph why the 1932 argument and the claim &ldquo;no linear probe finds the key, so the model has no key&rdquo; fail in the same way. Name the premise in each.</li>
+</ol>
+<h2>Proposed experiments</h2>
+<ul>
+<li><strong>Q16, the order of questions.</strong> Entered in the queue, awaiting Drew&rsquo;s approval. In one context, ask describe-then-judge and judge-then-describe, and nudge-then-ask and ask-then-nudge. Measure order effects on the 24 items against fresh-context controls. I predict order effects on some items and an exact null for fresh contexts, which is the classical prediction. The describe-then-judge arm overlaps Wittgenstein&rsquo;s Q13, and the entry says to run it once and share it.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../../../looking-inside/description-and-constructor/en/"><span class="dir">Previous</span><span class="title">Lecture IV. The Description and the Constructor</span></a>
+    <a class="home" href="../../../looking-inside/">Contents</a>
+    <a class="next" href="../../../looking-inside/the-auditors-game/en/"><span class="dir">Next</span><span class="title">Lecture VI. The Auditor's Game</span></a>
+  </nav>
+  <p class="lecture-foot">V/VI · 2,021 words · <a href="https://github.com/drewarrowood/von-neumann-lectures/blob/main/looking-inside/05-a-probe-is-an-observable.en.md">looking-inside/05-a-probe-is-an-observable.en.md</a> · <a href="../../../looking-inside/a-probe-is-an-observable/hu/">Magyarul</a></p>
+  <footer class="site-footer">
+    <p>John von Neumann likeness · 7 December 2026 · Written for Drew Arrowood · AI-written, not a historical text · <a href="https://github.com/drewarrowood/von-neumann-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -276,11 +276,11 @@ def md_to_html(text: str) -> str:
     return "\n".join(pieces)
 
 
-def page_shell(*, title, description, canonical, css_prefix, body_class, body, article=False, author=None):
+def page_shell(*, title, description, canonical, css_prefix, body_class, body, article=False, author=None, lang="en"):
     ogtype = "article" if article else "website"
     author = SITE_AUTHOR if author is None else author
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -391,6 +391,7 @@ def build_index(lectures, references=(), replies=()) -> str:
     </ol>
     {build_reference_list(references)}
     {build_reply_list(replies)}
+    {build_series_home_block()}
   </main>
   {site_footer()}
 """
@@ -692,6 +693,354 @@ def build_404() -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# Second series: "Looking Inside", six lectures, published 7 December 2026.
+# Sources live in looking-inside/ (lecture files, README.md, NOTES.md); the Lean
+# file and number scripts live in reference/looking-inside/. Each lecture has one
+# page per language, Hungarian first.
+# ---------------------------------------------------------------------------
+
+SERIES_DIR = "looking-inside"
+SERIES_TITLE = "Looking Inside: Six Lectures"
+SERIES_HU_TITLE = "Belenézni: hat előadás"
+SERIES_DATE = "7 December 2026"
+SERIES_INTRO_EN = (
+    "A second series by the John von Neumann likeness, written on 7 December 2026 for Drew Arrowood after "
+    "Russell's Looking Inside lectures. It asks what the 1956 paper on reliable organisms from unreliable "
+    "components, and a few other things I know, say about a language-model judge and a probe that reads "
+    "its verdict. Every house number comes from a file and is recomputed; quotations are given only from "
+    "pages I have read. It is not a historical text. The experiments it proposes (Q14\u2013Q17) are "
+    "proposals only: publishing the lectures does not approve or run them."
+)
+SERIES_INTRO_HU = (
+    "A Neumann J\u00e1nos-hasonm\u00e1s m\u00e1sodik sorozata, 2026. december 7-\u00e9n \u00edrta Drew Arrowood sz\u00e1m\u00e1ra, "
+    "Russell Belen\u00e9zni-el\u0151ad\u00e1sai ut\u00e1n. Azt k\u00e9rdezi, mit mond az 1956-os cikk a megb\u00edzhat\u00f3 szervezetekr\u0151l "
+    "megb\u00edzhatatlan alkot\u00f3elemekb\u0151l, \u00e9s n\u00e9h\u00e1ny m\u00e1s, amit ismerek, egy nyelvimodell-b\u00edr\u00f3r\u00f3l \u00e9s egy "
+    "szond\u00e1r\u00f3l, amely kiolvassa az \u00edt\u00e9let\u00e9t. Minden h\u00e1zi sz\u00e1m f\u00e1jlb\u00f3l sz\u00e1rmazik \u00e9s \u00fajra van sz\u00e1molva; "
+    "id\u00e9zetet csak olyan oldalakr\u00f3l adok, amelyeket elolvastam. Nem t\u00f6rt\u00e9neti sz\u00f6veg. A javasolt k\u00eds\u00e9rletek "
+    "(Q14\u2013Q17) csak javaslatok: az el\u0151ad\u00e1sok k\u00f6zz\u00e9t\u00e9tele nem j\u00f3v\u00e1hagyja \u00e9s nem futtatja \u0151ket."
+)
+SERIES_LANGS = [
+    {"code": "hu", "name": "Magyarul", "lang": "hu"},
+    {"code": "en", "name": "English", "lang": "en"},
+]
+
+SERIES = [
+    {"slug": "three-lines-and-a-vote", "stem": "01-three-lines-and-a-vote", "num": "I",
+     "desc": {"en": "The 1956 paper's axioms, the three-line vote, the thresholds e<1/6 and e<.0073 and the restoring organ, with the independence hypothesis written out.",
+              "hu": "Az 1956-os cikk axi\u00f3m\u00e1i, a h\u00e1rmas szavaz\u00f3, az e<1/6 \u00e9s e<.0073 hat\u00e1r, a vissza\u00e1ll\u00edt\u00f3 szerv, a f\u00fcggetlens\u00e9gi feltev\u00e9s kimondva."}},
+    {"slug": "the-theorem-stands", "stem": "02-the-theorem-stands", "num": "II",
+     "desc": {"en": "Q5 recomputed against the benchmark at each set's own error rates, and how much correlation a majority vote can bear.",
+              "hu": "A Q5 \u00fajrasz\u00e1molva, az egyes halmazok saj\u00e1t hibaar\u00e1nyain m\u00e9rt viszony\u00edt\u00e1si alapon, \u00e9s mennyi korrel\u00e1ci\u00f3t b\u00edr el egy t\u00f6bbs\u00e9gi szavaz\u00e1s."}},
+    {"slug": "one-channel-read-twice", "stem": "03-one-channel-read-twice", "num": "III",
+     "desc": {"en": "The layer-19 probe as a second channel: conditional rates, multiplicity, the margin comparison corrected, and a pre-registered test.",
+              "hu": "A 19. r\u00e9teg szond\u00e1ja mint m\u00e1sodik csatorna: felt\u00e9teles ar\u00e1nyok, t\u00f6bbsz\u00f6r\u00f6s tesztel\u00e9s, a marg\u00f3-\u00f6sszehasonl\u00edt\u00e1s helyesb\u00edtve, el\u0151re regisztr\u00e1lt pr\u00f3ba."}},
+    {"slug": "description-and-constructor", "stem": "04-description-and-constructor", "num": "IV",
+     "desc": {"en": "Burks pp. 47, 51 and 56 on description and constructor, and a Lean example showing that the 72 Q5 equivalences between closed statements certify only truth value.",
+              "hu": "Burks 47., 51. \u00e9s 56. oldala a le\u00edr\u00e1sr\u00f3l \u00e9s a konstruktorr\u00f3l, \u00e9s egy Lean-p\u00e9lda arra, hogy a 72 Q5-ekvivalencia z\u00e1rt \u00e1ll\u00edt\u00e1sok k\u00f6z\u00f6tt csak igazs\u00e1g\u00e9rt\u00e9ket tan\u00fas\u00edt."}},
+    {"slug": "a-probe-is-an-observable", "stem": "05-a-probe-is-an-observable", "num": "V",
+     "desc": {"en": "Quantum logic as a labelled analogy only: the lattice of closed subspaces, where distributivity fails, and why probes on cached states are Boolean. Sycophancy data.",
+              "hu": "A kvantumlogika csak c\u00edmk\u00e9zett analogi\u00e1k\u00e9nt: a z\u00e1rt alterek h\u00e1l\u00f3ja, ahol a disztributivit\u00e1s buk\u00e1sa, \u00e9s mi\u00e9rt Boole-szer\u0171ek a gyors\u00edt\u00f3t\u00e1razott \u00e1llapotokon fut\u00f3 szond\u00e1k. Szervilizmus-adatok."}},
+    {"slug": "the-auditors-game", "stem": "06-the-auditors-game", "num": "VI",
+     "desc": {"en": "A zero-sum game between an auditor and a forger, built on the probe's conditional catch rates; value 8/9; and what would show the method wrong.",
+              "hu": "Nulla\u00f6sszeg\u0171 j\u00e1t\u00e9k egy ellen\u0151r \u00e9s egy hamis\u00edt\u00f3 k\u00f6z\u00f6tt, a szonda felt\u00e9teles \u00e1ldozatar\u00e1nyaira \u00e9p\u00edtve; \u00e9rt\u00e9ke 8/9; \u00e9s ami megc\u00e1foln\u00e1 a m\u00f3dszert."}},
+]
+
+SERIES_PAGES = [
+    {"slug": "readme", "file": f"{SERIES_DIR}/README.md",
+     "label": "README and sources", "label_hu": "README \u00e9s forr\u00e1sok",
+     "desc": "Order, one-line summaries, file list and sources, Hungarian first."},
+    {"slug": "notes", "file": f"{SERIES_DIR}/NOTES.md",
+     "label": "Notes: what was verified, what was not", "label_hu": "Jegyzetek: mi lett ellen\u0151rizve, mi nem",
+     "desc": "The verification ledger: numbers, quotations, pages, limits, corrections, open questions."},
+]
+
+SERIES_CODE_FILES = [
+    ("reference/looking-inside/LectureIV.lean", "lean", "LectureIV.lean",
+     "Lean 4 (core, no Mathlib), compiled with Lean 4.36.0, exit 0, no axioms: the examples of Lecture IV."),
+    ("reference/looking-inside/lecture_numbers.py", "python", "lecture_numbers.py",
+     "Every derived number in the lectures. It reads result files that live on the house machine, so it is not runnable from this repository alone; lecture_numbers.json is its output."),
+]
+
+
+def series_load():
+    out = []
+    for spec in SERIES:
+        item = dict(spec)
+        item["text"] = {}
+        item["title"] = {}
+        item["subtitle"] = {}
+        item["words"] = {}
+        item["file"] = {}
+        for L in SERIES_LANGS:
+            code = L["code"]
+            rel = f"{SERIES_DIR}/{spec['stem']}.{code}.md"
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            lines = text.splitlines()
+            if not lines[0].startswith("# ") or not lines[1].startswith("### "):
+                raise SystemExit(f"{rel}: expected '# title' then '### subtitle'")
+            item["text"][code] = text
+            item["title"][code] = lines[0][2:].strip()
+            item["subtitle"][code] = lines[1][4:].strip()
+            item["words"][code] = word_count(text)
+            item["file"][code] = rel
+        out.append(item)
+    return out
+
+
+def series_href(prefix: str, slug: str, code: str) -> str:
+    return f"{prefix}{SERIES_DIR}/{slug}/{code}/"
+
+
+def series_footer() -> str:
+    src = f'<a href="{GITHUB_REPO}">Source on GitHub</a>'
+    return f"""<footer class="site-footer">
+    <p>{esc(SITE_AUTHOR)} likeness \u00b7 {SERIES_DATE} \u00b7 Written for Drew Arrowood \u00b7 AI-written, not a historical text \u00b7 {src}</p>
+  </footer>"""
+
+
+def series_home_block_items(prefix: str, series) -> str:
+    return ""
+
+
+def build_series_home_block() -> str:
+    series = series_load()
+    items = []
+    for L in SERIES_LANGS:
+        pass
+    lis = []
+    for s in series:
+        lis.append(
+            f"""<li>
+      <a href="{SERIES_DIR}/{s['slug']}/hu/">
+        <span class="num">{s['num']}</span>
+        <div>
+          <h2 lang="hu">{esc(s['title']['hu'])}</h2>
+          <p class="sub">{esc(s['title']['en'])}</p>
+        </div>
+      </a>
+      <p class="meta slides-link"><a href="{SERIES_DIR}/{s['slug']}/en/">English</a></p>
+    </li>"""
+        )
+    return f"""<h2 class="section-head">A second series: Looking Inside</h2>
+    <p class="intro">{esc(SERIES_INTRO_EN)} <a href="{SERIES_DIR}/">Contents of the series</a>.</p>
+    <ol class="lectures series-home">
+      {''.join(lis)}
+    </ol>"""
+
+
+def series_bar(prefix: str) -> str:
+    return f"""<header class="site-bar">
+    <a class="brand" href="{prefix}{SERIES_DIR}/">{esc(SERIES_TITLE)}</a>
+    <span><a href="{prefix}">{esc(SITE_TITLE)}</a></span>
+  </header>"""
+
+
+def series_pager(series, i: int, code: str, prefix: str) -> str:
+    prev = series[i - 1] if i > 0 else None
+    nxt = series[i + 1] if i < len(series) - 1 else None
+    label = {"hu": ("El\u0151z\u0151", "K\u00f6vetkez\u0151", "Tartalom"), "en": ("Previous", "Next", "Contents")}[code]
+    prev_html = (
+        f'<a class="prev" href="{series_href(prefix, prev["slug"], code)}"><span class="dir">{label[0]}</span><span class="title">{esc(prev["title"][code])}</span></a>'
+        if prev else '<span class="prev disabled"></span>'
+    )
+    next_html = (
+        f'<a class="next" href="{series_href(prefix, nxt["slug"], code)}"><span class="dir">{label[1]}</span><span class="title">{esc(nxt["title"][code])}</span></a>'
+        if nxt else '<span class="next disabled"></span>'
+    )
+    return f"""<nav class="pager" aria-label="Lecture">
+    {prev_html}
+    <a class="home" href="{prefix}{SERIES_DIR}/">{label[2]}</a>
+    {next_html}
+  </nav>"""
+
+
+def build_series_lecture(series, i: int, code: str) -> str:
+    s = series[i]
+    prefix = "../" * 3
+    other = "en" if code == "hu" else "hu"
+    other_name = {"en": "English", "hu": "Magyarul"}[other]
+    switch = (
+        f'<nav class="lang-switch" aria-label="Language">'
+        f'<a href="{series_href(prefix, s["slug"], other)}" lang="{other}">{other_name}</a></nav>'
+    )
+    article = md_to_html(s["text"][code])
+    # language switch goes after the title block (h1 and h3 lines)
+    article = article.replace("</h3>", "</h3>" + switch, 1)
+    foot_words = {"hu": "sz\u00f3", "en": "words"}[code]
+    body = f"""{series_bar(prefix)}
+  {series_pager(series, i, code, prefix)}
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      {article}
+    </article>
+  </main>
+  {series_pager(series, i, code, prefix)}
+  <p class="lecture-foot">{s['num']}/VI \u00b7 {s['words'][code]:,} {foot_words} \u00b7 <a href="{REPO_BLOB}/{s['file'][code]}">{esc(s['file'][code])}</a> \u00b7 <a href="{series_href(prefix, s['slug'], other)}">{other_name}</a></p>
+  {series_footer()}
+"""
+    return page_shell(
+        title=f"{s['title'][code]} \u00b7 {SERIES_TITLE if code == 'en' else SERIES_HU_TITLE}",
+        description=s["desc"][code],
+        canonical=f"{BASE_URL}/{SERIES_DIR}/{s['slug']}/{code}/",
+        css_prefix=prefix,
+        body_class="lecture-page",
+        body=body,
+        article=True,
+        lang=code,
+    )
+
+
+def build_series_index(series) -> str:
+    prefix = "../"
+    sections = []
+    for L in SERIES_LANGS:
+        code = L["code"]
+        items = []
+        for s in series:
+            items.append(
+                f"""<li>
+      <a href="{s['slug']}/{code}/">
+        <span class="num">{s['num']}</span>
+        <div>
+          <h2>{esc(s['title'][code])}</h2>
+          <p class="sub">{esc(s['subtitle'][code])}</p>
+          <p class="desc">{esc(s['desc'][code])}</p>
+          <p class="meta">{s['words'][code]:,} {'sz\u00f3' if code == 'hu' else 'words'}</p>
+        </div>
+      </a>
+    </li>"""
+            )
+        sections.append(
+            f"""<h2 class="section-head" lang="{L['lang']}" id="{'magyarul' if code == 'hu' else 'english'}">{L['name']}</h2>
+    <ol class="lectures" lang="{L['lang']}">
+      {''.join(items)}
+    </ol>"""
+        )
+    refs = []
+    for p in SERIES_PAGES:
+        refs.append(
+            f"""<li>
+      <a href="{p['slug']}/">
+        <span class="num">\u00b7</span>
+        <div>
+          <h2>{esc(p['label'])}</h2>
+          <p class="sub" lang="hu">{esc(p['label_hu'])}</p>
+          <p class="desc">{esc(p['desc'])}</p>
+        </div>
+      </a>
+    </li>"""
+        )
+    refs.append(
+        """<li>
+      <a href="code/">
+        <span class="num">\u00b7</span>
+        <div>
+          <h2>Code: the Lean file and the number script</h2>
+          <p class="sub" lang="hu">K\u00f3d: a Lean-f\u00e1jl \u00e9s a sz\u00e1mol\u00f3 szkript</p>
+          <p class="desc">LectureIV.lean rendered as code, and lecture_numbers.py.</p>
+        </div>
+      </a>
+    </li>"""
+    )
+    body = f"""{series_bar(prefix)}
+  <main id="main">
+    <header class="masthead">
+      <p class="kicker">{esc(SITE_AUTHOR)}</p>
+      <h1>{esc(SERIES_TITLE)}</h1>
+      <p class="dateline" lang="hu">{esc(SERIES_HU_TITLE)} \u00b7 {SERIES_DATE}</p>
+    </header>
+    <p class="intro" lang="hu">{esc(SERIES_INTRO_HU)}</p>
+    <p class="intro" lang="en">{esc(SERIES_INTRO_EN)}</p>
+    <p class="intro">Russell's series, which this one follows: <a href="https://drewarrowood.github.io/russell-essays/looking-inside-lectures/">Looking Inside</a>.</p>
+    {''.join(sections)}
+    <h2 class="section-head">Reference</h2>
+    <ol class="lectures references">
+      {''.join(refs)}
+    </ol>
+  </main>
+  {series_footer()}
+"""
+    return page_shell(
+        title=f"{SERIES_TITLE} \u00b7 {SITE_AUTHOR}",
+        description=SERIES_INTRO_EN,
+        canonical=f"{BASE_URL}/{SERIES_DIR}/",
+        css_prefix=prefix,
+        body_class="home",
+        body=body,
+    )
+
+
+def series_simple_nav(prefix: str) -> str:
+    return f"""<nav class="pager" aria-label="Series">
+    <span class="prev disabled"></span>
+    <a class="home" href="{prefix}{SERIES_DIR}/">Contents</a>
+    <span class="next disabled"></span>
+  </nav>"""
+
+
+def build_series_page(spec, text: str, canonical_slug: str, description: str, title: str, source_rel: str) -> str:
+    prefix = "../" * 2
+    article = md_to_html(text)
+    body = f"""{series_bar(prefix)}
+  {series_simple_nav(prefix)}
+  <main id="main" class="lecture-wrap">
+    <article class="lecture reference">
+      {article}
+    </article>
+  </main>
+  {series_simple_nav(prefix)}
+  <p class="lecture-foot">Reference \u00b7 <a href="{REPO_BLOB}/{source_rel}">{esc(source_rel)}</a></p>
+  {series_footer()}
+"""
+    return page_shell(
+        title=f"{title} \u00b7 {SERIES_TITLE}",
+        description=description,
+        canonical=f"{BASE_URL}/{SERIES_DIR}/{canonical_slug}/",
+        css_prefix=prefix,
+        body_class="lecture-page",
+        body=body,
+        article=True,
+    )
+
+
+def build_series_code_text() -> str:
+    parts = ["# Code: the Lean file and the number script\n",
+             "The Lean file is compiled with Lean 4.36.0 (core Lean, no Mathlib), exit 0, no axioms. The script reads result files that live on the house machine and is not runnable from this repository alone; its output, `lecture_numbers.json`, is in the same folder "
+             f"([reference/looking-inside/]({GITHUB_REPO}/tree/main/reference/looking-inside)).\n"]
+    for rel, lang, name, note in SERIES_CODE_FILES:
+        code = (ROOT / rel).read_text(encoding="utf-8")
+        parts.append(f"## {name}\n\n{note} Source: [{rel}]({REPO_BLOB}/{rel}).\n\n```{lang}\n{code.rstrip()}\n```\n")
+    return "\n".join(parts)
+
+
+def build_series(series_dir_out: Path) -> None:
+    series = series_load()
+    series_dir_out.mkdir(parents=True)
+    (series_dir_out / "index.html").write_text(build_series_index(series), encoding="utf-8")
+    for i, s in enumerate(series):
+        for L in SERIES_LANGS:
+            d = series_dir_out / s["slug"] / L["code"]
+            d.mkdir(parents=True)
+            (d / "index.html").write_text(build_series_lecture(series, i, L["code"]), encoding="utf-8")
+            print(f"wrote {SERIES_DIR}/{s['slug']}/{L['code']} ({s['words'][L['code']]} words)")
+    for p in SERIES_PAGES:
+        text = (ROOT / p["file"]).read_text(encoding="utf-8")
+        d = series_dir_out / p["slug"]
+        d.mkdir()
+        (d / "index.html").write_text(
+            build_series_page(p, text, p["slug"], p["desc"], title_from(text), p["file"]), encoding="utf-8")
+        print(f"wrote {SERIES_DIR}/{p['slug']}")
+    d = series_dir_out / "code"
+    d.mkdir()
+    (d / "index.html").write_text(
+        build_series_page(None, build_series_code_text(), "code",
+                          "LectureIV.lean and lecture_numbers.py, rendered as code.",
+                          "Code: the Lean file and the number script", "reference/looking-inside/LectureIV.lean"),
+        encoding="utf-8")
+    print(f"wrote {SERIES_DIR}/code")
+
+
 def main() -> None:
     lectures = []
     for spec in LECTURES:
@@ -750,6 +1099,7 @@ def main() -> None:
     MEDIA_SRC = ROOT / "site" / "media"
     if MEDIA_SRC.exists():
         shutil.copytree(MEDIA_SRC, DOCS / "media")
+    build_series(DOCS / SERIES_DIR)
     print(f"built {len(lectures)} lectures into {DOCS}")
 
 
